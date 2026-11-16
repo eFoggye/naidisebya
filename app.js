@@ -495,16 +495,34 @@ $('poll').addEventListener('click', e => {
 
 /* блоки плавно появляются при прокрутке */
 const RV_SEL = '.sec-head>*, .steps li, .door, .fcard, .rcard, .prof, .rrow, .scard, .faq details, .about-grid>div, .breath-box, .help, .poll, .detail-head, .detail-grid>div, .why, .grade, .ractions, .rank-h';
+/* Скорость прокрутки: при быстром листании блоки появляются сразу короткой вспышкой, без очереди,
+   а то, что пролетело выше экрана, показывается мгновенно, чтобы не оставалось пустых мест. */
+let scrollY0 = window.scrollY, scrollT0 = performance.now(), scrollSpeed = 0;
+window.addEventListener('scroll', () => {
+  const t = performance.now(), dt = t - scrollT0;
+  /* после паузы первое событие делим на время кадра, а не на всю паузу, иначе скорость занижена */
+  if (dt > 0) scrollSpeed = dt > 100 ? Math.abs(window.scrollY - scrollY0) / 16 : scrollSpeed * .5 + Math.abs(window.scrollY - scrollY0) / dt * .5;
+  scrollY0 = window.scrollY; scrollT0 = t;
+}, {passive: true});
+const curSpeed = () => performance.now() - scrollT0 < 150 ? scrollSpeed : 0;   /* px/мс; 0 — страница стоит */
 const rvObserver = ('IntersectionObserver' in window && !REDUCED) ? new IntersectionObserver(list => {
-  list.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); rvObserver.unobserve(en.target); } });
-}, {rootMargin: '0px 0px -6% 0px', threshold: .08}) : null;
+  /* > 3000 px/с — сразу без анимации (глаз её не увидит), > 1200 px/с — короткая вспышка, иначе — полная анимация */
+  const sp = curSpeed(), mode = sp > 3 ? 'instant' : sp > 1.2 ? 'quick' : 'calm', cap = sp > .4 ? 2 : 5;
+  /* очередь (лесенка) только для блоков, въехавших одновременно; одиночный блок появляется сразу */
+  let k = 0;
+  list.slice().sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left).forEach(en => {
+    const el = en.target, r = en.boundingClientRect;
+    if (en.isIntersecting) { el.style.setProperty('--d', Math.min(k++, cap)); el.classList.add('in', mode); }
+    else if (r.bottom <= 0 && r.height) el.classList.add('in', 'instant');   /* уже над экраном */
+    else return;
+    rvObserver.unobserve(el);
+  });
+}, {rootMargin: '0px 0px 20% 0px', threshold: 0}) : null;
 function reveal() {
   if (!rvObserver) return;
   document.querySelectorAll('main').forEach(root => root.querySelectorAll(RV_SEL).forEach(el => {
     if (el.dataset.rv) return;
     el.dataset.rv = '1';
-    const sib = el.parentElement ? Array.prototype.filter.call(el.parentElement.children, c => c.matches(RV_SEL)) : [el];
-    el.style.setProperty('--d', Math.min(sib.indexOf(el), 8));
     el.classList.add('rv');
     rvObserver.observe(el);
   }));

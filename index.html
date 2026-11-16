@@ -421,7 +421,7 @@ img.m{object-fit:contain;user-select:none;-webkit-user-drag:none}
 
 /* блоки появляются при прокрутке (класс ставит app.js) */
 .rv{opacity:0}
-.rv.in{opacity:1;animation:rise .7s var(--ease-out) backwards;animation-delay:calc(var(--d,0)*65ms)}
+.rv.in{opacity:1;animation:rise .6s var(--ease-out) backwards;animation-delay:calc(var(--d,0)*55ms)}
 
 /* кнопки */
 .btn{position:relative;overflow:hidden;transition:background .15s,transform .2s var(--ease-out),box-shadow .2s}
@@ -457,6 +457,11 @@ img.m{object-fit:contain;user-select:none;-webkit-user-drag:none}
 .prof.in .bar i,.rrow.in .bar i{transform-origin:left center;animation:grow 1s .25s var(--ease-out) backwards}
 .prof.in .prow:nth-child(4) .bar i{animation-delay:.33s}.prof.in .prow:nth-child(5) .bar i{animation-delay:.41s}.prof.in .prow:nth-child(6) .bar i{animation-delay:.49s}.prof.in .prow:nth-child(7) .bar i{animation-delay:.57s}
 .rcard:first-child.in{animation:pop-in .8s var(--ease-spring) backwards,glow 2.6s 1s ease-in-out 2}
+/* быстрая прокрутка: короткая вспышка без очереди; блок над экраном — сразу виден */
+@keyframes rise-quick{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.rv.in.quick,.rcard:first-child.in.quick{animation:rise-quick .25s var(--ease-out) backwards;animation-delay:0s}
+.rv.in.instant{animation:none}
+.prof.in.instant .bar i,.rrow.in.instant .bar i{animation:none}
 @keyframes pop-in{from{opacity:0;transform:scale(.92) translateY(14px)}to{opacity:1;transform:none}}
 @keyframes glow{50%{box-shadow:0 0 0 1px var(--blue),0 0 0 8px rgba(79,93,245,.14),0 18px 40px -18px rgba(58,71,214,.6)}}
 .chip:not(.soft){background:linear-gradient(100deg,var(--blue) 40%,#7C88FF 50%,var(--blue) 60%) 100% 0/250% 100%;animation:chip-shine 3.5s 1.2s ease-in-out 3}
