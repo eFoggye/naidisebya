@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Найди себя — выбор профессии и факультеты ЯГПУ</title>
 <meta name="description" content="Три коротких опроса для старшеклассников и девять зверят, которые расскажут о факультетах ЯГПУ им. К. Д. Ушинского. Твоя профессия уже ждёт. Осталось познакомиться.">
 <meta name="theme-color" content="#A9C6FF">
@@ -15,10 +17,13 @@
 <meta property="og:url" content="https://xn--80acieoe0a0b6i.site/">
 <meta property="og:image" content="https://xn--80acieoe0a0b6i.site/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&amp;display=swap">
+<link rel="preload" href="fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* Шрифт Onest лежит на сайте (лицензия SIL OFL 1.1, текст в fonts/OFL.txt) */
+@font-face{font-family:'Onest';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/onest-cyrillic-ext.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:'Onest';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/onest-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Onest';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/onest-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Onest';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/onest-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 body{margin:0}
 img{max-width:100%}
@@ -381,13 +386,154 @@ img.m{object-fit:contain;user-select:none;-webkit-user-drag:none}
   .gchip:hover{border-color:var(--line)}
   .gchip.on:hover{border-color:var(--blue)}
 }
+
+/* служебное */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+[tabindex="-1"]:focus{outline:none}
+/* под шапкой всё время плывут облака: размытие пересчитывалось бы каждый кадр, поэтому фон шапки просто плотный */
+.top-in{background:rgba(255,255,255,.97);-webkit-backdrop-filter:none;backdrop-filter:none}
+
+/* ===== анимации ===== */
+:root{--ease-out:cubic-bezier(.22,1,.36,1);--ease-spring:cubic-bezier(.34,1.56,.64,1)}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+
+/* переход между страницами */
+.page:not([hidden]){animation:fadein .4s var(--ease-out)}
+
+/* небо: облака медленно плывут */
+.hero{position:relative;isolation:isolate}
+.hero::before,.hero::after{content:"";position:absolute;inset:0 -12%;z-index:-1;pointer-events:none}
+.hero::before{background:radial-gradient(9% 6% at 16% 20%,rgba(255,255,255,.9) 0,rgba(255,255,255,0) 70%),radial-gradient(7% 4.5% at 21% 23%,rgba(255,255,255,.85) 0,rgba(255,255,255,0) 70%),radial-gradient(8% 5% at 64% 13%,rgba(255,255,255,.75) 0,rgba(255,255,255,0) 70%),radial-gradient(11% 6% at 86% 46%,rgba(255,255,255,.7) 0,rgba(255,255,255,0) 70%);animation:drift 46s ease-in-out infinite alternate}
+.hero::after{background:radial-gradient(10% 5% at 34% 58%,rgba(255,255,255,.6) 0,rgba(255,255,255,0) 70%),radial-gradient(7% 4% at 74% 30%,rgba(255,255,255,.7) 0,rgba(255,255,255,0) 70%),radial-gradient(6% 3.5% at 46% 9%,rgba(255,255,255,.65) 0,rgba(255,255,255,0) 70%);animation:drift 64s ease-in-out infinite alternate-reverse}
+@keyframes drift{from{transform:translate3d(-8%,0,0)}to{transform:translate3d(8%,0,0)}}
+
+/* первый экран: текст выезжает по очереди, по заголовку пробегает блик */
+.hero-text>*{animation:rise .9s var(--ease-out) backwards}
+.hero-text>:nth-child(2){animation-delay:.1s}
+.hero-text>:nth-child(3){animation-delay:.2s}
+.hero-text>:nth-child(4){animation-delay:.3s}
+.hero h1{background:linear-gradient(100deg,var(--head) 0 42%,var(--blue) 50%,var(--head) 58% 100%) 100% 0/250% 100% no-repeat;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:rise .9s var(--ease-out) backwards,shine-text 2.4s 1s var(--ease-out) forwards}
+@keyframes shine-text{to{background-position:0 0}}
+.peek{animation:rise 1s .35s var(--ease-out) backwards}
+.peek .m.hop{animation:hop .7s var(--ease-spring)}
+@keyframes hop{0%{transform:translateY(30%)}35%{transform:translateY(-4%) rotate(-7deg)}65%{transform:translateY(10%) rotate(5deg)}100%{transform:translateY(24%)}}
+
+/* блоки появляются при прокрутке (класс ставит app.js) */
+.rv{opacity:0}
+.rv.in{opacity:1;animation:rise .7s var(--ease-out) backwards;animation-delay:calc(var(--d,0)*65ms)}
+
+/* кнопки */
+.btn{position:relative;overflow:hidden;transition:background .15s,transform .2s var(--ease-out),box-shadow .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(0) scale(.97)}
+.btn:not(.quiet)::after{content:"";position:absolute;top:0;bottom:0;left:0;width:40%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.35),rgba(255,255,255,0));transform:translateX(-150%) skewX(-18deg);pointer-events:none;opacity:0}
+.btn:not(.quiet):hover::after{opacity:1;animation:sweep .8s var(--ease-out)}
+#heroCta::after{opacity:1;animation:sweep 1s 2s var(--ease-out),sweep 1s 7s var(--ease-out)}
+@keyframes sweep{from{transform:translateX(-150%) skewX(-18deg)}to{transform:translateX(300%) skewX(-18deg)}}
+
+/* опрос: вопрос въезжает, варианты появляются по очереди, выбранный подсвечивается */
+.quiz .qtext{animation:q-in .45s var(--ease-out) backwards}
+.quiz[data-dir="back"] .qtext{animation-name:q-back}
+@keyframes q-in{from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes q-back{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+.quiz .opt{animation:rise .4s var(--ease-out) backwards;transition:background .15s,color .15s,border-color .15s,transform .18s var(--ease-out),box-shadow .18s}
+.quiz .opt:nth-child(2){animation-delay:.04s}.quiz .opt:nth-child(3){animation-delay:.08s}.quiz .opt:nth-child(4){animation-delay:.12s}.quiz .opt:nth-child(5){animation-delay:.16s}
+.opt:hover{transform:translateY(-2px);box-shadow:0 8px 18px -10px rgba(58,71,214,.55)}
+.opt:active{transform:scale(.97)}
+.opt.picked{background:var(--blue);color:#fff;border-color:var(--blue-deep);animation:pick .17s var(--ease-out)}
+@keyframes pick{50%{transform:scale(.96)}}
+.quiz[data-dir="done"] .qtext{animation:pop-in .5s var(--ease-spring) backwards}
+.bar i{transition:width .45s var(--ease-out)}
+
+/* зверята: оживают при наведении, на странице факультета покачиваются */
+@keyframes wiggle{0%,100%{transform:none}30%{transform:translateY(-6px) rotate(-6deg)}60%{transform:translateY(-2px) rotate(4deg)}}
+.fcard:hover .m,.rcard:hover .m{animation:wiggle .7s var(--ease-spring)}
+.detail-head .m{animation:bob 2.8s ease-in-out infinite alternate}
+.detail-head .say{animation:rise .6s .2s var(--ease-out) backwards}
+
+/* результаты */
+@keyframes grow{from{transform:scaleX(0)}to{transform:none}}
+.prof.in .bar i,.rrow.in .bar i{transform-origin:left center;animation:grow 1s .25s var(--ease-out) backwards}
+.prof.in .prow:nth-child(4) .bar i{animation-delay:.33s}.prof.in .prow:nth-child(5) .bar i{animation-delay:.41s}.prof.in .prow:nth-child(6) .bar i{animation-delay:.49s}.prof.in .prow:nth-child(7) .bar i{animation-delay:.57s}
+.rcard:first-child.in{animation:pop-in .8s var(--ease-spring) backwards,glow 2.6s 1s ease-in-out 2}
+@keyframes pop-in{from{opacity:0;transform:scale(.92) translateY(14px)}to{opacity:1;transform:none}}
+@keyframes glow{50%{box-shadow:0 0 0 1px var(--blue),0 0 0 8px rgba(79,93,245,.14),0 18px 40px -18px rgba(58,71,214,.6)}}
+.chip:not(.soft){background:linear-gradient(100deg,var(--blue) 40%,#7C88FF 50%,var(--blue) 60%) 100% 0/250% 100%;animation:chip-shine 3.5s 1.2s ease-in-out 3}
+@keyframes chip-shine{0%,60%{background-position:100% 0}100%{background-position:0 0}}
+.gchip{transition:background .15s,border-color .15s,color .15s,transform .2s var(--ease-out)}
+.gchip.on{animation:gpop .35s var(--ease-spring)}
+@keyframes gpop{50%{transform:scale(1.08)}}
+.confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+
+/* карточки-двери: подъём и стрелка */
+.door{position:relative;transition:transform .25s var(--ease-out),box-shadow .25s}
+.door:hover{transform:translateY(-3px);box-shadow:0 16px 32px -20px rgba(16,24,40,.35)}
+.door::after{content:"\2192";position:absolute;top:26px;right:28px;font-size:1.4rem;line-height:1;color:var(--blue);opacity:0;transform:translateX(-10px);transition:opacity .25s,transform .25s var(--ease-out)}
+.door:hover::after{opacity:1;transform:none}
+
+/* тревога: ответ раскрывается плавно, круг дыхания светится */
+.faq details[open] p{animation:rise .4s var(--ease-out)}
+.breath{transition:box-shadow 1s}
+.breath.in{box-shadow:0 0 0 16px rgba(79,93,245,.08),0 0 56px rgba(79,93,245,.28);transition:transform 4s ease-in-out,box-shadow 4s ease-in-out}
+.breath.out{box-shadow:0 0 0 0 rgba(79,93,245,0);transition:transform 6s ease-in-out,box-shadow 6s ease-in-out}
+
+/* меню на телефоне выезжает */
+/* меню на телефоне: бургер превращается в крестик, меню раскрывается шторкой от кнопки, пункты въезжают по очереди */
+.burger{display:none}
+@media (max-width:760px){
+  .menu-btn{transition:background .2s,border-color .2s,transform .15s var(--ease-out)}
+  .menu-btn:active{transform:scale(.95)}
+  .menu-btn::before{content:none}
+  .burger{display:inline-block;position:relative;width:16px;height:12px;flex:none}
+  .burger i{position:absolute;left:0;right:0;height:2px;border-radius:2px;background:currentColor;transition:top .3s var(--ease-out),transform .4s var(--ease-spring),opacity .2s}
+  .burger i:nth-child(1){top:0}
+  .burger i:nth-child(2){top:5px}
+  .burger i:nth-child(3){top:10px}
+  .top.open:not(.closing) .burger i:nth-child(1){top:5px;transform:rotate(45deg)}
+  .top.open:not(.closing) .burger i:nth-child(2){opacity:0;transform:scaleX(0)}
+  .top.open:not(.closing) .burger i:nth-child(3){top:5px;transform:rotate(-45deg)}
+  .top.closing .menu-btn{background:#fff;border-color:var(--line)}
+  .top-in{z-index:1}
+  .top::before{content:"";position:fixed;inset:0;z-index:0;background:rgba(11,16,32,.22);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:opacity .3s var(--ease-out),visibility 0s .3s}
+  .top.open:not(.closing)::before{opacity:1;visibility:visible;transition:opacity .3s var(--ease-out)}
+  .top.open .nav{transform-origin:calc(100% - 44px) -10px;animation:menu-open .5s var(--ease-spring) both}
+  .top.closing .nav{animation:menu-close .23s var(--ease-out) both}
+  .top.open .nav a{animation:menu-item .45s var(--ease-out) backwards}
+  .top.open .nav a:nth-child(2){animation-delay:.05s}
+  .top.open .nav a:nth-child(3){animation-delay:.1s}
+  .top.open .nav a:nth-child(4){animation-delay:.15s}
+  .top.open .nav a:nth-child(5){animation-delay:.2s}
+  .top.closing .nav a{animation:none}
+  .nav a{transition:background .15s,color .15s,transform .15s var(--ease-out)}
+  .nav a:active{transform:scale(.98)}
+}
+@keyframes menu-open{from{opacity:0;transform:translateY(-12px) scale(.9);clip-path:inset(0 0 100% 0 round 16px)}60%{clip-path:inset(0 0 0 0 round 16px)}to{opacity:1;transform:none;clip-path:inset(0 0 0 0 round 16px)}}
+@keyframes menu-close{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-10px) scale(.95)}}
+@keyframes menu-item{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+
+/* на сенсорных экранах без «залипающих» наведений */
+@media (hover:none){
+  .btn:hover,.opt:hover,.door:hover{transform:none;box-shadow:none}
+  .btn:not(.quiet):hover::after{animation:none;opacity:0}
+  .door:hover::after{opacity:0}
+  .fcard:hover .m,.rcard:hover .m{animation:none}
+}
+
+/* «уменьшить движение» в системе: всё статично */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important}
+  .hero::before,.hero::after,.detail-head .m,.chip:not(.soft){animation:none!important}
+  .hero h1{background-position:0 0}
+  .rv{opacity:1}
+}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="wrap top-in">
     <a class="brand" href="#glavnaya">Найди себя</a>
-    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mainNav">Меню</button>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mainNav"><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>Меню</button>
     <nav class="nav" id="mainNav" aria-label="Разделы сайта">
       <a href="#izuchi">Изучи себя</a>
       <a href="#rezultat" id="navRes" hidden>Мои результаты</a>
@@ -398,6 +544,7 @@ img.m{object-fit:contain;user-select:none;-webkit-user-drag:none}
   </div>
 </header>
 
+<noscript><p class="wrap" style="padding-block:48px">Чтобы пройти опросы, включи JavaScript в настройках браузера.</p></noscript>
 <main id="top">
 <div class="page" data-page="glavnaya" hidden>
 <section class="hero">
@@ -440,10 +587,11 @@ img.m{object-fit:contain;user-select:none;-webkit-user-drag:none}
       <div class="sec-head">
         <h2>Изучи себя</h2>
         <p>Пройди 3 опроса и получи подходящие тебе факультеты.</p>
-        <p class="note">Ответы анонимные: сохраняются только результаты опросов и класс, без имени и контактов.</p>
+        <p class="note">Ответы анонимные: в таблицу проекта уходят результаты опросов, класс, тип устройства (телефон или компьютер) и ответ «Помог ли сайт». Имя, телефон и почту мы не собираем.</p>
       </div>
       <div class="surveys" id="surveys"></div>
-      <div class="quiz" id="quiz" aria-live="polite" hidden></div>
+      <div class="quiz" id="quiz" hidden></div>
+      <p class="sr-only" id="qStatus" aria-live="polite"></p>
     </div>
   </section>
 </div>
@@ -565,395 +713,6 @@ img.m{object-fit:contain;user-select:none;-webkit-user-drag:none}
 </footer>
 
 <script src="config.js"></script>
-<script>
-const F = [
-  {id:'if', name:'Исторический факультет', animal:'Орлёнок', ear:'if',
-   say:'Я помню, с чего всё начиналось, и люблю докапываться до причин.',
-   learn:'История России и мира, обществознание, право, работа с источниками и архивами.',
-   become:'Учитель истории и обществознания, сотрудник музея или архива, экскурсовод, исследователь.',
-   fit:['любишь разбираться, почему всё сложилось именно так','споришь с аргументами, а не на эмоциях','много читаешь'],
-   fact:'Факультет даёт фундаментальную гуманитарную подготовку, с которой работают не только в школе.'},
-  {id:'fmf', name:'Физико-математический факультет', animal:'Совушка', ear:'fmf',
-   say:'Мне нравятся задачи, у которых есть точный ответ. И те, у которых его пока нет.',
-   learn:'Математика, физика, информатика, программирование и методика их преподавания.',
-   become:'Учитель математики, физики или информатики, педагог технических кружков, аналитик.',
-   fit:['получаешь удовольствие от решённой задачи','хочешь понимать, как устроена техника','любишь логику и порядок'],
-   fact:'Факультет основан в 1924 году.'},
-  {id:'egf', name:'Естественно-географический факультет', animal:'Овечка', ear:'egf',
-   say:'Я знаю каждый луг и каждую травинку. Пойдём, покажу.',
-   learn:'Биология, химия, география, экология, полевые практики.',
-   become:'Учитель биологии, химии или географии, эколог, сотрудник заповедника или музея природы.',
-   fit:['любишь природу и походы','тебе интересны опыты','хочешь знать, как устроено живое'],
-   fact:'На факультете три музея (анатомический, геологический и зоологический), гербарий и ботанический сад.'},
-  {id:'fiya', name:'Факультет иностранных языков', animal:'Львёнок', ear:'fiya',
-   say:'Я говорю на нескольких языках и везде чувствую себя как дома.',
-   learn:'Два иностранных языка, перевод, латинский язык, публичные выступления.',
-   become:'Учитель иностранных языков, переводчик, преподаватель языковой школы.',
-   fit:['языки даются тебе легко','хочешь общаться с людьми из разных стран','любишь фильмы и книги в оригинале'],
-   fact:'Студенты осваивают два иностранных языка на рабочем уровне.'},
-  {id:'ffk', name:'Факультет физической культуры', animal:'Тигрёнок', ear:'ffk',
-   say:'Я не могу долго сидеть на месте. Движение помогает мне думать.',
-   learn:'Теория и методика спорта, анатомия и физиология, разные виды спорта.',
-   become:'Учитель физкультуры, тренер, инструктор, организатор спортивных событий.',
-   fit:['не представляешь жизнь без спорта','любишь тренировать других','ценишь командный дух'],
-   fact:'Создан в 1947 году, один из первых восьми факультетов физической культуры в СССР.'},
-  {id:'pf', name:'Педагогический факультет', animal:'Котёнок', ear:'pf',
-   say:'Я умею слушать малышей и знаю сто игр на любой случай.',
-   learn:'Начальное и дошкольное образование, детская психология, методики обучения младших школьников.',
-   become:'Учитель начальных классов, воспитатель, педагог дополнительного образования.',
-   fit:['тебе хорошо с маленькими детьми','любишь придумывать игры и праздники','умеешь объяснять просто'],
-   fact:'На факультете сильное студенческое самоуправление.'},
-  {id:'frf', name:'Факультет русской филологии и культуры', animal:'Ёжик', ear:'frf',
-   say:'Я собираю слова, как ёжик грибы, и для каждого случая нахожу самое точное.',
-   learn:'Русский язык, литература, культура. Дополнительно: редактирование, реклама и PR, журналистика.',
-   become:'Учитель русского языка и литературы, редактор, журналист, специалист по PR.',
-   fit:['много читаешь','любишь писать тексты','замечаешь ошибки в чужих сообщениях'],
-   fact:'Кроме педагогики здесь есть специализации по издательскому делу, рекламе и журналистике.'},
-  {id:'df', name:'Дефектологический факультет', animal:'Пчёлка', ear:'df',
-   say:'Я трудолюбивая и терпеливая. Иду рядом с теми, кому труднее, и никогда не тороплю.',
-   learn:'Логопедия, специальная психология, работа с детьми с особыми образовательными потребностями.',
-   become:'Логопед, дефектолог, специальный психолог, тьютор.',
-   fit:['хочешь помогать тем, кому сложнее','у тебя много терпения','радуешься чужим маленьким победам'],
-   fact:'Стал самостоятельным факультетом в 2002 году.'},
-  {id:'fsu', name:'Факультет социального управления', animal:'Корги', ear:'fsu',
-   say:'Корги — пастушья собака. Я понимаю, как устроена команда, и умею собрать всех вместе.',
-   learn:'Психология, социальная педагогика, управление, работа с молодёжью.',
-   become:'Психолог, социальный педагог, менеджер, организатор молодёжных проектов.',
-   fit:['тебе интересно, почему люди ведут себя так, а не иначе','любишь организовывать события','к тебе приходят за советом'],
-   fact:'Около 1200 студентов. Практика проходит в школах, лагерях, социально-психологических центрах, на предприятиях и в органах власти.'}
-];
-
-const Q = [
-  ['if','Мне интересно, как жили люди в другие эпохи'],
-  ['fmf','Мне нравится решать задачи, где нужен точный ответ'],
-  ['egf','Люблю природу, животных и походы'],
-  ['fiya','Иностранные языки даются мне легко'],
-  ['ffk','Не представляю свою жизнь без спорта и движения'],
-  ['pf','Мне хорошо с маленькими детьми, я умею их увлечь'],
-  ['frf','Много читаю и люблю обсуждать книги'],
-  ['df','Хочу помогать тем, кому учиться труднее, чем другим'],
-  ['fsu','Мне интересно, почему люди ведут себя так, а не иначе'],
-  ['if','Люблю разбираться в причинах событий и спорить об обществе'],
-  ['fmf','Интересно, как устроены техника, программы и физические явления'],
-  ['egf','Мне интересны опыты и то, как работает живой организм'],
-  ['fiya','Хочу общаться с людьми из других стран и понимать их культуру'],
-  ['ffk','Мне нравится тренировать других и показывать, как делать правильно'],
-  ['pf','Люблю придумывать игры, поделки и праздники'],
-  ['frf','Мне нравится писать тексты: посты, сочинения, рассказы'],
-  ['df','У меня хватает терпения объяснять одно и то же разными способами'],
-  ['fsu','Люблю организовывать людей и брать на себя ответственность']
-];
-
-function mascot(id, i) {
-  return '<img class="m" style="--i:' + (i || 0) + '" src="img/' + id + '.webp" alt="" width="440" height="440" decoding="async">';
-}
-const $ = id => document.getElementById(id);
-const byId = id => F.find(f => f.id === id);
-function store(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
-
-/* зверята на главной и в подвале */
-$('peek').innerHTML = F.map((f, i) => mascot(f.ear, i)).join('');
-
-/* три опроса */
-/* Опрос 1 устроен как ДДО (классификация Е. А. Климова): 20 пар занятий, каждый из 5 типов встречается 8 раз.
-   Опрос 2 устроен как «Карта интересов»: области интересов, шкала от «очень нравится» (+2) до «очень не нравится» (−2).
-   Формулировки авторские: тексты из официальных бланков можно вставить вместо них, ключи останутся теми же. */
-const TYPES = {
-  P:{name:'Человек — природа', about:'Растения, животные, природные явления. Наблюдать, выращивать, исследовать.', f:{egf:1, ffk:.3}},
-  T:{name:'Человек — техника', about:'Машины, приборы, программы. Собирать, настраивать, проектировать.', f:{fmf:1}},
-  H:{name:'Человек — человек', about:'Общение, обучение, помощь. Объяснять, поддерживать, организовывать.', f:{pf:1, fsu:1, df:1, ffk:.7, fiya:.3, if:.3}},
-  Z:{name:'Человек — знаковая система', about:'Числа, тексты, языки, схемы. Считать, анализировать, переводить.', f:{fmf:.8, fiya:.8, if:.7, frf:.6}},
-  A:{name:'Человек — художественный образ', about:'Слово, музыка, изображение, сцена. Сочинять, оформлять, выступать.', f:{frf:1, fiya:.3, pf:.3}}
-};
-const DDO = [
-  ['P','Ухаживать за животными в приюте','T','Собирать и настраивать роботов'],
-  ['P','Выращивать растения в теплице','H','Объяснять новую тему ученикам'],
-  ['P','Наблюдать за птицами в заповеднике','Z','Решать сложные математические задачи'],
-  ['P','Делать анализ воды из реки и озера','A','Писать рассказы или стихи'],
-  ['T','Ремонтировать велосипеды и бытовую технику','H','Помогать человеку разобраться в трудной ситуации'],
-  ['T','Паять электронные схемы','Z','Составлять таблицы и вести учёт данных'],
-  ['T','Настраивать звук и свет на концерте','A','Рисовать иллюстрации к книгам'],
-  ['H','Организовывать праздник для класса','Z','Переводить текст с иностранного языка'],
-  ['H','Вести тренировку для группы ребят','A','Играть роль в спектакле'],
-  ['Z','Работать со старинными документами в архиве','A','Снимать и монтировать видео'],
-  ['P','Работать в ботаническом саду','T','Проектировать модели в 3D-программе'],
-  ['P','Лечить животных в ветеринарной клинике','H','Работать вожатым в детском лагере'],
-  ['P','Изучать горные породы в экспедиции','Z','Писать компьютерные программы'],
-  ['P','Ухаживать за садом и парком','A','Петь или играть в музыкальной группе'],
-  ['T','Управлять сложным оборудованием на производстве','H','Консультировать людей и давать советы'],
-  ['T','Испытывать новые приборы','Z','Проверять тексты на ошибки'],
-  ['T','Собирать модели и макеты техники','A','Придумывать дизайн одежды или комнаты'],
-  ['H','Заниматься с ребёнком, которому трудно учиться','Z','Анализировать статистику и делать выводы'],
-  ['H','Проводить экскурсии по городу','A','Вести блог о книгах и фильмах'],
-  ['Z','Разбираться в картах и схемах','A','Оформлять стенгазету или пост для соцсети']
-];
-const AREAS = [
-  ['История', ['if'], ['Читать об исторических событиях','Смотреть документальные фильмы о прошлом','Ходить в исторические музеи']],
-  ['Общество и право', ['if','fsu'], ['Обсуждать новости и устройство общества','Разбираться в законах и правах человека','Участвовать в дебатах']],
-  ['Математика', ['fmf'], ['Решать олимпиадные задачи','Искать закономерности в числах','Разбираться в доказательствах']],
-  ['Физика и техника', ['fmf'], ['Ставить опыты по физике','Разбираться, как работают приборы','Собирать электронные конструкторы']],
-  ['Информатика', ['fmf'], ['Писать программы','Разбираться в устройстве компьютера','Создавать сайты или игры']],
-  ['Биология и химия', ['egf'], ['Изучать, как устроены живые организмы','Проводить химические опыты','Наблюдать за животными и растениями']],
-  ['География и экология', ['egf'], ['Изучать карты, страны и регионы','Участвовать в экологических акциях','Ходить в походы']],
-  ['Иностранные языки', ['fiya'], ['Учить иностранные слова','Смотреть фильмы на языке оригинала','Переписываться с людьми из других стран']],
-  ['Литература и журналистика', ['frf'], ['Читать художественные книги','Писать тексты, сочинения, посты','Брать интервью и готовить статьи']],
-  ['Спорт', ['ffk'], ['Заниматься спортом','Смотреть соревнования и разбирать тактику','Помогать другим осваивать упражнения']],
-  ['Работа с детьми', ['pf'], ['Играть и заниматься с младшими детьми','Придумывать праздники и поделки','Помогать младшим с уроками']],
-  ['Психология и помощь', ['df','fsu'], ['Читать о психологии и поведении людей','Поддерживать друга в трудной ситуации','Помогать людям с особенностями здоровья']],
-  ['Организация и управление', ['fsu'], ['Организовывать мероприятия','Руководить командой в проекте','Участвовать в школьном самоуправлении']]
-];
-const SURVEYS = [
-  {id:'s1', kind:'pair', title:'Какой тип профессий тебе ближе', about:'Выбирай из каждой пары занятие, которое нравится больше. Представь, что любому из них можно научиться',
-   time:'4 минуты', w:.35, q: DDO.map(d => [[d[0], d[2]], 'Что ты выберешь?', [d[1], d[3]]])},
-  {id:'s2', kind:'scale', title:'Карта интересов', about:'Отметь, насколько тебе нравится каждое занятие', time:'6 минут', w:.4,
-   opts:[['Очень нравится',2],['Нравится',1],['Не знаю',0],['Не нравится',-1],['Совсем не нравится',-2]],
-   q: [].concat(...AREAS.map((a, ai) => a[2].map(t => [a[1], t, ai])))},
-  {id:'s3', kind:'scale', title:'Что мне важно в работе', about:'Отметь, что для тебя ценно в будущей профессии', time:'2 минуты', w:.25,
-   opts:[['Очень важно',2],['Было бы неплохо',1],['Не важно',0]], q:[
-    [['df','fsu','pf'],'Мне важно помогать людям, которым трудно'],
-    [['pf','df'],'Мне важно видеть, как дети растут и учатся новому'],
-    [['if','egf','fmf'],'Мне важно постоянно узнавать новое и исследовать'],
-    [['fmf','egf'],'Мне важно работать с точными данными и получать ясный результат'],
-    [['ffk','egf'],'Мне важно много двигаться, а не сидеть за столом'],
-    [['frf','fiya','pf'],'Мне важно творить: писать, придумывать, выступать'],
-    [['fiya','fsu'],'Мне важно общаться с разными людьми и культурами'],
-    [['fsu','ffk'],'Мне важно вести команду и отвечать за результат'],
-    [['if','frf'],'Мне важно сохранять и передавать знания, традиции, культуру']]}
-];
-let ANS = store('ns-surveys2'); if (!ANS || typeof ANS !== 'object') ANS = {};
-const done = s => Array.isArray(ANS[s.id]) && ANS[s.id].length === s.q.length;
-const left = () => SURVEYS.filter(s => !done(s));
-const leftText = n => n === 1 ? 'Остался 1 опрос' : 'Осталось ' + n + ' опроса';
-/* профиль по Климову: сколько раз выбран каждый тип (из 8) */
-function ddoProfile() {
-  const c = {P:0, T:0, H:0, Z:0, A:0};
-  if (done(SURVEYS[0])) ANS.s1.forEach((a, i) => { c[DDO[i][a ? 2 : 0]]++; });
-  return Object.keys(c).map(k => ({k, n:c[k], t:TYPES[k]})).sort((x, y) => y.n - x.n);
-}
-/* области интересов: сумма баллов от −6 до +6 */
-function areaProfile() {
-  if (!done(SURVEYS[1])) return [];
-  return AREAS.map((a, ai) => ({name:a[0], v:a[2].reduce((s, t, j) => s + ANS.s2[ai * 3 + j], 0)})).sort((x, y) => y.v - x.v);
-}
-function calc() {
-  const res = F.map(f => ({f, v:0, why:[]})), R = id => res.find(r => r.f.id === id);
-  // 1. ДДО
-  if (done(SURVEYS[0])) {
-    const prof = ddoProfile(), s = {}; prof.forEach(p => s[p.k] = p.n / 8);
-    res.forEach(r => {
-      let num = 0, den = 0;
-      Object.keys(TYPES).forEach(k => { const w = TYPES[k].f[r.f.id] || 0; num += w * s[k]; den += w; });
-      if (den) r.v += SURVEYS[0].w * num / den;
-    });
-    prof.filter(p => p.n >= 5).forEach(p => Object.keys(p.t.f).forEach(id => { if (p.t.f[id] >= .6) R(id).why.push('Тебе близок тип профессий «' + p.t.name + '»'); }));
-  }
-  // 2–3. шкалы: учитываются только положительные ответы
-  SURVEYS.slice(1).forEach(s => {
-    if (!done(s)) return;
-    const got = {}, max = {};
-    s.q.forEach((q, i) => q[0].forEach(id => {
-      max[id] = (max[id] || 0) + 2; got[id] = (got[id] || 0) + Math.max(0, ANS[s.id][i]);
-      if (ANS[s.id][i] === 2) R(id).why.push(q[1]);
-    }));
-    res.forEach(r => { if (max[r.f.id]) r.v += s.w * got[r.f.id] / max[r.f.id]; });
-  });
-  return res.sort((a, b) => b.v - a.v);
-}
-function marks() {
-  const m = {}; if (left().length) return m;
-  calc().forEach((r, i) => { if (i < 3 && r.v >= .3) m[r.f.id] = {rank:i, why:r.why, label: i ? 'Подходит' : 'Ближе всего'}; });
-  return m;
-}
-const chip = k => k ? '<span class="chip' + (k.rank ? ' soft' : '') + '">' + k.label + '</span>' : '';
-const order = () => left().length ? F.slice() : calc().map(r => r.f);
-
-/* факультеты */
-function renderFaculties() {
-  const m = marks(), n = left().length;
-  $('fgrid').innerHTML = order().map((f, i) =>
-    '<a class="fcard' + (m[f.id] ? ' fit' : '') + '" href="#f-' + f.id + '">' + mascot(f.ear, i) + chip(m[f.id]) +
-    '<span class="ftext"><span class="fname">' + f.name + '</span><span class="fanimal">' + f.animal + '</span></span></a>').join('');
-  $('fhint').innerHTML = n ? 'Пройди <a href="#izuchi">три опроса</a>, и сайт отметит факультеты, которые тебе ближе.'
-    : Object.keys(m).length ? 'Первыми идут факультеты, которые ближе всего к твоим ответам. Они отмечены.'
-    : 'По твоим ответам ни один факультет не выделился, поэтому отметок нет.';
-}
-function showFaculty(id) {
-  const f = byId(id), o = order(), n = o[(o.indexOf(f) + 1) % o.length], k = marks()[id];
-  $('detail').innerHTML =
-    '<div class="detail-head">' + mascot(f.ear) + '<div>' + chip(k) + '<h2>' + f.name + '</h2><p class="say">«' + f.say + '»</p><p class="note">' + f.animal + '</p></div></div>' +
-    (k && k.why.length ? '<div class="why"><h4>Почему тебе может подойти</h4><ul>' + k.why.slice(0, 4).map(x => '<li>' + x + '</li>').join('') + '</ul></div>' : '') +
-    '<div class="detail-grid">' +
-    '<div><h4>Чему здесь учат</h4><p>' + f.learn + '</p></div>' +
-    '<div><h4>Кем ты станешь</h4><p>' + f.become + '</p></div>' +
-    '<div><h4>Тебе сюда, если ты</h4><ul>' + f.fit.map(x => '<li>' + x + '</li>').join('') + '</ul></div>' +
-    '<div><h4>Знаешь ли ты</h4><p>' + f.fact + '</p></div></div>' +
-    '<p class="note">Какие ЕГЭ нужны, зависит от профиля. Точный список публикует приёмная комиссия на <a href="https://yspu.org" target="_blank" rel="noopener">yspu.org</a>.</p>';
-  $('fnext').href = '#f-' + n.id; $('fnextName').textContent = n.name;
-}
-
-/* результаты */
-function profiles() {
-  const p = ddoProfile(), a = areaProfile().filter(x => x.v > 0).slice(0, 4);
-  return '<div class="profiles"><div class="prof"><h3>Тип профессий</h3><p class="note">Сколько раз из 8 ты выбрал занятия каждого типа</p>' +
-    p.map((x, i) => '<div class="prow' + (i === 0 ? ' lead' : '') + '"><div class="ptop"><span>' + x.t.name + '</span><span class="pn">' + x.n + ' из 8</span></div><span class="bar"><i style="width:' + (x.n / 8 * 100) + '%"></i></span>' +
-      (i === 0 ? '<p class="note">' + x.t.about + '</p>' : '') + '</div>').join('') + '</div>' +
-    '<div class="prof"><h3>Самые сильные интересы</h3><p class="note">Области, где больше всего ответов «нравится»</p>' +
-    (a.length ? a.map(x => '<div class="prow"><div class="ptop"><span>' + x.name + '</span><span class="pn">+' + x.v + '</span></div><span class="bar"><i style="width:' + (x.v / 6 * 100) + '%"></i></span></div>').join('')
-              : '<p>Ярко выраженных интересов пока не видно. Это нормально: попробуй разные занятия и вернись к опросу позже.</p>') + '</div></div>';
-}
-function renderResults() {
-  const n = left().length;
-  if (n) {
-    $('resLead').textContent = 'Результаты появятся, когда пройдёшь все три опроса. ' + leftText(n) + '.';
-    $('resBody').innerHTML = '<div class="ractions"><a class="btn" href="#izuchi">Перейти к опросам</a></div>';
-    return;
-  }
-  const c = calc(), m = marks(), top = c.filter(r => m[r.f.id]);
-  $('resLead').textContent = top.length
-    ? 'Эти факультеты ближе всего к твоему типу профессий, интересам и ценностям. Это подсказка, решение остаётся за тобой.'
-    : 'Ни один факультет не набрал заметного совпадения. Так бывает, если почти везде выбран ответ «не моё». Загляни к факультетам напрямую или пройди опросы ещё раз.';
-  const g = store('ns-grade');
-  $('resBody').innerHTML = '<div class="grade"><p>В каком ты классе?</p><div class="grade-row">' +
-    GRADES.map(x => '<button type="button" class="gchip' + (g === x ? ' on' : '') + '" data-grade="' + x + '">' + x + '</button>').join('') +
-    '</div><p class="note">Это нужно для отчёта по нашему проекту. Имя и контакты мы не собираем.</p></div>' +
-    (top.length ? '<div class="rtop">' + top.map(r =>
-      '<a class="rcard" href="#f-' + r.f.id + '">' + mascot(r.f.ear) + '<div class="rbody">' + chip(m[r.f.id]) + '<h3>' + r.f.name + '</h3><p class="say">«' + r.f.say + '»</p>' +
-      (r.why.length ? '<ul class="whyl">' + r.why.slice(0, 3).map(x => '<li>' + x + '</li>').join('') + '</ul>' : '') + '</div></a>').join('') + '</div>' : '') +
-    profiles() +
-    '<h3 class="rank-h">Все факультеты по совпадению</h3><div class="rank">' + c.map(r =>
-      '<a class="rrow" href="#f-' + r.f.id + '"><span class="rname">' + r.f.name + '</span><span class="bar"><i style="width:' + Math.round(r.v * 100) + '%"></i></span></a>').join('') + '</div>' +
-    '<div class="ractions"><a class="btn" href="#fakultety">Смотреть факультеты</a><a class="btn quiet" href="#izuchi">Пройти опросы заново</a></div>';
-}
-
-/* страница опросов */
-let cur = null, idx = 0, tmp = [];
-function renderSurveys() {
-  const l = left(), n = SURVEYS.length - l.length;
-  cur = null; $('quiz').hidden = true; $('surveys').hidden = false;
-  $('surveys').innerHTML = '<p class="sprog">Пройдено ' + n + ' из ' + SURVEYS.length + '</p><div class="bar"><i style="width:' + (n / SURVEYS.length * 100) + '%"></i></div><div class="slist">' +
-    SURVEYS.map((s, i) => '<div class="scard"><span class="num">' + (i + 1) + '</span><div class="sbody"><h3>' + s.title + '</h3><p>' + s.about + '. ' + s.q.length + (s.kind === 'pair' ? ' пар' : ' вопросов') + ', ' + s.time + '.</p></div><div class="act">' +
-      (done(s) ? '<span class="chip soft">Пройден</span><button class="link" type="button" data-start="' + s.id + '">Пройти заново</button>'
-               : '<button class="btn' + (s === l[0] ? '' : ' quiet') + '" type="button" data-start="' + s.id + '">Начать</button>') + '</div></div>').join('') + '</div>' +
-    (l.length ? '' : '<div class="sdone"><a class="btn" href="#rezultat">Посмотреть результаты</a><button class="link" type="button" id="resetAll">Сбросить все ответы</button></div>');
-}
-function renderQ() {
-  const q = cur.q[idx], pair = cur.kind === 'pair';
-  $('quiz').innerHTML =
-    '<div class="qhead"><span>' + cur.title + '</span><span class="qcount">' + (idx + 1) + ' из ' + cur.q.length + '</span></div>' +
-    '<div class="bar"><i style="width:' + (idx / cur.q.length * 100) + '%"></i></div>' +
-    '<p class="qtext' + (pair ? ' small' : '') + '">' + q[1] + '</p>' +
-    (pair ? '<div class="opts pair">' + q[2].map((t, i) => '<button class="opt" type="button" data-s="' + i + '">' + t + '</button>').join('') + '</div>'
-          : '<div class="opts n' + cur.opts.length + '">' + cur.opts.map(o => '<button class="opt" type="button" data-s="' + o[1] + '">' + o[0] + '</button>').join('') + '</div>') +
-    '<div class="qlinks">' + (idx ? '<button class="link" type="button" id="qback">Назад</button>' : '') + '<button class="link" type="button" id="toList">К списку опросов</button></div>';
-}
-function startSurvey(id) {
-  cur = SURVEYS.find(s => s.id === id); idx = 0; tmp = [];
-  $('surveys').hidden = true; $('quiz').hidden = false; renderQ();
-  const r = $('quiz').getBoundingClientRect();
-  if (r.top < 70 || r.top > innerHeight * .45) window.scrollTo({top: scrollY + r.top - 84, behavior: 'smooth'});
-}
-function refresh() {
-  const n = left().length, cta = $('heroCta');
-  renderFaculties(); renderResults();
-  $('navRes').hidden = !!n;
-  cta.textContent = !n ? 'Мои результаты' : n < SURVEYS.length ? 'Продолжить опросы' : 'Начать с себя';
-  cta.setAttribute('href', n ? '#izuchi' : '#rezultat');
-}
-$('surveys').addEventListener('click', e => {
-  const t = e.target;
-  if (t.dataset.start) startSurvey(t.dataset.start);
-  else if (t.id === 'resetAll') {
-    if (t.dataset.sure) { ANS = {}; store('ns-surveys2', ANS); refresh(); renderSurveys(); }
-    else { t.dataset.sure = '1'; t.textContent = 'Точно сбросить? Нажми ещё раз'; }
-  }
-});
-$('quiz').addEventListener('click', e => {
-  const t = e.target;
-  if (t.classList.contains('opt')) {
-    tmp.push(+t.dataset.s); idx++;
-    if (idx < cur.q.length) return renderQ();
-    ANS[cur.id] = tmp; store('ns-surveys2', ANS); refresh();
-    const l = left();
-    if (!l.length) { sendResult(); renderSurveys(); location.hash = 'rezultat'; return; }
-    $('quiz').innerHTML = '<div class="qhead"><span>' + cur.title + '</span><span>Пройден</span></div><div class="bar"><i style="width:100%"></i></div>' +
-      '<p class="qtext">Готово. ' + leftText(l.length) + '.</p>' +
-      '<div class="qlinks"><button class="btn" type="button" data-start="' + l[0].id + '">Дальше: ' + l[0].title + '</button><button class="link" type="button" id="toList">К списку опросов</button></div>';
-  } else if (t.dataset.start) startSurvey(t.dataset.start);
-  else if (t.id === 'qback') { tmp.pop(); idx--; renderQ(); }
-  else if (t.id === 'toList') renderSurveys();
-});
-
-/* отправка анонимных результатов в таблицу (работает, когда в config.js указан адрес) */
-const ENDPOINT = (window.NS_CONFIG && window.NS_CONFIG.endpoint) || '';
-const GRADES = ['8 класс', '9 класс', '10 класс', '11 класс', 'Другое'];
-function myId() {
-  let id = store('ns-id');
-  if (!id) { id = 'u' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); store('ns-id', id); }
-  return id;
-}
-function send(d) {
-  if (!ENDPOINT) return;
-  d.id = myId();
-  try { fetch(ENDPOINT, {method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(d)}).catch(() => {}); } catch (e) {}
-}
-function sendResult() {
-  const c = calc(), m = marks(), p = ddoProfile();
-  send({kind:'result', grade: store('ns-grade') || '', device: innerWidth < 760 ? 'телефон' : 'компьютер',
-    top: c.filter(r => m[r.f.id]).map(r => r.f.name),
-    leadType: p[0].t.name,
-    profile: p.map(x => x.t.name.replace('Человек — ', '') + ' ' + x.n).join(', '),
-    interests: areaProfile().filter(x => x.v > 0).slice(0, 4).map(x => x.name + ' +' + x.v).join(', '),
-    scores: c.map(r => r.f.name.replace(' факультет', '').replace('Факультет ', '') + ' ' + Math.round(r.v * 100)).join(', '),
-    answers: ANS});
-}
-$('resBody').addEventListener('click', e => {
-  const b = e.target.closest('[data-grade]'); if (!b) return;
-  store('ns-grade', b.dataset.grade); send({grade: b.dataset.grade});
-  document.querySelectorAll('[data-grade]').forEach(x => x.classList.toggle('on', x === b));
-});
-
-/* меню на телефоне */
-$('menuBtn').addEventListener('click', () => {
-  const top = document.querySelector('.top'), open = !top.classList.contains('open');
-  top.classList.toggle('open', open); $('menuBtn').setAttribute('aria-expanded', open);
-});
-window.addEventListener('hashchange', () => { document.querySelector('.top').classList.remove('open'); $('menuBtn').setAttribute('aria-expanded', 'false'); });
-
-/* страницы */
-const PAGES = ['glavnaya', 'izuchi', 'rezultat', 'fakultety', 'trevozhno', 'o-proekte'];
-function route() {
-  let h = (location.hash || '').slice(1), p = 'glavnaya';
-  if (h.indexOf('f-') === 0 && byId(h.slice(2))) { p = 'f'; showFaculty(h.slice(2)); }
-  else if (PAGES.indexOf(h) > -1) p = h;
-  document.querySelectorAll('.page').forEach(el => { el.hidden = el.dataset.page !== p; });
-  document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + (p === 'f' ? 'fakultety' : p)));
-  window.scrollTo(0, 0);
-}
-window.addEventListener('hashchange', route);
-refresh(); renderSurveys(); route();
-
-/* дыхание */
-let timer = null;
-$('breathBtn').addEventListener('click', () => {
-  const box = $('breath'), txt = $('breathTxt'), btn = $('breathBtn');
-  if (timer) { clearTimeout(timer); timer = null; box.className = 'breath'; txt.textContent = 'Готов?'; btn.textContent = 'Начать'; return; }
-  btn.textContent = 'Остановить';
-  let n = 0;
-  (function cycle() {
-    if (n++ >= 6) { timer = null; box.className = 'breath'; txt.textContent = 'Молодец'; btn.textContent = 'Ещё раз'; return; }
-    box.className = 'breath in'; txt.textContent = 'Вдох';
-    timer = setTimeout(() => { box.className = 'breath out'; txt.textContent = 'Выдох'; timer = setTimeout(cycle, 6000); }, 4000);
-  })();
-});
-
-/* опрос */
-$('poll').addEventListener('click', e => {
-  const b = e.target.closest('[data-v]'); if (!b) return;
-  store('ns-poll', b.dataset.v); send({poll: b.dataset.v});
-  document.querySelectorAll('#poll [data-v]').forEach(x => x.classList.toggle('on', x === b));
-  $('pollMsg').hidden = false;
-});
-
-</script>
+<script src="app.js"></script>
 </body>
 </html>
