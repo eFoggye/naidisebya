@@ -648,8 +648,184 @@ body[data-page="o-proekte"] .sky{--sky-bg:radial-gradient(44% 34% at 20% 14%,rgb
 .comp-close:hover{color:var(--head);border-color:#C9CED8}
 @media (max-width:1219px){.companion{display:none!important}}
 
+/* переключатель темы в шапке */
+.top-act{display:flex;align-items:center;gap:8px;margin-left:10px}
+.top-in .nav{margin-left:auto}
+.theme-btn{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.8);color:var(--head);display:grid;place-items:center;cursor:pointer;flex:none;transition:background .15s,border-color .15s,transform .2s var(--ease-out)}
+.theme-btn:hover{border-color:var(--blue);background:var(--blue-soft);color:var(--blue-deep)}
+.theme-btn:active{transform:scale(.94)}
+.theme-btn svg{width:19px;height:19px;display:block}
+.theme-btn .ic-sun{display:none}
+html[data-theme="dark"] .theme-btn .ic-moon{display:none}
+html[data-theme="dark"] .theme-btn .ic-sun{display:block}
 @media (max-width:760px){
-  .progs,.anx-grid,.careers-list{grid-template-columns:minmax(0,1fr)}
+  .top-in .nav{margin-left:0}
+  .top-act{margin-left:auto}
+}
+
+/* мини-инфа и фирменный акцент на карточках факультетов */
+.fcard{overflow:hidden}
+.fcard::before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--fac,var(--blue));opacity:.82;transition:height .2s var(--ease-out)}
+.fcard:hover::before{height:6px}
+.fmeta{font-size:.82rem;color:var(--muted);margin-top:4px;font-weight:500}
+.fcard.ege-match{border-color:var(--fac,var(--blue));box-shadow:0 0 0 1px var(--fac,var(--blue)),0 14px 30px -20px rgba(30,42,120,.35)}
+.fcard.ege-dim{opacity:.42;filter:saturate(.5)}
+.fcard.ege-dim:hover{opacity:.85;filter:none}
+
+/* фирменные цвета 9 факультетов на странице #f-* */
+body[data-page="f"][data-fac="if"]{--fac:#0D9488;--fac-soft:#E6FAF7;--fac-ink:#115E59}
+body[data-page="f"][data-fac="if"] .sky{--sky-bg:radial-gradient(45% 35% at 18% 16%,rgba(94,234,212,.38) 0,rgba(94,234,212,0) 70%),linear-gradient(180deg,#A6DFD7 0%,#D3F2ED 40%,#EFFAF8 76%,#F7FCFB 100%)}
+body[data-page="f"][data-fac="fmf"]{--fac:#9F1239;--fac-soft:#FDECEF;--fac-ink:#881337}
+body[data-page="f"][data-fac="fmf"] .sky{--sky-bg:radial-gradient(45% 35% at 84% 15%,rgba(251,182,206,.42) 0,rgba(251,182,206,0) 70%),linear-gradient(180deg,#E1B9C7 0%,#F2DCE4 40%,#FAF2F5 76%,#FDF9FA 100%)}
+body[data-page="f"][data-fac="egf"]{--fac:#0E7490;--fac-soft:#E4F6FA;--fac-ink:#155E75}
+body[data-page="f"][data-fac="egf"] .sky{--sky-bg:radial-gradient(45% 35% at 20% 16%,rgba(103,232,249,.38) 0,rgba(103,232,249,0) 70%),linear-gradient(180deg,#A3D9E8 0%,#D2EEF6 40%,#EEF8FB 76%,#F6FBFD 100%)}
+body[data-page="f"][data-fac="fiya"]{--fac:#DC2626;--fac-soft:#FEEEEE;--fac-ink:#991B1B}
+body[data-page="f"][data-fac="fiya"] .sky{--sky-bg:radial-gradient(45% 35% at 82% 16%,rgba(252,165,165,.38) 0,rgba(252,165,165,0) 70%),linear-gradient(180deg,#F2BABA 0%,#FADDDD 40%,#FDF2F2 76%,#FFF9F9 100%)}
+body[data-page="f"][data-fac="ffk"]{--fac:#65A30D;--fac-soft:#F1FAD9;--fac-ink:#3F6212}
+body[data-page="f"][data-fac="ffk"] .sky{--sky-bg:radial-gradient(45% 35% at 18% 16%,rgba(190,242,100,.38) 0,rgba(190,242,100,0) 70%),linear-gradient(180deg,#C4E09A 0%,#E2F1CB 40%,#F4FAEA 76%,#FAFDF5 100%)}
+body[data-page="f"][data-fac="pf"]{--fac:#D97706;--fac-soft:#FEF5DC;--fac-ink:#92400E}
+body[data-page="f"][data-fac="pf"] .sky{--sky-bg:radial-gradient(45% 35% at 82% 16%,rgba(253,224,71,.34) 0,rgba(253,224,71,0) 70%),linear-gradient(180deg,#F3D79B 0%,#FAEBCA 40%,#FDF7EA 76%,#FFFDF7 100%)}
+body[data-page="f"][data-fac="frf"]{--fac:#6D28D9;--fac-soft:#F1ECFE;--fac-ink:#5B21B6}
+body[data-page="f"][data-fac="frf"] .sky{--sky-bg:radial-gradient(45% 35% at 18% 16%,rgba(196,181,253,.42) 0,rgba(196,181,253,0) 70%),linear-gradient(180deg,#C5B8F5 0%,#E1DAFA 40%,#F4F1FD 76%,#FAF8FE 100%)}
+body[data-page="f"][data-fac="df"]{--fac:#EA580C;--fac-soft:#FFF0E3;--fac-ink:#9A3412}
+body[data-page="f"][data-fac="df"] .sky{--sky-bg:radial-gradient(45% 35% at 82% 16%,rgba(253,186,116,.4) 0,rgba(253,186,116,0) 70%),linear-gradient(180deg,#F4C8A6 0%,#FAE3D1 40%,#FDF4EC 76%,#FFFAF6 100%)}
+body[data-page="f"][data-fac="fsu"]{--fac:#2563EB;--fac-soft:#E7F0FF;--fac-ink:#1D4ED8}
+body[data-page="f"][data-fac="fsu"] .sky{--sky-bg:radial-gradient(45% 35% at 18% 16%,rgba(147,197,253,.42) 0,rgba(147,197,253,0) 70%),linear-gradient(180deg,#A6C7FF 0%,#D3E4FF 40%,#EEF5FF 76%,#F7FAFF 100%)}
+.detail{position:relative;overflow:hidden}
+.detail::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:var(--fac,var(--blue))}
+body[data-page="f"] .detail-careers{background:var(--fac-soft,#F8FAFF);border-color:color-mix(in srgb,var(--fac,var(--blue)) 18%,transparent)}
+body[data-page="f"] .detail-careers h4,body[data-page="f"] .ptag.acc{color:var(--fac-ink,var(--blue-deep))}
+body[data-page="f"] .ptag.acc{background:var(--fac-soft,var(--blue-soft))}
+body[data-page="f"] .prog-card{border-top:3px solid color-mix(in srgb,var(--fac,var(--blue)) 55%,transparent)}
+body[data-page="f"] .comp-bubble{border-color:color-mix(in srgb,var(--fac,var(--blue)) 28%,transparent)}
+
+/* панель инструментов на странице факультетов (Калькулятор ЕГЭ и Сравнение) */
+.fac-tools{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:20px}
+.tool-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.92);color:var(--head);font:600 .95rem var(--font-body);cursor:pointer;box-shadow:0 4px 14px -8px rgba(16,24,40,.18);transition:border-color .15s,background .15s,color .15s,transform .2s var(--ease-out)}
+.tool-btn:hover{border-color:var(--blue);transform:translateY(-1px)}
+.tool-btn.on{background:var(--blue);border-color:var(--blue-deep);color:#fff}
+.tool-panel{margin-bottom:24px;background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:26px;padding:clamp(20px,3.5vw,32px);box-shadow:var(--shadow);animation:rise .35s var(--ease-out)}
+.tool-panel h3{font-size:1.3rem;color:var(--head);margin-bottom:6px}
+.tool-sub{color:var(--muted);font-size:.95rem;margin-bottom:18px}
+
+/* калькулятор ЕГЭ */
+.ege-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.echip{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--fg);font:500 .9rem var(--font-body);cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.echip:hover{border-color:var(--blue)}
+.echip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.echip.dvi.on{background:#0F766E;border-color:#0F766E}
+.ege-ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding:14px 18px;border-radius:16px;background:#F8FAFC;border:1px solid var(--line);margin-bottom:18px}
+.ege-score{display:flex;align-items:center;gap:12px;flex:1 1 260px}
+.ege-score input[type="range"]{flex:1;accent-color:var(--blue);cursor:pointer}
+.ege-val{font-weight:700;color:var(--head);font-variant-numeric:tabular-nums;min-width:68px;text-align:right}
+.ege-toggle{display:inline-flex;align-items:center;gap:8px;font-size:.9rem;color:var(--fg);cursor:pointer;user-select:none}
+.ege-toggle input{accent-color:var(--blue);width:16px;height:16px}
+.ege-summary{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;font-size:.93rem;color:var(--muted)}
+.ege-summary strong{color:var(--head)}
+.ege-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ege-item{display:flex;flex-direction:column;gap:6px;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:#fff;text-decoration:none;color:var(--fg);transition:transform .18s var(--ease-out),border-color .15s,box-shadow .18s}
+.ege-item:hover{transform:translateY(-2px);border-color:var(--blue);box-shadow:0 10px 24px -16px rgba(16,24,40,.28)}
+.ege-item-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.ege-item-title{font-weight:600;color:var(--head);font-size:.96rem;line-height:1.3}
+.ege-item-fac{font-size:.82rem;color:var(--muted)}
+.ege-badge{display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;font-size:.76rem;font-weight:600;white-space:nowrap;flex:none}
+.ege-badge.ok{background:#DCFCE7;color:#166534}
+.ege-badge.paid{background:#FEF3C7;color:#92400E}
+.ege-badge.low{background:#F1F5F9;color:#475569}
+
+/* сравнение 2 факультетов */
+.cmp-presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.cmp-bar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.cmp-select{width:100%;min-height:44px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--head);font:600 .95rem var(--font-body);cursor:pointer}
+.cmp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cmp-col{background:#F8FAFC;border:1px solid var(--line);border-top:4px solid var(--fac,var(--blue));border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:14px}
+.cmp-head{display:flex;align-items:center;gap:12px}
+.cmp-head img{width:56px;height:56px;object-fit:contain;flex:none}
+.cmp-head h4{margin:0;font-size:1.05rem;color:var(--head);font-family:var(--font-display)}
+.cmp-row{display:flex;flex-direction:column;gap:4px;padding-top:10px;border-top:1px solid var(--line);font-size:.9rem}
+.cmp-row b{font-size:.78rem;text-transform:uppercase;letter-spacing:.03em;color:var(--muted)}
+.cmp-row ul{padding-left:1.1em;display:flex;flex-direction:column;gap:4px}
+
+/* плавный FAQ с подсветкой открытого вопроса */
+.faq{padding:10px clamp(12px,2.5vw,18px);gap:6px}
+.faq details{border:1px solid transparent;border-radius:16px;padding:0;transition:background .25s var(--ease-out),border-color .25s var(--ease-out)}
+.faq details+details{border-top:0}
+.faq details[open]{background:var(--blue-soft);border-color:color-mix(in srgb,var(--blue) 22%,transparent)}
+.faq summary{padding:18px 18px;border-radius:16px;transition:color .15s}
+.faq details:not([open]) summary:hover{color:var(--blue)}
+.faq-a{overflow:hidden;transition:height .32s var(--ease-out),opacity .28s var(--ease-out)}
+.faq details p{padding:0 18px 18px;margin:0;color:var(--fg);opacity:.86;animation:none!important}
+
+/* дышащий зверёк в круге спокойного дыхания */
+.breath{position:relative;width:168px;height:168px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transform:scale(.82)}
+.breath-pet{width:74px;height:74px;object-fit:contain;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 6px 10px rgba(30,42,120,.14));transition:transform 4s ease-in-out}
+.breath.in .breath-pet{transform:scale(1.12) translateY(-4px);transition:transform 4s ease-in-out}
+.breath.out .breath-pet{transform:scale(.94) translateY(3px);transition:transform 6s ease-in-out}
+.breath span{font-size:.95rem;font-weight:600}
+
+/* ===== НОЧНОЙ РЕЖИМ («Вечернее небо») ===== */
+html[data-theme="dark"]{color-scheme:dark;--bg:#0B1222;--tint:transparent;--card:#131D33;--fg:#DCE4F5;--muted:#94A3B8;--line:rgba(148,163,184,.2);--blue:#7080FF;--blue-deep:#5768F5;--blue-soft:rgba(112,128,255,.18);--head:#F8FAFC;--shadow:0 1px 2px rgba(0,0,0,.3),0 24px 56px -28px rgba(0,0,0,.65)}
+html[data-theme="dark"] body{background:#0B1222}
+html[data-theme="dark"] .sky{background:radial-gradient(55% 40% at 80% 10%,rgba(99,102,241,.22) 0,transparent 70%),radial-gradient(45% 35% at 15% 20%,rgba(56,189,248,.14) 0,transparent 70%),linear-gradient(180deg,#091024 0%,#0E1730 45%,#121E3D 100%)!important}
+html[data-theme="dark"] body[data-page="f"] .sky{background:radial-gradient(50% 38% at 80% 12%,color-mix(in srgb,var(--fac,#6366F1) 26%,transparent) 0,transparent 72%),linear-gradient(180deg,#091024 0%,#0E1730 48%,#121E3D 100%)!important}
+html[data-theme="dark"] .sky::before{background:
+  radial-gradient(1.5px 1.5px at 12% 14%,#fff 90%,transparent),
+  radial-gradient(2px 2px at 26% 8%,rgba(255,255,255,.9) 90%,transparent),
+  radial-gradient(1.5px 1.5px at 41% 22%,rgba(224,231,255,.85) 90%,transparent),
+  radial-gradient(2px 2px at 58% 11%,#fff 90%,transparent),
+  radial-gradient(1.5px 1.5px at 73% 19%,rgba(191,219,254,.9) 90%,transparent),
+  radial-gradient(2px 2px at 87% 9%,#fff 90%,transparent),
+  radial-gradient(1.5px 1.5px at 19% 38%,rgba(255,255,255,.75) 90%,transparent),
+  radial-gradient(1.5px 1.5px at 66% 35%,rgba(255,255,255,.7) 90%,transparent),
+  radial-gradient(2px 2px at 91% 31%,rgba(224,231,255,.85) 90%,transparent),
+  radial-gradient(1.5px 1.5px at 8% 58%,rgba(255,255,255,.65) 90%,transparent),
+  radial-gradient(1.5px 1.5px at 48% 52%,rgba(255,255,255,.6) 90%,transparent),
+  radial-gradient(2px 2px at 78% 62%,rgba(255,255,255,.7) 90%,transparent),
+  radial-gradient(1.5px 1.5px at 31% 74%,rgba(255,255,255,.6) 90%,transparent),
+  radial-gradient(22% 14% at 20% 24%,rgba(129,140,248,.09) 0,transparent 70%),
+  radial-gradient(26% 15% at 78% 48%,rgba(56,189,248,.07) 0,transparent 70%);
+  animation:twinkle 7s ease-in-out infinite alternate}
+html[data-theme="dark"] .sky::after{background:
+  radial-gradient(1.5px 1.5px at 16% 26%,rgba(255,255,255,.8) 90%,transparent),
+  radial-gradient(2px 2px at 34% 16%,rgba(199,210,254,.9) 90%,transparent),
+  radial-gradient(1.5px 1.5px at 52% 28%,rgba(255,255,255,.75) 90%,transparent),
+  radial-gradient(2px 2px at 81% 22%,rgba(255,255,255,.85) 90%,transparent),
+  radial-gradient(1.5px 1.5px at 94% 46%,rgba(255,255,255,.7) 90%,transparent),
+  radial-gradient(1.5px 1.5px at 24% 66%,rgba(255,255,255,.65) 90%,transparent),
+  radial-gradient(2px 2px at 62% 78%,rgba(224,231,255,.75) 90%,transparent);
+  animation:twinkle 10s ease-in-out infinite alternate-reverse}
+@keyframes twinkle{from{opacity:.55;transform:none}to{opacity:1;transform:none}}
+html[data-theme="dark"] .top-in{background:rgba(15,23,42,.88);border:1px solid var(--line);box-shadow:0 12px 32px -12px rgba(0,0,0,.6)}
+html[data-theme="dark"] .theme-btn,html[data-theme="dark"] .menu-btn,html[data-theme="dark"] .btn.quiet,html[data-theme="dark"] .gchip,html[data-theme="dark"] .echip,html[data-theme="dark"] .cmp-select,html[data-theme="dark"] .tool-btn{background:#18233D;color:var(--head);border-color:var(--line)}
+html[data-theme="dark"] .btn.quiet:hover,html[data-theme="dark"] .btn.quiet.on,html[data-theme="dark"] .tool-btn:hover{background:#213052;border-color:var(--blue)}
+html[data-theme="dark"] .tool-btn.on,html[data-theme="dark"] .echip.on,html[data-theme="dark"] .gchip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+html[data-theme="dark"] .peek-wrap{background:linear-gradient(180deg,rgba(24,35,61,.62) 0%,rgba(19,29,51,.88) 100%);border-color:var(--line)}
+html[data-theme="dark"] .peek-tip{background:#1E2B4A;color:var(--head);border-color:var(--line)}
+html[data-theme="dark"] .steps,html[data-theme="dark"] .doors,html[data-theme="dark"] .fgrid,html[data-theme="dark"] .slist,html[data-theme="dark"] .rtop,html[data-theme="dark"] .profiles,html[data-theme="dark"] .anx-wrap,html[data-theme="dark"] .progs,html[data-theme="dark"] .about-grid,html[data-theme="dark"] .opts{background:rgba(15,23,42,.56);border-color:var(--line)}
+html[data-theme="dark"] .steps li,html[data-theme="dark"] .door,html[data-theme="dark"] .fcard,html[data-theme="dark"] .scard,html[data-theme="dark"] .rcard,html[data-theme="dark"] .prof,html[data-theme="dark"] .anx-card,html[data-theme="dark"] .prog-card,html[data-theme="dark"] .about-grid>div,html[data-theme="dark"] .detail,html[data-theme="dark"] .quiz,html[data-theme="dark"] .books-box,html[data-theme="dark"] .breath-box,html[data-theme="dark"] .tool-panel,html[data-theme="dark"] .ege-item,html[data-theme="dark"] .faq,html[data-theme="dark"] .rank{background:#131D33;border-color:var(--line);color:var(--fg)}
+html[data-theme="dark"] .opt{background:#182440;color:var(--head);border-color:var(--line)}
+html[data-theme="dark"] .opt:hover,html[data-theme="dark"] .opt.picked{background:var(--blue);color:#fff;border-color:var(--blue)}
+html[data-theme="dark"] .dean-box,html[data-theme="dark"] .detail-fact,html[data-theme="dark"] .ege-ctrl,html[data-theme="dark"] .cmp-col{background:#18233D;border-color:var(--line)}
+html[data-theme="dark"] body[data-page="f"] .detail-careers{background:color-mix(in srgb,var(--fac,#6366F1) 14%,#131D33);border-color:color-mix(in srgb,var(--fac,#6366F1) 35%,transparent)}
+html[data-theme="dark"] body[data-page="f"] .detail-careers h4,html[data-theme="dark"] body[data-page="f"] .ptag.acc{color:#F8FAFC}
+html[data-theme="dark"] body[data-page="f"] .ptag.acc{background:color-mix(in srgb,var(--fac,#6366F1) 30%,#18233D)}
+html[data-theme="dark"] .ptag{background:#1E2B4A;color:#CBD5E1}
+html[data-theme="dark"] .ege-badge.ok{background:rgba(34,197,94,.22);color:#86EFAC}
+html[data-theme="dark"] .ege-badge.paid{background:rgba(245,158,11,.22);color:#FDE68A}
+html[data-theme="dark"] .ege-badge.low{background:rgba(148,163,184,.18);color:#CBD5E1}
+html[data-theme="dark"] .anx-badge.warn{background:rgba(245,158,11,.22);color:#FDE68A}
+html[data-theme="dark"] .anx-badge.high{background:rgba(239,68,68,.24);color:#FCA5A5}
+html[data-theme="dark"] .comp-bubble,html[data-theme="dark"] .comp-bubble::before,html[data-theme="dark"] .comp-bubble::after,html[data-theme="dark"] .comp-close{background:#18233D;color:var(--head);border-color:var(--line)}
+html[data-theme="dark"] .nav{background:transparent}
+@media (max-width:760px){
+  html[data-theme="dark"] .nav{background:#131D33;border:1px solid var(--line)}
+}
+html[data-theme="dark"] .foot{background:rgba(11,18,34,.78);border-top-color:var(--line)}
+html[data-theme="dark"] .fcard:hover,html[data-theme="dark"] .rcard:hover{background:#182440}
+html[data-theme="dark"] .hero h1{background:linear-gradient(100deg,#F8FAFC 0 42%,#93A4FF 50%,#F8FAFC 58% 100%) 100% 0/250% 100% no-repeat;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+
+@media (max-width:760px){
+  .progs,.anx-grid,.careers-list,.ege-list,.cmp-bar,.cmp-grid{grid-template-columns:minmax(0,1fr)}
   .prog-card,.anx-card{padding:18px}
   .peek-wrap{padding:14px 10px 16px;border-radius:24px}
   .peek{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 6px}
@@ -672,7 +848,6 @@ body[data-page="o-proekte"] .sky{--sky-bg:radial-gradient(44% 34% at 20% 14%,rgb
 <header class="top">
   <div class="wrap top-in">
     <a class="brand" href="#glavnaya">Найди себя</a>
-    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mainNav"><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>Меню</button>
     <nav class="nav" id="mainNav" aria-label="Разделы сайта">
       <a href="#izuchi">Изучи себя</a>
       <a href="#rezultat" id="navRes" hidden>Мои результаты</a>
@@ -680,6 +855,13 @@ body[data-page="o-proekte"] .sky{--sky-bg:radial-gradient(44% 34% at 20% 14%,rgb
       <a href="#trevozhno">Если тревожно</a>
       <a href="#o-proekte">О проекте</a>
     </nav>
+    <div class="top-act">
+      <button class="theme-btn" id="themeBtn" type="button" aria-label="Переключить вечернюю тему" title="Вечернее небо">
+        <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+      </button>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mainNav"><span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>Меню</button>
+    </div>
   </div>
 </header>
 
@@ -755,6 +937,12 @@ body[data-page="o-proekte"] .sky{--sky-bg:radial-gradient(44% 34% at 20% 14%,rgb
         <p>Выбери любого, и он расскажет о своём факультете сам.</p>
         <p class="hint" id="fhint"></p>
       </div>
+      <div class="fac-tools">
+        <button class="tool-btn" id="btnEge" type="button" aria-expanded="false">Калькулятор ЕГЭ: куда я пройду?</button>
+        <button class="tool-btn" id="btnCmp" type="button" aria-expanded="false">Сравнить два факультета</button>
+      </div>
+      <section class="tool-panel" id="egePanel" hidden></section>
+      <section class="tool-panel" id="cmpPanel" hidden></section>
       <div class="fgrid" id="fgrid"></div>
     </div>
   </section>
@@ -847,10 +1035,13 @@ body[data-page="o-proekte"] .sky{--sky-bg:radial-gradient(44% 34% at 20% 14%,rgb
       </div>
 
       <div class="breath-box">
-        <div class="breath" id="breath"><span id="breathTxt">Готов?</span></div>
+        <div class="breath" id="breath">
+          <img class="breath-pet" src="img/fsu.webp" alt="" width="74" height="74" decoding="async">
+          <span id="breathTxt">Готов?</span>
+        </div>
         <div class="breath-text">
           <h3>Минута спокойного дыхания</h3>
-          <p>Вдох на 4 счёта, выдох на 6. Медленный выдох помогает телу успокоиться.</p>
+          <p>Вдох на 4 счёта, выдох на 6. Дыши вместе с Корги — медленный выдох помогает телу успокоиться.</p>
           <button class="btn" id="breathBtn" type="button">Начать</button>
         </div>
       </div>

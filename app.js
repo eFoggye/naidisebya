@@ -7,7 +7,7 @@ if (window.top !== window.self) {
 /* если в системе включено «уменьшить движение», анимации выключаются */
 const REDUCED = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 const F = [
-  {id:'if', name:'Исторический факультет', animal:'Орлёнок', ear:'if',
+  {id:'if', color:'#0D9488', name:'Исторический факультет', animal:'Орлёнок', ear:'if',
    say:'Я помню, с чего всё начиналось, и люблю докапываться до причин.',
    learn:'История России и мира, обществознание, право, политология, социология, работа с источниками и архивами.',
    become:'Не только учитель истории и обществознания. Выпускники работают в образовании, науке, музеях, медиа, туризме, правоохранительных и государственных органах.',
@@ -22,19 +22,22 @@ const F = [
    dean:{role:'Декан', name:'Ермаков Александр Михайлович', photo:'img/deans/if.webp', addr:'Которосльная наб., 46в, каб. 401', phone:'(4852) 72-76-03', email:'dec.his@yspu.org'},
    programs:[
      {title:'Обществознание и социально-политическая работа', code:'44.03.01 Педагогическое образование', years:'4 года',
+      req:['ru','soc'], opt:['hist','lit'], dvi:'', budget:211, paid:156,
       desc:'Взаимодействие общества и власти, политология, социология, конфликтология, история госуправления и методика обучения обществознанию.',
       ege:'Русский язык (42), Обществознание (42); по выбору: История (38) или Литература (40).',
       score:'Бюджет 2026: 211 · Платно: 156', price:'165 000 ₽/год'},
      {title:'Правоведение и правоохранительная деятельность', code:'44.03.04 Профессиональное обучение (по отраслям)', years:'4 года',
+      req:['ru','soc'], opt:['hist','math','lang','lit'], dvi:'', budget:229, paid:140,
       desc:'Углублённое изучение права (уголовное, гражданское, конституционное, административное), практика в судах, органах власти и правоохранительных органах.',
       ege:'Русский язык (42), Обществознание (42); по выбору: История (38), Математика (40), Английский язык (35) или Литература (40).',
       score:'Бюджет 2026: 229 · Платно: 140', price:'165 000 ₽/год'},
      {title:'История, География', code:'44.03.05 Педагогическое образование (два профиля)', years:'5 лет',
+      req:['ru','hist'], opt:['soc','geo','bio','lit'], dvi:'', budget:197, paid:157,
       desc:'Двойная подготовка на стыке истории и географии: для школ, колледжей, музеев, архивов, туризма и органов госуправления.',
       ege:'Русский язык (42), История (38); по выбору: Обществознание (42), География (40), Биология (39) или Литература (40).',
       score:'Бюджет 2026: 197 · Платно: 157', price:'165 000 ₽/год'}
    ]},
-  {id:'fmf', name:'Физико-математический факультет', animal:'Совушка', ear:'fmf',
+  {id:'fmf', color:'#9F1239', name:'Физико-математический факультет', animal:'Совушка', ear:'fmf',
    say:'Мне нравятся задачи, у которых есть точный ответ. И те, у которых его пока нет.',
    learn:'Математика, информатика, программирование, экономика, 3D-моделирование, робототехника и методика преподавания.',
    become:'Фундаментальная база для преподавания, IT, аналитики данных, экономики и технологических проектов.',
@@ -48,19 +51,22 @@ const F = [
    dean:{role:'Декан', name:'Мухамедьярова Наталья Андреевна', photo:'img/deans/fmf.webp', addr:'ул. Республиканская, 108/1', phone:'(4852) 72-85-70', email:'vk.com/fmfyspu'},
    programs:[
      {title:'Технология и предпринимательство', code:'44.03.05 Педагогическое образование (два профиля)', years:'5 лет',
+      req:['ru','math'], opt:['soc','phys','inf'], dvi:'', budget:194, paid:155,
       desc:'Образовательная робототехника, 3D-моделирование и прототипирование, современные технологии производства, стартапы, маркетинг и управление проектами.',
       ege:'Русский язык (42), Математика (40); по выбору: Обществознание (42), Физика (40) или Информатика (45).',
       score:'Бюджет 2026: 194 · Платно: 155', price:'160 000 ₽/год'},
      {title:'Математика, Экономика', code:'44.03.05 Педагогическое образование (два профиля)', years:'5 лет',
+      req:['ru','math'], opt:['soc','inf','phys'], dvi:'', budget:202, paid:137,
       desc:'Алгебра, геометрия, матанализ вместе с микро- и макроэкономикой и математическими методами анализа экономических процессов.',
       ege:'Русский язык (42), Математика (40); по выбору: Обществознание (42), Информатика (45) или Физика (40).',
       score:'Бюджет 2026: 202 · Платно: 137', price:'160 000 ₽/год'},
      {title:'Информационные технологии, Математика', code:'44.03.05 Педагогическое образование (два профиля)', years:'5 лет',
+      req:['ru','math'], opt:['soc','inf','phys'], dvi:'', budget:196, paid:150,
       desc:'Программирование, компьютерное моделирование, информационные системы и безопасность в сочетании с глубокой математической подготовкой.',
       ege:'Русский язык (42), Математика (40); по выбору: Обществознание (42), Информатика (45) или Физика (40).',
       score:'Бюджет 2026: 196 · Платно: 150', price:'160 000 ₽/год'}
    ]},
-  {id:'egf', name:'Естественно-географический факультет', animal:'Овечка', ear:'egf',
+  {id:'egf', color:'#0E7490', name:'Естественно-географический факультет', animal:'Овечка', ear:'egf',
    say:'Я знаю каждый луг и каждую травинку. Пойдём, покажу.',
    learn:'Биология, химия, фармтехнологии, география, туризм, экология, безопасность жизнедеятельности и полевые практики.',
    become:'Широкий выбор путей: от экологии, картографии и биотехнологий до туризма, преподавания и служб безопасности.',
@@ -75,19 +81,22 @@ const F = [
    dean:{role:'И.о. декана', name:'Харисова Инга Геннадьевна', photo:'img/deans/egf.webp', addr:'Которосльная наб., 46', phone:'(4852) 73-07-62, 32-92-05', email:'dec.egf@yspu.org'},
    programs:[
      {title:'Био- и фармтехнологии', code:'06.03.01 Биология', years:'4 года',
+      req:['ru','bio'], opt:['math','chem','phys','inf'], dvi:'', budget:200, paid:137,
       desc:'Стык биологии, химии, физики и генной инженерии: создание лекарственных препаратов, диагностика, свойства живых организмов и стажировки на технологических площадках.',
       ege:'Русский язык (42), Биология (39); по выбору: Математика (40), Химия (39), Физика (40) или Информатика (45).',
       score:'Бюджет 2026: 200 · Платно: 137', price:'174 640 ₽/год'},
      {title:'География и туризм', code:'44.03.01 Педагогическое образование', years:'4 года',
+      req:['ru','geo'], opt:['soc','bio','math','hist'], dvi:'', budget:182, paid:137,
       desc:'Изучение географии, краеведения, рекреационных ресурсов, организации туристических маршрутов и методики преподавания географии.',
       ege:'Русский язык (42), География (40); по выбору: Обществознание (42), Биология (39), Математика (40) или История (38).',
       score:'Бюджет 2026: 182 · Платно: 137', price:'165 000 ₽/год'},
      {title:'Безопасность жизнедеятельности, Физическая культура и спорт', code:'44.03.05 Педагогическое образование (два профиля)', years:'5 лет',
+      req:['ru','soc'], opt:[], dvi:'Общая физподготовка', budget:161, paid:121,
       desc:'Экологическая, пожарная, производственная и информационная безопасность вместе с подготовкой в сфере физкультуры, спорта и ЗОЖ.',
       ege:'Русский язык (42), Обществознание (42), ДВИ: Общая физическая подготовка (24).',
       score:'Бюджет 2026: 161 · Платно: 121', price:'165 000 ₽/год'}
    ]},
-  {id:'fiya', name:'Факультет иностранных языков', animal:'Львёнок', ear:'fiya',
+  {id:'fiya', color:'#DC2626', name:'Факультет иностранных языков', animal:'Львёнок', ear:'fiya',
    say:'Я говорю на нескольких языках и везде чувствую себя как дома.',
    learn:'Два иностранных языка на рабочем уровне (английский, французский, немецкий, итальянский, китайский), перевод и межкультурная коммуникация.',
    become:'Знание языков открывает двери в перевод, образование, международный бизнес, медиа, локализацию и туризм.',
@@ -102,23 +111,27 @@ const F = [
    dean:{role:'Декан', name:'Аверина Мария Николаевна', photo:'img/deans/fiya.webp', addr:'ЯГПУ им. К. Д. Ушинского', phone:'', email:''},
    programs:[
      {title:'Английский язык, Иностранный язык (французский, немецкий)', code:'44.03.05 Педагогическое образование (два профиля)', years:'5 лет',
+      req:['ru','lang'], opt:['soc','lit'], dvi:'', budget:205, paid:127,
       desc:'Подготовка преподавателей сразу двух иностранных языков для школ, колледжей, языковых центров и образовательных проектов.',
       ege:'Русский язык (42), Иностранный язык (35); по выбору: Обществознание (42) или Литература (40).',
       score:'Бюджет 2026: 205 · Платно: 127', price:'165 000 ₽/год'},
      {title:'Французский язык, Английский язык', code:'44.03.05 Педагогическое образование (два профиля)', years:'5 лет',
+      req:['ru','lang'], opt:['soc','lit'], dvi:'', budget:204, paid:161,
       desc:'Углублённое изучение французского и английского все 5 лет, возможность сдачи DELF-DALF и участия в партнёрских программах во Франции.',
       ege:'Русский язык (42), Иностранный язык (35); по выбору: Обществознание (42) или Литература (40).',
       score:'Бюджет 2026: 204 · Платно: 161', price:'165 000 ₽/год'},
      {title:'Перевод и прикладная лингвистика', code:'45.03.02 Лингвистика', years:'4 года',
+      req:['ru','lang'], opt:['soc','hist','lit'], dvi:'', budget:null, paid:157,
       desc:'Устный и письменный перевод (первый язык — английский, второй — немецкий, французский или итальянский) для международных компаний, конференций и медиа.',
       ege:'Русский язык (42), Иностранный язык (35); по выбору: Обществознание (42), История (38) или Литература (40).',
       score:'Платно 2026: 157 (бюджетных мест нет)', price:'165 000 ₽/год'},
      {title:'Китайский язык и межкультурная коммуникация', code:'45.03.02 Лингвистика', years:'4 года',
+      req:['ru','lang'], opt:['soc','hist','lit'], dvi:'', budget:null, paid:135,
       desc:'Профессиональный перевод и межкультурная коммуникация: первый иностранный язык — китайский, второй — английский.',
       ege:'Русский язык (42), Иностранный язык (35); по выбору: Обществознание (42), История (38) или Литература (40).',
       score:'Платно 2026: 135 (бюджетных мест нет)', price:'180 000 ₽/год'}
    ]},
-  {id:'ffk', name:'Факультет физической культуры', animal:'Тигрёнок', ear:'ffk',
+  {id:'ffk', color:'#65A30D', name:'Факультет физической культуры', animal:'Тигрёнок', ear:'ffk',
    say:'Я не могу долго сидеть на месте. Движение помогает мне думать.',
    learn:'Анатомия и физиология, биохимия, биомеханика, спортивная медицина, ЛФК, игровые и циклические виды спорта, спортивный менеджмент.',
    become:'Работа не ограничивается школьным спортзалом — выпускники востребованы в тренерстве, фитнесе, оздоровлении и управлении спортом.',
@@ -133,11 +146,12 @@ const F = [
    dean:{role:'И.о. декана', name:'Ступина Галина Евгеньевна', addr:'Которосльная наб., 46а', phone:'(4852) 72-84-85, 32-93-32', email:'dec.ffk@yspu.org'},
    programs:[
      {title:'Физическая культура и спорт', code:'44.03.01 Педагогическое образование', years:'4 года',
+      req:['ru','soc'], opt:[], dvi:'Общая физподготовка', budget:173, paid:118,
       desc:'Массовый спорт, спорт высших достижений, адаптивная физкультура для людей с ОВЗ, гимнастика, плавание, лёгкая атлетика, игровые виды и менеджмент спорта.',
       ege:'Русский язык (42), Обществознание (42), ДВИ: Общая физическая подготовка (24).',
       score:'Бюджет 2026: 173 · Платно: 118', price:'165 000 ₽/год'}
    ]},
-  {id:'pf', name:'Педагогический факультет', animal:'Котёнок', ear:'pf',
+  {id:'pf', color:'#D97706', name:'Педагогический факультет', animal:'Котёнок', ear:'pf',
    say:'Я умею слушать малышей и знаю сто игр на любой случай.',
    learn:'Дошкольное и начальное образование, детская психология, методики обучения, музыкальная культура и исполнительское искусство.',
    become:'Профессии в школах, детских садах, музыкальных студиях, частных центрах развития и современных образовательных проектах.',
@@ -152,19 +166,22 @@ const F = [
    dean:{role:'Декан', name:'Слепко Юрий Николаевич', photo:'img/deans/pf.webp', addr:'ул. Угличская, 72', phone:'(4852) 51-96-56, 72-23-28', email:'pf-6@rambler.ru'},
    programs:[
      {title:'Дошкольное образование', code:'44.03.01 Педагогическое образование', years:'4 года',
+      req:['ru','soc'], opt:[], dvi:'Основы педагогики', budget:190, paid:169,
       desc:'Развитие детей раннего и дошкольного возраста, подготовка к школе, создание безопасной развивающей среды и работа с разными образовательными потребностями.',
       ege:'Русский язык (42), Обществознание (42), ДВИ: Основы педагогической деятельности (36).',
       score:'Бюджет 2026: 190 · Платно: 169', price:'160 000 ₽/год'},
      {title:'Начальное образование', code:'44.03.01 Педагогическое образование', years:'4 года',
+      req:['ru','soc'], opt:[], dvi:'Основы педагогики', budget:211, paid:165,
       desc:'Методики преподавания всех предметов начальной школы, возрастная психология младших школьников, игровые и проектные технологии.',
       ege:'Русский язык (42), Обществознание (42), ДВИ: Основы педагогической деятельности (36).',
       score:'Бюджет 2026: 211 · Платно: 165', price:'160 000 ₽/год'},
      {title:'Музыкальная культура и исполнительское искусство', code:'44.03.01 Педагогическое образование', years:'4 года',
+      req:['ru','soc'], opt:[], dvi:'Вокально-исполнительское творчество', budget:185, paid:null,
       desc:'Стык музыкального исполнительства и педагогики искусства: вокал, инструмент, дирижёрско-хоровые навыки и организация музыкальной деятельности.',
       ege:'Русский язык (42), Обществознание (42), ДВИ: Вокально-исполнительское творчество (24).',
       score:'Бюджет 2026: 185 · Платно: —', price:'160 000 ₽/год'}
    ]},
-  {id:'frf', name:'Факультет русской филологии и культуры', animal:'Ёжик', ear:'frf',
+  {id:'frf', color:'#6D28D9', name:'Факультет русской филологии и культуры', animal:'Ёжик', ear:'frf',
    say:'Я собираю слова, как ёжик грибы, и для каждого случая нахожу самое точное.',
    learn:'Русский язык, литература, мировая культура, журналистика, реклама, PR и медиакоммуникации.',
    become:'Широкие перспективы: от преподавания и издательского дела до журналистики, сценаристики, маркетинга и медиа.',
@@ -179,23 +196,27 @@ const F = [
    dean:{role:'Декан', name:'Гапонова Жанна Константиновна', photo:'img/deans/frf.webp', addr:'Которосльная наб., 66', phone:'(4852) 21-31-03, 21-67-26', email:'dec.rfk@yspu.org'},
    programs:[
      {title:'Журналистика', code:'42.03.02 Журналистика', years:'4 года',
+      req:['ru','lit'], opt:[], dvi:'Сочинение', budget:null, paid:143,
       desc:'Подготовка универсальных журналистов, корреспондентов, редакторов, пресс-секретарей, копирайтеров, телеведущих и медиапродюсеров.',
       ege:'Русский язык (42), Литература (40), ДВИ: Сочинение (40).',
       score:'Платно 2026: 143 (бюджетных мест нет)', price:'170 000 ₽/год'},
      {title:'Мировая культура и межкультурная коммуникация', code:'44.03.01 Педагогическое образование', years:'4 года',
+      req:['ru','soc'], opt:['lit','hist'], dvi:'', budget:193, paid:163,
       desc:'История мировой и отечественной культуры, взаимодействие языков и культур, экскурсоведение, работа в музеях, школах и культурных проектах.',
       ege:'Русский язык (42), Обществознание (42); по выбору: Литература (40) или История (38).',
       score:'Бюджет 2026: 193 · Платно: 163', price:'165 000 ₽/год'},
      {title:'Филология (Русский язык и литература)', code:'44.03.05 Педагогическое образование (два профиля)', years:'5 лет',
+      req:['ru','lit','hist'], opt:[], dvi:'', budget:208, paid:142,
       desc:'Фундаментальная подготовка учителей русского языка и литературы и специалистов по работе с текстами разных жанров, в образовании, культуре и пресс-службах.',
       ege:'Русский язык (42), Литература (40), История (38).',
       score:'Бюджет 2026: 208 · Платно: 142', price:'165 000 ₽/год'},
      {title:'Медиакоммуникации', code:'44.03.04 Профессиональное обучение', years:'4 года',
+      req:['ru','soc'], opt:['hist','math','inf','lit'], dvi:'', budget:225, paid:144,
       desc:'Реклама, связи с общественностью (PR), маркетинг, разработка рекламных продуктов и преподавание медиадисциплин.',
       ege:'Русский язык (42), Обществознание (42); по выбору: История (38), Математика (40), Информатика (45) или Литература (40).',
       score:'Бюджет 2026: 225 · Платно: 144', price:'165 000 ₽/год'}
    ]},
-  {id:'df', name:'Дефектологический факультет', animal:'Пчёлка', ear:'df',
+  {id:'df', color:'#EA580C', name:'Дефектологический факультет', animal:'Пчёлка', ear:'df',
    say:'Я трудолюбивая и терпеливая. Иду рядом с теми, кому труднее, и никогда не тороплю.',
    learn:'Логопедия, специальная педагогика и психология, нейропсихология, психолингвистика, основы анатомии и неврологии.',
    become:'Конкретные и востребованные помогающие профессии в школах, детских садах, центрах развития, медицине и частной практике.',
@@ -209,19 +230,22 @@ const F = [
    dean:{role:'Декан', name:'Киселева Татьяна Геннадьевна', photo:'img/deans/df.webp', addr:'ЯГПУ им. К. Д. Ушинского', phone:'+7 (905) 645-19-71, 645-19-75', email:'dec.df.do@yandex.ru'},
    programs:[
      {title:'Дошкольная дефектология', code:'44.03.03 Специальное (дефектологическое) образование', years:'4 года',
+      req:['ru','bio'], opt:['soc','math'], dvi:'', budget:193, paid:130,
       desc:'Психокоррекционная и развивающая работа с дошкольниками с нарушениями речи, слуха, зрения, ОДА, ЗПР, РАС и нормотипичными детьми.',
       ege:'Русский язык (42), Биология (39); по выбору: Обществознание (42) или Математика (40).',
       score:'Бюджет 2026: 193 · Платно: 130', price:'165 000 ₽/год'},
      {title:'Логопедия', code:'44.03.03 Специальное (дефектологическое) образование', years:'4 года',
+      req:['ru','bio'], opt:['soc','math'], dvi:'', budget:207, paid:141,
       desc:'Коррекция речевых нарушений у детей и взрослых на стыке дефектологии, нейропсихологии, психолингвистики и медицины.',
       ege:'Русский язык (42), Биология (39); по выбору: Обществознание (42) или Математика (40).',
       score:'Бюджет 2026: 207 · Платно: 141', price:'165 000 ₽/год'},
      {title:'Специальная педагогика и методика начального образования', code:'44.03.03 Специальное (дефектологическое) образование', years:'4 года',
+      req:['ru','bio'], opt:['soc','math'], dvi:'', budget:156, paid:133,
       desc:'Двойная специализация: учитель начальных классов + дефектолог для обычных, инклюзивных, специальных классов и индивидуального тьюторства.',
       ege:'Русский язык (42), Биология (39); по выбору: Обществознание (42) или Математика (40).',
       score:'Бюджет 2026: 156 · Платно: 133', price:'165 000 ₽/год'}
    ]},
-  {id:'fsu', name:'Факультет социального управления', animal:'Корги', ear:'fsu',
+  {id:'fsu', color:'#2563EB', name:'Факультет социального управления', animal:'Корги', ear:'fsu',
    say:'Корги — пастушья собака. Я понимаю, как устроена команда, и умею собрать всех вместе.',
    learn:'Психология, молодёжная политика, организация воспитательной работы, креативные индустрии, театр, медиа и дизайн.',
    become:'Один из самых разноплановых факультетов: психология, молодёжные и социальные проекты, креативные индустрии и дизайн.',
@@ -236,18 +260,22 @@ const F = [
    dean:{role:'Декан', name:'Белкина Вера Валентиновна', photo:'img/deans/fsu.webp', addr:'Которосльная наб., 44, каб. 203', phone:'(4852) 72-94-97, 30-37-88', email:'fsu@yspu.org'},
    programs:[
      {title:'Организация воспитательной работы и молодёжная политика', code:'44.03.01 Педагогическое образование', years:'4 года',
+      req:['ru','soc'], opt:[], dvi:'Основы педагогики', budget:211, paid:171,
       desc:'Молодёжная политика, «Движение Первых», волонтёрство, организация досуговых, воспитательных и общественных проектов.',
       ege:'Русский язык (42), Обществознание (42), ДВИ: Основы педагогической деятельности (36).',
       score:'Бюджет 2026: 211 · Платно: 171', price:'160 000 ₽/год'},
      {title:'Дополнительное образование в сфере креативных индустрий', code:'44.03.01 Педагогическое образование', years:'4 года',
+      req:['ru','soc'], opt:[], dvi:'Основы педагогики', budget:199, paid:161,
       desc:'Четыре творческих блока: театральная педагогика, музейная педагогика, тележурналистика и медиакоммуникации, дизайн и мода.',
       ege:'Русский язык (42), Обществознание (42), ДВИ: Основы педагогической деятельности (36).',
       score:'Бюджет 2026: 199 · Платно: 161', price:'165 000 ₽/год'},
      {title:'Психология развития и воспитания личности', code:'44.03.02 Психолого-педагогическое образование', years:'4 года',
+      req:['ru','bio'], opt:['soc','math'], dvi:'', budget:201, paid:130,
       desc:'Возрастная психология, психодиагностика, психологическое консультирование и сопровождение в образовании, управлении и молодёжных организациях.',
       ege:'Русский язык (42), Биология (39); по выбору: Обществознание (42) или Математика (40).',
       score:'Бюджет 2026: 201 · Платно: 130', price:'165 000 ₽/год'},
      {title:'Дизайн', code:'44.03.04 Профессиональное обучение', years:'4 года',
+      req:['ru','math'], opt:[], dvi:'Творческое испытание', budget:217, paid:142,
       desc:'Дизайн интерьеров жилых и общественных пространств, выставок и экспозиций, рисунок, живопись, история искусств и мастер-классы практикующих дизайнеров.',
       ege:'Русский язык (42), Математика (40), ДВИ: Творческое испытание (24).',
       score:'Бюджет 2026: 217 · Платно: 142', price:'170 000 ₽/год'}
@@ -457,12 +485,190 @@ function marks() {
 const chip = k => k ? '<span class="chip' + (k.rank ? ' soft' : '') + '">' + k.label + '</span>' : '';
 const order = () => left().length ? F.slice() : calc().map(r => r.f);
 
+/* ночной режим («Вечернее небо») */
+function applyTheme(t) {
+  const dark = t === 'dark';
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  const btn = $('themeBtn');
+  if (btn) {
+    btn.title = dark ? 'Дневное небо' : 'Вечернее небо';
+    btn.setAttribute('aria-label', dark ? 'Включить дневную тему' : 'Включить вечернюю тему');
+  }
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.setAttribute('content', dark ? '#0B1222' : '#A9C6FF');
+}
+applyTheme(store('ns-theme') === 'dark' ? 'dark' : 'light');
+if ($('themeBtn')) {
+  $('themeBtn').addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    store('ns-theme', next);
+    applyTheme(next);
+  });
+}
+
+/* калькулятор ЕГЭ и сравнение 2 факультетов */
+const EGE_SUBJ = [
+  ['ru','Русский язык'],['soc','Обществознание'],['math','Математика'],
+  ['hist','История'],['bio','Биология'],['lang','Иностранный язык'],
+  ['lit','Литература'],['inf','Информатика'],['phys','Физика'],
+  ['geo','География'],['chem','Химия']
+];
+const egeState = {sel: new Set(['ru','soc']), dvi: true, useScore: true, score: 200};
+const cmpState = {a: 'frf', b: 'fiya'};
+let activeTool = '';
+const CMP_PRESETS = [
+  ['frf','fiya','ФРФК vs ФИЯ'],
+  ['df','fsu','ДФ vs ФСУ'],
+  ['pf','fsu','ПФ vs ФСУ'],
+  ['if','frf','ИФ vs ФРФК']
+];
+function progWord(n) { return n === 1 ? '1 профиль' : (n >= 2 && n <= 4 ? n + ' профиля' : n + ' профилей'); }
+function facMeta(f) {
+  const progs = f.programs || [];
+  const budgets = progs.map(p => p.budget).filter(Boolean);
+  const paids = progs.map(p => p.paid).filter(Boolean);
+  const minB = budgets.length ? 'бюджет от ' + Math.min(...budgets) + ' б.' : (paids.length ? 'платно от ' + Math.min(...paids) + ' б.' : '');
+  return progWord(progs.length) + (minB ? ' · ' + minB : '');
+}
+function matchProg(p) {
+  if (p.dvi && !egeState.dvi) return false;
+  if (!p.req.every(s => egeState.sel.has(s))) return false;
+  if (p.opt.length && !p.opt.some(s => egeState.sel.has(s))) return false;
+  return true;
+}
+function egeStatus(p) {
+  if (!egeState.useScore) return {cls:'ok', text: p.budget ? 'Бюджет: ' + p.budget : 'Платно: ' + p.paid};
+  const sc = egeState.score;
+  if (p.budget && sc >= p.budget) return {cls:'ok', text:'На бюджет (от ' + p.budget + ')'};
+  if (p.paid && sc >= p.paid) return {cls:'paid', text: p.budget ? 'На платное · бюджет от ' + p.budget : 'На платное (от ' + p.paid + ')'};
+  const need = p.paid && p.budget ? Math.min(p.paid, p.budget) : (p.budget || p.paid);
+  return {cls:'low', text:'Нужно от ' + need + ' б.'};
+}
+function renderEgeResults() {
+  const resEl = $('egeResults');
+  if (!resEl) return;
+  const matches = [];
+  F.forEach(f => (f.programs || []).forEach(p => { if (matchProg(p)) matches.push({f, p, st: egeStatus(p)}); }));
+  const ord = {ok: 0, paid: 1, low: 2};
+  matches.sort((a, b) => ord[a.st.cls] - ord[b.st.cls] || ((a.p.budget || 999) - (b.p.budget || 999)));
+  resEl.innerHTML =
+    '<div class="ege-summary"><span>Подходит программ: <strong>' + matches.length + ' из 28</strong></span>' +
+    (matches.length ? '<span>Нажми на профиль, чтобы открыть факультет</span>' : '<span>Попробуй добавить ещё предмет или включить «Готов на ДВИ»</span>') + '</div>' +
+    (matches.length ? '<div class="ege-list">' + matches.map(({f, p, st}) =>
+      '<a class="ege-item" href="#f-' + f.id + '" style="border-left:4px solid ' + f.color + '">' +
+      '<div class="ege-item-top"><span class="ege-item-title">' + p.title + '</span><span class="ege-badge ' + st.cls + '">' + st.text + '</span></div>' +
+      '<span class="ege-item-fac">' + f.name + ' · ' + p.years + (p.dvi ? ' · ДВИ: ' + p.dvi : '') + '</span></a>').join('') + '</div>' : '');
+}
+function renderEge() {
+  const el = $('egePanel');
+  if (!el || el.hidden) return;
+  el.innerHTML =
+    '<h3>Калькулятор ЕГЭ: куда я пройду?</h3>' +
+    '<p class="tool-sub">Отметь предметы, которые планируешь сдавать, и посмотри подходящие профили ЯГПУ по баллам 2026 года.</p>' +
+    '<div class="ege-chips">' +
+      EGE_SUBJ.map(([k, name]) => '<button type="button" class="echip' + (egeState.sel.has(k) ? ' on' : '') + '" data-ege="' + k + '">' + name + '</button>').join('') +
+      '<button type="button" class="echip dvi' + (egeState.dvi ? ' on' : '') + '" data-ege="dvi">Готов на ДВИ</button>' +
+    '</div>' +
+    '<div class="ege-ctrl">' +
+      '<label class="ege-toggle"><input type="checkbox" id="egeUseScore"' + (egeState.useScore ? ' checked' : '') + '> Учитывать баллы</label>' +
+      '<div class="ege-score"><span class="note">Сумма за 3 экз.:</span><input type="range" id="egeRange" min="110" max="300" step="1" value="' + egeState.score + '"' + (egeState.useScore ? '' : ' disabled') + '><span class="ege-val" id="egeVal">' + (egeState.useScore ? egeState.score + ' б.' : '—') + '</span></div>' +
+    '</div>' +
+    '<div id="egeResults"></div>';
+  renderEgeResults();
+  renderFaculties();
+}
+function renderCompare() {
+  const el = $('cmpPanel');
+  if (!el || el.hidden) return;
+  const fa = byId(cmpState.a) || F[0], fb = byId(cmpState.b) || F[1];
+  const col = f => {
+    const budgets = f.programs.map(p => p.budget).filter(Boolean);
+    const paids = f.programs.map(p => p.paid).filter(Boolean);
+    const bTxt = budgets.length ? Math.min(...budgets) + (budgets.length > 1 && Math.min(...budgets) !== Math.max(...budgets) ? '–' + Math.max(...budgets) : '') + ' б.' : 'только платно';
+    const pTxt = paids.length ? 'от ' + Math.min(...paids) + ' б.' : '—';
+    return '<div class="cmp-col" style="--fac:' + f.color + '">' +
+      '<div class="cmp-head"><img src="img/' + f.ear + '.webp" alt="" width="56" height="56"><div><h4>' + f.name + '</h4><span class="note">' + f.animal + ' · ' + progWord(f.programs.length) + '</span></div></div>' +
+      '<div class="cmp-row"><b>Проходные 2026</b><span>Бюджет: ' + bTxt + ' · Платно: ' + pTxt + '</span></div>' +
+      '<div class="cmp-row"><b>Чему учат</b><span>' + f.learn + '</span></div>' +
+      '<div class="cmp-row"><b>Направления (очно)</b><ul>' + f.programs.map(p => '<li>' + p.title + ' (' + p.years + ')</li>').join('') + '</ul></div>' +
+      '<div class="cmp-row"><b>Кем станешь</b><span>' + f.become + '</span></div>' +
+      '<div class="cmp-row"><b>Декан</b><span>' + f.dean.name + '</span></div>' +
+      '<a class="btn quiet" href="#f-' + f.id + '">Открыть факультет</a></div>';
+  };
+  el.innerHTML =
+    '<h3>Сравнить два факультета</h3>' +
+    '<p class="tool-sub">Выбери любые два факультета или популярную пару — посмотри разницу в направлениях, баллах и профессиях.</p>' +
+    '<div class="cmp-presets">' + CMP_PRESETS.map(([a, b, label]) =>
+      '<button type="button" class="echip' + (cmpState.a === a && cmpState.b === b ? ' on' : '') + '" data-pair="' + a + ',' + b + '">' + label + '</button>').join('') + '</div>' +
+    '<div class="cmp-bar">' +
+      '<select class="cmp-select" id="cmpA" aria-label="Первый факультет">' + F.map(f => '<option value="' + f.id + '"' + (f.id === fa.id ? ' selected' : '') + '>' + f.name + '</option>').join('') + '</select>' +
+      '<select class="cmp-select" id="cmpB" aria-label="Второй факультет">' + F.map(f => '<option value="' + f.id + '"' + (f.id === fb.id ? ' selected' : '') + '>' + f.name + '</option>').join('') + '</select>' +
+    '</div>' +
+    '<div class="cmp-grid">' + col(fa) + col(fb) + '</div>';
+}
+function toggleTool(name) {
+  activeTool = activeTool === name ? '' : name;
+  $('egePanel').hidden = activeTool !== 'ege';
+  $('cmpPanel').hidden = activeTool !== 'cmp';
+  $('btnEge').classList.toggle('on', activeTool === 'ege');
+  $('btnCmp').classList.toggle('on', activeTool === 'cmp');
+  $('btnEge').setAttribute('aria-expanded', activeTool === 'ege' ? 'true' : 'false');
+  $('btnCmp').setAttribute('aria-expanded', activeTool === 'cmp' ? 'true' : 'false');
+  if (activeTool === 'ege') renderEge();
+  else if (activeTool === 'cmp') renderCompare();
+  renderFaculties();
+}
+if ($('btnEge')) $('btnEge').addEventListener('click', () => toggleTool('ege'));
+if ($('btnCmp')) $('btnCmp').addEventListener('click', () => toggleTool('cmp'));
+if ($('egePanel')) {
+  $('egePanel').addEventListener('click', e => {
+    const b = e.target.closest('[data-ege]');
+    if (!b) return;
+    const k = b.dataset.ege;
+    if (k === 'dvi') egeState.dvi = !egeState.dvi;
+    else if (egeState.sel.has(k)) egeState.sel.delete(k);
+    else egeState.sel.add(k);
+    renderEge();
+  });
+  $('egePanel').addEventListener('input', e => {
+    if (e.target.id === 'egeRange') {
+      egeState.score = +e.target.value;
+      if ($('egeVal')) $('egeVal').textContent = egeState.score + ' б.';
+      renderEgeResults();
+    }
+  });
+  $('egePanel').addEventListener('change', e => {
+    if (e.target.id === 'egeUseScore') {
+      egeState.useScore = e.target.checked;
+      renderEge();
+    }
+  });
+}
+if ($('cmpPanel')) {
+  $('cmpPanel').addEventListener('click', e => {
+    const b = e.target.closest('[data-pair]');
+    if (!b) return;
+    const [a, c] = b.dataset.pair.split(',');
+    cmpState.a = a; cmpState.b = c;
+    renderCompare();
+  });
+  $('cmpPanel').addEventListener('change', e => {
+    if (e.target.id === 'cmpA') { cmpState.a = e.target.value; renderCompare(); }
+    if (e.target.id === 'cmpB') { cmpState.b = e.target.value; renderCompare(); }
+  });
+}
+
 /* факультеты */
 function renderFaculties() {
-  const m = marks(), n = left().length;
-  $('fgrid').innerHTML = order().map((f, i) =>
-    '<a class="fcard' + (m[f.id] ? ' fit' : '') + '" href="#f-' + f.id + '">' + mascot(f.ear, i) + chip(m[f.id]) +
-    '<span class="ftext"><span class="fname">' + f.name + '</span><span class="fanimal">' + f.animal + '</span></span></a>').join('');
+  const m = marks(), n = left().length, egeOn = activeTool === 'ege';
+  $('fgrid').innerHTML = order().map((f, i) => {
+    const cnt = egeOn ? (f.programs || []).filter(matchProg).length : 0;
+    const egeCls = egeOn ? (cnt ? ' ege-match' : ' ege-dim') : '';
+    const badge = egeOn && cnt ? '<span class="chip">' + progWord(cnt) + '</span>' : chip(m[f.id]);
+    return '<a class="fcard' + (m[f.id] ? ' fit' : '') + egeCls + '" style="--fac:' + f.color + '" href="#f-' + f.id + '">' +
+      mascot(f.ear, i) + badge +
+      '<span class="ftext"><span class="fname">' + f.name + '</span><span class="fanimal">' + f.animal + '</span><span class="fmeta">' + facMeta(f) + '</span></span></a>';
+  }).join('');
   $('fhint').innerHTML = n ? 'Пройди <a href="#izuchi">три опроса</a>, и сайт отметит факультеты, которые тебе ближе.'
     : Object.keys(m).length ? 'Первыми идут факультеты, которые ближе всего к твоим ответам. Они отмечены.'
     : 'По твоим ответам ни один факультет не выделился, поэтому отметок нет.';
@@ -830,8 +1036,8 @@ function route() {
   let raw = (location.hash || '').slice(1);
   try { raw = decodeURIComponent(raw); } catch (e) {}
   let h = raw.trim().toLowerCase().replace(/\/+$/, ''), p = 'glavnaya';
-  if (h.indexOf('f-') === 0 && byId(h.slice(2))) { p = 'f'; showFaculty(h.slice(2)); }
-  else if (PAGES.indexOf(h) > -1) p = h;
+  if (h.indexOf('f-') === 0 && byId(h.slice(2))) { p = 'f'; document.body.dataset.fac = h.slice(2); showFaculty(h.slice(2)); }
+  else { delete document.body.dataset.fac; if (PAGES.indexOf(h) > -1) p = h; }
   if (p !== 'trevozhno') stopBreath();
   document.body.dataset.page = p;
   document.querySelectorAll('.page').forEach(el => { el.hidden = el.dataset.page !== p; });
@@ -933,6 +1139,35 @@ new MutationObserver(() => {
   requestAnimationFrame(() => { rvQueued = false; reveal(); });
 }).observe(document.querySelector('main'), {childList: true, subtree: true});
 reveal();
+
+/* плавное раскрытие вопросов FAQ */
+document.querySelectorAll('.faq details').forEach(dt => {
+  const sum = dt.querySelector('summary');
+  if (!sum) return;
+  const body = document.createElement('div');
+  body.className = 'faq-a';
+  while (sum.nextSibling) body.appendChild(sum.nextSibling);
+  dt.appendChild(body);
+  if (REDUCED) return;
+  let anim = false;
+  sum.addEventListener('click', e => {
+    e.preventDefault();
+    if (anim) return;
+    anim = true;
+    if (dt.open) {
+      body.style.height = body.scrollHeight + 'px';
+      body.style.opacity = '1';
+      requestAnimationFrame(() => { body.style.height = '0px'; body.style.opacity = '0'; });
+      setTimeout(() => { dt.open = false; body.style.height = ''; body.style.opacity = ''; anim = false; }, 320);
+    } else {
+      dt.open = true;
+      const h = body.scrollHeight;
+      body.style.height = '0px'; body.style.opacity = '0';
+      requestAnimationFrame(() => { body.style.height = h + 'px'; body.style.opacity = '1'; });
+      setTimeout(() => { body.style.height = ''; body.style.opacity = ''; anim = false; }, 330);
+    }
+  });
+});
 
 /* зверята на главной подпрыгивают, если навести или нажать */
 document.getElementById('peek').addEventListener('pointerover', e => {
