@@ -261,8 +261,10 @@ const $ = id => document.getElementById(id);
 const byId = id => F.find(f => f.id === id);
 function store(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
 
-/* зверята на главной и в подвале */
-$('peek').innerHTML = F.map((f, i) => mascot(f.ear, i)).join('');
+/* зверята на главной: кликабельные, с подсказкой факультета */
+$('peek').innerHTML = F.map((f, i) =>
+  '<a class="peek-item" href="#f-' + f.id + '" aria-label="' + f.animal + ' — ' + f.name + '">' +
+  '<span class="peek-tip">' + f.animal + '</span>' + mascot(f.ear, i) + '</a>').join('');
 
 /* три опроса */
 /* Опрос 1 устроен как ДДО (классификация Е. А. Климова): 20 пар занятий, каждый из 5 типов встречается 8 раз.
@@ -465,6 +467,55 @@ function renderFaculties() {
     : Object.keys(m).length ? 'Первыми идут факультеты, которые ближе всего к твоим ответам. Они отмечены.'
     : 'По твоим ответам ни один факультет не выделился, поэтому отметок нет.';
 }
+/* зверёк-компаньон слева на странице факультета */
+let compFac = null, compDismissed = false, compMood = '';
+function setupCompanion(f) {
+  compFac = f; compDismissed = false; compMood = '';
+  const el = $('companion');
+  if (!el) return;
+  $('compImg').src = 'img/' + f.ear + '.webp';
+  $('compImg').alt = f.animal;
+  el.classList.remove('show');
+  el.dataset.mood = 'think';
+}
+function updateCompanion() {
+  const el = $('companion');
+  if (!el) return;
+  if (document.body.dataset.page !== 'f' || !compFac || compDismissed || window.innerWidth < 1220) {
+    el.classList.remove('show');
+    return;
+  }
+  const head = $('detail').querySelector('.detail-head');
+  if (!head) { el.classList.remove('show'); return; }
+  const show = head.getBoundingClientRect().bottom < 90;
+  el.classList.toggle('show', show);
+  if (!show) return;
+  const dean = $('detail').querySelector('.dean-box');
+  const progs = $('detail').querySelector('.progs-sec');
+  const mid = window.innerHeight * .58;
+  let mood = 'think', text = 'Представь себя в этом деле…';
+  if (dean && dean.getBoundingClientRect().top < window.innerHeight * .85) {
+    mood = 'happy';
+    text = 'Ждём тебя на факультете!';
+  } else if (progs && progs.getBoundingClientRect().top < mid) {
+    mood = 'curious';
+    const cnt = compFac.programs ? compFac.programs.length : 0;
+    text = cnt === 1 ? 'Смотри, вот наша программа' : 'Выбирай свой профиль (' + cnt + ')';
+  }
+  if (mood !== compMood) {
+    compMood = mood;
+    el.dataset.mood = mood;
+    $('compBubble').textContent = text;
+  }
+}
+$('compBtn').addEventListener('click', () => {
+  window.scrollTo({top: 0, behavior: REDUCED ? 'auto' : 'smooth'});
+});
+$('compClose').addEventListener('click', () => {
+  compDismissed = true;
+  $('companion').classList.remove('show');
+});
+
 function showFaculty(id) {
   const f = byId(id), o = order(), n = o[(o.indexOf(f) + 1) % o.length], k = marks()[id];
   const progsHtml = f.programs && f.programs.length
@@ -480,7 +531,7 @@ function showFaculty(id) {
       '</div></div>'
     : '';
   const careersHtml = f.careers && f.careers.length
-    ? '<p>' + f.become + '</p><ul class="careers-list" style="margin-top:10px">' + f.careers.map(c => {
+    ? '<p>' + f.become + '</p><ul class="careers-list">' + f.careers.map(c => {
         const parts = c.split(': ');
         return parts.length > 1 ? '<li><strong>' + parts[0] + ':</strong> ' + parts.slice(1).join(': ') + '</li>' : '<li>' + c + '</li>';
       }).join('') + '</ul>'
@@ -501,13 +552,14 @@ function showFaculty(id) {
     (k && k.why.length ? '<div class="why"><h4>Почему тебе может подойти</h4><ul>' + k.why.slice(0, 4).map(x => '<li>' + x + '</li>').join('') + '</ul></div>' : '') +
     '<div class="detail-grid">' +
     '<div><h4>Чему здесь учат</h4><p>' + f.learn + '</p></div>' +
-    '<div><h4>Кем ты станешь</h4>' + careersHtml + '</div>' +
     '<div><h4>Тебе сюда, если ты</h4><ul>' + f.fit.map(x => '<li>' + x + '</li>').join('') + '</ul></div>' +
-    '<div><h4>Знаешь ли ты</h4><p>' + f.fact + '</p></div></div>' +
+    '<div class="detail-careers"><h4>Кем ты станешь</h4>' + careersHtml + '</div>' +
+    '<div class="detail-fact"><h4>Знаешь ли ты</h4><p>' + f.fact + '</p></div></div>' +
     progsHtml +
     deanHtml +
     '<p class="note">Баллы и стоимость приведены по данным приёмной комиссии на 2026 год. Актуальный перечень программ и правил поступления смотри на <a href="https://priem.yspu.org/bakalavriat/obr-prog-och/" target="_blank" rel="noopener">priem.yspu.org</a> и <a href="https://newyspu.ru/sveden/common/" target="_blank" rel="noopener">newyspu.ru</a>.</p>';
   $('fnext').href = '#f-' + n.id; $('fnextName').textContent = n.name;
+  setupCompanion(f);
 }
 
 /* результаты */
@@ -530,7 +582,10 @@ function renderAnxiety() {
     '<div class="anx-grid">' + anx.scales.map(s =>
       '<div class="prow"><div class="ptop"><span>' + s.name + '</span><span class="pn">' + s.raw + ' / 40 · ' + s.sten + ' ст.</span></div>' +
       '<span class="bar"><i style="width:' + Math.round(s.sten * 10) + '%"></i></span></div>').join('') + '</div>' +
-    '<div class="anx-foot"><p class="note">Больше всего напряжения сейчас в сфере: <strong>' + anx.topScale.name.toLowerCase() + '</strong>.</p>' +
+    '<div class="anx-foot"><p class="note">' +
+    (anx.totalRaw === 0 || anx.topScale.sten <= 2
+      ? 'Ни одна из сфер сейчас не вызывает заметного напряжения.'
+      : 'Больше всего напряжения сейчас в сфере: <strong>' + anx.topScale.name.toLowerCase() + '</strong>.') + '</p>' +
     '<a class="btn quiet" href="#trevozhno">Советы при тревоге и дыхание</a></div>' +
     '</div></div>';
 }
@@ -559,8 +614,18 @@ function renderResults() {
     '<div class="ractions"><a class="btn" href="#fakultety">Смотреть факультеты</a><a class="btn quiet" href="#izuchi">Пройти опросы заново</a></div>';
 }
 
-/* страница опросов */
+/* страница опросов + сохранение черновика, чтобы не терять прогресс при обновлении */
 let cur = null, idx = 0, tmp = [];
+function loadDraft(s) {
+  const d = store('ns-draft');
+  if (!d || d.id !== s.id || !Array.isArray(d.ans) || !d.ans.length || d.ans.length >= s.q.length) return null;
+  const ok = s.kind === 'pair' ? [0, 1] : s.opts.map(o => o[1]);
+  return d.ans.every(v => ok.indexOf(v) > -1) ? d.ans.slice() : null;
+}
+function saveDraft() {
+  if (cur && tmp.length && tmp.length < cur.q.length) store('ns-draft', {id: cur.id, ans: tmp});
+  else store('ns-draft', null);
+}
 /* защита от гонок: отложенный ответ можно отменить, а сразу после показа вопроса клики игнорируются (двойной тап) */
 let picking = false, pickTimer = 0, quizReady = 0;
 function cancelPick() { clearTimeout(pickTimer); picking = false; }
@@ -574,9 +639,13 @@ function renderSurveys() {
   cancelPick(); $('qStatus').textContent = '';
   cur = null; $('quiz').hidden = true; $('surveys').hidden = false;
   $('surveys').innerHTML = '<p class="sprog">Пройдено ' + n + ' из ' + SURVEYS.length + '</p><div class="bar"><i style="width:' + (n / SURVEYS.length * 100) + '%"></i></div><div class="slist">' +
-    SURVEYS.map((s, i) => '<div class="scard"><span class="num">' + (i + 1) + '</span><div class="sbody"><h3>' + s.title + '</h3><p>' + s.about + '. ' + s.q.length + (s.kind === 'pair' ? ' пар' : ' вопросов') + ', ' + s.time + '.</p></div><div class="act">' +
-      (done(s) ? '<span class="chip soft">Пройден</span><button class="link" type="button" data-start="' + s.id + '">Пройти заново</button>'
-               : '<button class="btn' + (s === l[0] ? '' : ' quiet') + '" type="button" data-start="' + s.id + '">Начать</button>') + '</div></div>').join('') + '</div>' +
+    SURVEYS.map((s, i) => {
+      const dr = !done(s) ? loadDraft(s) : null;
+      return '<div class="scard"><span class="num">' + (i + 1) + '</span><div class="sbody"><h3>' + s.title + '</h3><p>' + s.about + '. ' + s.q.length + (s.kind === 'pair' ? ' пар' : ' вопросов') + ', ' + s.time + '.</p></div><div class="act">' +
+        (done(s) ? '<span class="chip soft">Пройден</span><button class="link" type="button" data-start="' + s.id + '">Пройти заново</button>'
+                 : dr ? '<button class="btn" type="button" data-start="' + s.id + '">Продолжить (' + dr.length + '/' + s.q.length + ')</button>'
+                      : '<button class="btn' + (s === l[0] ? '' : ' quiet') + '" type="button" data-start="' + s.id + '">Начать</button>') + '</div></div>';
+    }).join('') + '</div>' +
     (l.length ? '' : '<div class="sdone"><a class="btn" href="#rezultat">Посмотреть результаты</a><button class="link" type="button" id="resetAll">Сбросить все ответы</button></div>');
 }
 let barW = 0;
@@ -599,7 +668,8 @@ function startSurvey(id) {
   const s = SURVEYS.find(x => x.id === id);
   if (!s) return;
   cancelPick();
-  cur = s; idx = 0; tmp = [];
+  const dr = !done(s) ? loadDraft(s) : null;
+  cur = s; tmp = dr || []; idx = tmp.length; barW = idx / s.q.length * 100;
   $('surveys').hidden = true; $('quiz').hidden = false; renderQ();
   const r = $('quiz').getBoundingClientRect();
   if (r.top < 70 || r.top > innerHeight * .45) window.scrollTo({top: scrollY + r.top - 84, behavior: REDUCED ? 'auto' : 'smooth'});
@@ -615,14 +685,14 @@ $('surveys').addEventListener('click', e => {
   const t = e.target;
   if (t.dataset.start) startSurvey(t.dataset.start);
   else if (t.id === 'resetAll') {
-    if (t.dataset.sure) { ANS = {}; store('ns-surveys2', ANS); refresh(); renderSurveys(); }
+    if (t.dataset.sure) { ANS = {}; store('ns-surveys2', ANS); store('ns-draft', null); refresh(); renderSurveys(); }
     else { t.dataset.sure = '1'; t.textContent = 'Точно сбросить? Нажми ещё раз'; }
   }
 });
 $('quiz').addEventListener('click', e => {
   const t = e.target.closest('button');
   if (!t || performance.now() < quizReady) return;
-  if (t.id === 'toList') return renderSurveys();   /* отменяет и отложенный ответ */
+  if (t.id === 'toList') { saveDraft(); return renderSurveys(); }   /* сохраняет черновик и отменяет отложенный ответ */
   if (t.classList.contains('opt')) {
     if (picking || !cur) return;
     const s = cur, v = +t.dataset.s;
@@ -630,12 +700,12 @@ $('quiz').addEventListener('click', e => {
     pickTimer = setTimeout(() => { picking = false; if (cur === s) answer(v); }, REDUCED ? 0 : 170);
   } else if (picking) return;
   else if (t.dataset.start) startSurvey(t.dataset.start);
-  else if (t.id === 'qback' && idx > 0) { tmp.pop(); idx--; renderQ('back'); }
+  else if (t.id === 'qback' && idx > 0) { tmp.pop(); idx--; saveDraft(); renderQ('back'); }
 });
 function answer(v) {
     tmp.push(v); idx++;
-    if (idx < cur.q.length) return renderQ();
-    ANS[cur.id] = tmp; store('ns-surveys2', ANS); refresh();
+    if (idx < cur.q.length) { saveDraft(); return renderQ(); }
+    ANS[cur.id] = tmp; store('ns-surveys2', ANS); store('ns-draft', null); refresh();
     const l = left();
     if (!l.length) { sendResult(); renderSurveys(); location.hash = 'rezultat'; setTimeout(celebrate, 350); return; }
     $('quiz').innerHTML = '<div class="qhead"><span>' + cur.title + '</span><span>Пройден</span></div><div class="bar"><i style="width:100%"></i></div>' +
@@ -750,15 +820,27 @@ document.addEventListener('click', e => { if (menuOpen() && !e.target.closest('.
 
 /* страницы */
 const PAGES = ['glavnaya', 'izuchi', 'rezultat', 'fakultety', 'trevozhno', 'o-proekte'];
+let timer = null;
+function stopBreath() {
+  if (!timer) return;
+  clearTimeout(timer); timer = null;
+  $('breath').className = 'breath'; $('breathTxt').textContent = 'Готов?'; $('breathBtn').textContent = 'Начать';
+}
 function route() {
-  let h = (location.hash || '').slice(1), p = 'glavnaya';
+  let raw = (location.hash || '').slice(1);
+  try { raw = decodeURIComponent(raw); } catch (e) {}
+  let h = raw.trim().toLowerCase().replace(/\/+$/, ''), p = 'glavnaya';
   if (h.indexOf('f-') === 0 && byId(h.slice(2))) { p = 'f'; showFaculty(h.slice(2)); }
   else if (PAGES.indexOf(h) > -1) p = h;
+  if (p !== 'trevozhno') stopBreath();
+  document.body.dataset.page = p;
   document.querySelectorAll('.page').forEach(el => { el.hidden = el.dataset.page !== p; });
   document.querySelectorAll('.nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + (p === 'f' ? 'fakultety' : p)));
   /* наверх мгновенно: плавная прокрутка через всю страницу тормозит на слабых телефонах */
   const de = document.documentElement;
   de.style.scrollBehavior = 'auto'; window.scrollTo(0, 0); de.style.scrollBehavior = '';
+  updateCompanion();
+  if (typeof reveal === 'function') requestAnimationFrame(reveal);
 }
 window.addEventListener('hashchange', () => {
   cancelPick();
@@ -773,10 +855,9 @@ flush(1500);
 window.addEventListener('online', () => { qTry = 0; flush(1000); });
 
 /* дыхание */
-let timer = null;
 $('breathBtn').addEventListener('click', () => {
   const box = $('breath'), txt = $('breathTxt'), btn = $('breathBtn');
-  if (timer) { clearTimeout(timer); timer = null; box.className = 'breath'; txt.textContent = 'Готов?'; btn.textContent = 'Начать'; return; }
+  if (timer) return stopBreath();
   btn.textContent = 'Остановить';
   let n = 0;
   (function cycle() {
@@ -809,7 +890,9 @@ window.addEventListener('scroll', () => {
   /* после паузы первое событие делим на время кадра, а не на всю паузу, иначе скорость занижена */
   if (dt > 0) scrollSpeed = dt > 100 ? Math.abs(window.scrollY - scrollY0) / 16 : scrollSpeed * .5 + Math.abs(window.scrollY - scrollY0) / dt * .5;
   scrollY0 = window.scrollY; scrollT0 = t;
+  updateCompanion();
 }, {passive: true});
+window.addEventListener('resize', updateCompanion, {passive: true});
 const curSpeed = () => performance.now() - scrollT0 < 150 ? scrollSpeed : 0;   /* px/мс; 0 — страница стоит */
 const rvObserver = ('IntersectionObserver' in window && !REDUCED) ? new IntersectionObserver(list => {
   /* > 3000 px/с — сразу без анимации (глаз её не увидит), > 1200 px/с — короткая вспышка, иначе — полная анимация */
@@ -826,12 +909,22 @@ const rvObserver = ('IntersectionObserver' in window && !REDUCED) ? new Intersec
 }, {rootMargin: '0px 0px 20% 0px', threshold: 0}) : null;
 function reveal() {
   if (!rvObserver) return;
-  document.querySelectorAll('main').forEach(root => root.querySelectorAll(RV_SEL).forEach(el => {
-    if (el.dataset.rv) return;
-    el.dataset.rv = '1';
-    el.classList.add('rv');
-    rvObserver.observe(el);
-  }));
+  const page = document.querySelector('.page:not([hidden])');
+  if (!page) return;
+  page.querySelectorAll(RV_SEL).forEach(el => {
+    if (el.classList.contains('in')) return;
+    if (!el.dataset.rv) {
+      el.dataset.rv = '1';
+      el.classList.add('rv');
+    }
+    const r = el.getBoundingClientRect();
+    if (r.height && r.top < window.innerHeight * 1.15) {
+      el.classList.add('in', 'calm');
+      rvObserver.unobserve(el);
+    } else {
+      rvObserver.observe(el);
+    }
+  });
 }
 let rvQueued = false;
 new MutationObserver(() => {
