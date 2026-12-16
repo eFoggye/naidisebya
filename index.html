@@ -835,6 +835,16 @@ html[data-theme="dark"] .hero h1{background:linear-gradient(100deg,#F8FAFC 0 42%
   .detail-careers{padding:16px 18px}
 }
 
+/* баннер-ссылка на лонгрид ФСУ */
+.door.fsu-door{grid-column:1/-1;background:linear-gradient(135deg,#EEF4FF 0%,#FFFFFF 65%);border-color:#BFDBFE}
+.door.fsu-door:hover{border-color:#2563EB}
+.fsu-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 20px;padding:20px 24px;border-radius:20px;background:linear-gradient(135deg,#EFF6FF 0%,#DBEAFE 100%);border:1px solid #BFDBFE}
+.fsu-banner h4{color:#1D4ED8;font-size:1.08rem;margin:0 0 4px}
+.fsu-banner p{color:var(--fg);font-size:.93rem;max-width:52ch}
+html[data-theme="dark"] .door.fsu-door{background:linear-gradient(135deg,rgba(37,99,235,.22) 0%,#131D33 70%);border-color:rgba(96,165,250,.35)}
+html[data-theme="dark"] .fsu-banner{background:linear-gradient(135deg,rgba(37,99,235,.26) 0%,rgba(59,130,246,.14) 100%);border-color:rgba(96,165,250,.35)}
+html[data-theme="dark"] .fsu-banner h4{color:#BFDBFE}
+
 /* «уменьшить движение» в системе: всё статично */
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;animation-delay:0s!important;transition-duration:.01ms!important;transition-delay:0s!important}
@@ -853,6 +863,7 @@ html[data-theme="dark"] .hero h1{background:linear-gradient(100deg,#F8FAFC 0 42%
       <a href="#izuchi">Изучи себя</a>
       <a href="#rezultat" id="navRes" hidden>Мои результаты</a>
       <a href="#fakultety">Факультеты</a>
+      <a href="fsu/">О ФСУ</a>
       <a href="#trevozhno">Если тревожно</a>
       <a href="#o-proekte">О проекте</a>
     </nav>
@@ -901,6 +912,7 @@ html[data-theme="dark"] .hero h1{background:linear-gradient(100deg,#F8FAFC 0 42%
         <a class="door" href="#fakultety"><span class="door-t">Факультеты</span><span class="door-d">Девять зверят рассказывают о девяти факультетах</span></a>
         <a class="door" href="#trevozhno"><span class="door-t">Если тревожно</span><span class="door-d">Ответы на частые страхи и минута спокойного дыхания</span></a>
         <a class="door" href="#o-proekte"><span class="door-t">О проекте</span><span class="door-d">Кто сделал сайт и зачем</span></a>
+        <a class="door fsu-door" href="fsu/"><span class="door-t">Большой лонгрид о ФСУ</span><span class="door-d">История, все 6 направлений и баллы, преподаватели, Студсовет 2026, «Охота на Снарка», «Лютый выезд», ВК и MAX</span></a>
       </nav>
     </div>
   </section>
@@ -1105,6 +1117,6 @@ html[data-theme="dark"] .hero h1{background:linear-gradient(100deg,#F8FAFC 0 42%
 </footer>
 
 <script src="config.js"></script>
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

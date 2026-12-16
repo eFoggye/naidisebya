@@ -1,0 +1,926 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>ФСУ ЯГПУ — большой гид по Факультету социального управления | Найди себя</title>
+<meta name="description" content="Лонгрид о Факультете социального управления ЯГПУ им. К. Д. Ушинского: история, все 6 направлений и проходные баллы, кем стать, декан и преподаватели, Студсовет 2026, «Охота на Снарка», «Лютый выезд», ВКонтакте и MAX.">
+<meta name="theme-color" content="#A6C7FF">
+<link rel="icon" href="../favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Onest';font-style:normal;font-weight:400 700;font-display:swap;src:url(../fonts/onest-cyrillic-ext.woff2) format('woff2');unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:'Onest';font-style:normal;font-weight:400 700;font-display:swap;src:url(../fonts/onest-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:'Onest';font-style:normal;font-weight:400 700;font-display:swap;src:url(../fonts/onest-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Onest';font-style:normal;font-weight:400 700;font-display:swap;src:url(../fonts/onest-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+:root{
+  color-scheme:light;
+  --bg:#F6F9FF;--card:#FFFFFF;--fg:#1D2433;--head:#0B1020;--muted:#606B82;--line:#E2E8F0;
+  --blue:#2563EB;--blue-deep:#1D4ED8;--blue-soft:#E7F0FF;--accent:#F97316;--accent-soft:#FFF1E6;
+  --shadow:0 1px 2px rgba(16,24,40,.05),0 24px 54px -30px rgba(30,42,120,.26);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --font:'Onest','Helvetica Neue',Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;position:relative;min-height:100vh}
+img{max-width:100%;display:block}
+a{color:var(--blue)}
+h1,h2,h3,h4{margin:0;color:var(--head);text-wrap:balance;line-height:1.14;letter-spacing:-.025em}
+p{margin:0}
+ul{margin:0;padding-left:1.15em}
+
+/* живое облачное небо ФСУ */
+.sky{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;
+  background:radial-gradient(46% 34% at 16% 12%,rgba(147,197,253,.45) 0,rgba(147,197,253,0) 70%),
+             radial-gradient(42% 32% at 86% 18%,rgba(253,186,116,.24) 0,rgba(253,186,116,0) 70%),
+             linear-gradient(180deg,#A6C7FF 0%,#D3E4FF 34%,#EEF5FF 70%,#F7FAFF 100%)}
+.sky::before,.sky::after{content:"";position:absolute;inset:-8% -14%;pointer-events:none}
+.sky::before{background:
+  radial-gradient(22% 13% at 14% 18%,rgba(255,255,255,.88) 0,transparent 70%),
+  radial-gradient(24% 13% at 72% 15%,rgba(255,255,255,.8) 0,transparent 70%),
+  radial-gradient(28% 15% at 86% 48%,rgba(255,255,255,.72) 0,transparent 70%),
+  radial-gradient(26% 14% at 20% 72%,rgba(255,255,255,.68) 0,transparent 70%);
+  animation:drift 52s ease-in-out infinite alternate}
+.sky::after{background:
+  radial-gradient(20% 12% at 44% 11%,rgba(255,255,255,.7) 0,transparent 70%),
+  radial-gradient(28% 15% at 64% 44%,rgba(255,255,255,.62) 0,transparent 70%),
+  radial-gradient(30% 16% at 80% 78%,rgba(255,255,255,.75) 0,transparent 70%);
+  animation:drift 72s ease-in-out infinite alternate-reverse}
+@keyframes drift{from{transform:translate3d(-7%,0,0)}to{transform:translate3d(7%,0,0)}}
+
+/* полоса прогресса чтения */
+.read-bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--blue),var(--accent));z-index:20;transition:width .08s linear}
+
+.wrap{max-width:1040px;margin-inline:auto;padding-inline:max(20px,env(safe-area-inset-left,0px))}
+.wrap.narrow{max-width:860px}
+
+/* шапка */
+.top{position:sticky;top:0;z-index:12;padding:12px 16px}
+.top-in{max-width:1040px;margin-inline:auto;display:flex;align-items:center;gap:14px;min-height:54px;padding:6px 14px 6px 18px;border-radius:16px;background:rgba(255,255,255,.95);border:1px solid rgba(255,255,255,.9);box-shadow:0 1px 2px rgba(16,24,40,.06),0 12px 28px -14px rgba(16,24,40,.28)}
+.back-home{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:600;font-size:.94rem;color:var(--head);white-space:nowrap;padding:6px 10px;border-radius:10px;background:var(--blue-soft);color:var(--blue-deep);transition:background .15s,color .15s}
+.back-home:hover{background:var(--blue);color:#fff}
+.nav{display:flex;gap:18px;margin-left:auto;overflow-x:auto;scrollbar-width:none;min-width:0}
+.nav::-webkit-scrollbar{display:none}
+.nav a{color:var(--muted);text-decoration:none;font-size:.88rem;font-weight:500;white-space:nowrap;padding-block:6px;transition:color .15s}
+.nav a:hover,.nav a.on{color:var(--blue)}
+.theme-btn{width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:#fff;color:var(--head);display:grid;place-items:center;cursor:pointer;flex:none;transition:border-color .15s,background .15s}
+.theme-btn:hover{border-color:var(--blue);background:var(--blue-soft);color:var(--blue-deep)}
+.theme-btn svg{width:18px;height:18px}
+.theme-btn .ic-sun{display:none}
+html[data-theme="dark"] .theme-btn .ic-moon{display:none}
+html[data-theme="dark"] .theme-btn .ic-sun{display:block}
+
+/* кнопки и бейджи */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:13px;background:var(--blue);color:#fff;border:1px solid var(--blue-deep);font:600 .98rem var(--font);text-decoration:none;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 6px 16px -6px rgba(37,99,235,.55);transition:background .15s,transform .2s var(--ease)}
+.btn:hover{background:var(--blue-deep);transform:translateY(-1px)}
+.btn.quiet{background:#fff;color:var(--head);border-color:var(--line);box-shadow:0 1px 2px rgba(16,24,40,.06)}
+.btn.quiet:hover{background:#F8FAFC;border-color:#CBD5E1}
+.btn.vk{background:#0077FF;border-color:#0066DB}
+.btn.vk:hover{background:#0066DB}
+.btn.max{background:linear-gradient(135deg,#5B5CE6,#8B5CF6);border-color:#5B5CE6}
+.btn.max:hover{filter:brightness(1.06)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:5px 13px;border-radius:999px;background:rgba(255,255,255,.85);border:1px solid rgba(37,99,235,.2);color:var(--blue-deep);font-size:.82rem;font-weight:600}
+.kicker{display:inline-block;font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--blue);margin-bottom:8px}
+
+/* обложка лонгрида */
+.hero{padding:clamp(32px,5vw,64px) 0 clamp(32px,4vw,52px)}
+.hero-card{background:rgba(255,255,255,.92);border:1px solid rgba(255,255,255,.95);border-radius:32px;padding:clamp(24px,4.5vw,52px);box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero-card::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,var(--blue),#60A5FA,var(--accent))}
+.hero-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;margin-bottom:28px}
+.hero-badges{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:16px}
+.hero h1{font-size:clamp(2.1rem,5.2vw,3.8rem);font-weight:700;letter-spacing:-.035em;line-height:1.05;margin-bottom:14px}
+.hero-lead{font-size:clamp(1.05rem,2vw,1.24rem);color:var(--muted);max-width:56ch;line-height:1.5}
+.hero-visual{display:flex;align-items:center;gap:12px}
+.hero-logo{width:92px;height:auto;object-fit:contain}
+.hero-corgi{width:118px;height:118px;object-fit:contain;filter:drop-shadow(0 10px 18px rgba(37,99,235,.18));animation:bob 3.2s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-7px)}}
+.hero-photo{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);margin-bottom:24px;aspect-ratio:16/8;background:#DBEAFE}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 42%}
+.hero-photo figcaption{position:absolute;left:14px;bottom:14px;padding:6px 14px;border-radius:999px;background:rgba(11,16,32,.72);backdrop-filter:blur(8px);color:#fff;font-size:.82rem;font-weight:500}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.stat{background:#F8FAFF;border:1px solid #E2EAFE;border-radius:18px;padding:16px 18px}
+.stat b{display:block;font-size:clamp(1.4rem,2.8vw,2rem);color:var(--blue-deep);line-height:1.1;margin-bottom:4px}
+.stat span{font-size:.86rem;color:var(--muted);line-height:1.35;display:block}
+
+/* главы лонгрида */
+.chap{padding:clamp(28px,4.5vw,52px) 0}
+.panel{background:rgba(255,255,255,.94);border:1px solid rgba(255,255,255,.95);border-radius:30px;padding:clamp(24px,4.5vw,48px);box-shadow:var(--shadow)}
+.chap-head{margin-bottom:clamp(22px,3.5vw,34px)}
+.chap-head h2{font-size:clamp(1.7rem,3.6vw,2.6rem);font-weight:700;margin-bottom:10px}
+.chap-head p{color:var(--muted);font-size:1.06rem;max-width:62ch}
+
+/* история: таймлайн и факты */
+.story-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:24px 36px;align-items:start}
+.prose{display:flex;flex-direction:column;gap:14px;font-size:1.02rem}
+.quote-box{background:var(--blue-soft);border-left:4px solid var(--blue);border-radius:0 18px 18px 0;padding:18px 22px;color:var(--head);font-weight:500}
+.timeline{display:flex;flex-direction:column;gap:12px}
+.t-item{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;padding:14px 16px;border-radius:18px;background:#F8FAFC;border:1px solid var(--line)}
+.t-year{font-weight:700;color:var(--blue);font-size:1.08rem;font-variant-numeric:tabular-nums}
+.t-item p{font-size:.93rem;color:var(--muted);margin-top:2px}
+.t-item strong{color:var(--head);font-size:.97rem}
+.skills-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:24px}
+.skill-pill{background:#F8FAFF;border:1px solid #E2EAFE;border-radius:16px;padding:14px;font-size:.88rem;line-height:1.35;color:var(--head);font-weight:500}
+.skill-pill span{display:block;font-size:1.25rem;margin-bottom:6px}
+
+/* направления и баллы */
+.progs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pcard{background:#fff;border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:22px;padding:22px 24px;display:flex;flex-direction:column;gap:12px;box-shadow:0 2px 8px -4px rgba(16,24,40,.08)}
+.pcard.alt{border-top-color:var(--accent)}
+.p-code{font-size:.8rem;font-weight:600;color:var(--muted)}
+.pcard h3{font-size:1.18rem;line-height:1.25}
+.ptags{display:flex;flex-wrap:wrap;gap:6px}
+.ptag{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:.8rem;font-weight:600;background:#F1F5F9;color:var(--fg)}
+.ptag.b{background:var(--blue-soft);color:var(--blue-deep)}
+.ptag.o{background:var(--accent-soft);color:#C2410C}
+.p-desc{font-size:.94rem;color:var(--fg)}
+.p-box{background:#F8FAFC;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:.88rem;line-height:1.45;color:var(--muted)}
+.p-box strong{color:var(--head)}
+.p-jobs{display:flex;flex-wrap:wrap;gap:6px}
+.jchip{padding:4px 10px;border-radius:10px;background:#F8FAFF;border:1px solid #DBEAFE;font-size:.82rem;color:var(--head);font-weight:500}
+.choose-tbl{margin-top:22px;background:#F8FAFF;border:1px solid #DBEAFE;border-radius:20px;padding:20px 24px}
+.choose-tbl h3{font-size:1.15rem;margin-bottom:12px}
+.choose-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ch-cell{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:.88rem}
+.ch-cell span{display:block;color:var(--muted);font-size:.82rem;margin-bottom:2px}
+.ch-cell strong{color:var(--blue-deep)}
+
+/* декан и контакты */
+.leaders{display:grid;grid-template-columns:1.25fr .75fr;gap:16px;margin-bottom:20px}
+.dean-hero{display:grid;grid-template-columns:148px minmax(0,1fr);gap:22px;align-items:center;background:#F8FAFF;border:1px solid #DBEAFE;border-radius:24px;padding:22px 24px}
+.dean-hero img{width:148px;height:178px;border-radius:18px;object-fit:cover;object-position:50% 20%;border:1px solid var(--line)}
+.dean-hero h3{font-size:1.35rem;margin:4px 0 8px}
+.dean-hero .role{font-size:.84rem;font-weight:600;color:var(--blue)}
+.dean-hero p{font-size:.93rem;color:var(--muted);margin-bottom:8px}
+.dir-card{display:flex;flex-direction:column;gap:12px;background:#F8FAFC;border:1px solid var(--line);border-radius:24px;padding:22px}
+.dir-top{display:flex;align-items:center;gap:14px}
+.dir-top img{width:74px;height:74px;border-radius:16px;object-fit:cover;object-position:50% 20%;border:1px solid var(--line);flex:none}
+.dir-card h4{font-size:1.02rem}
+.dir-card p{font-size:.88rem;color:var(--muted)}
+.contacts-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.c-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-size:.88rem;display:flex;flex-direction:column;gap:4px}
+.c-card span{font-size:.78rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+.c-card strong{color:var(--head);font-size:.95rem}
+.c-card a{text-decoration:none;font-weight:500}
+.c-card a:hover{text-decoration:underline}
+.addr-bar{margin-top:16px;padding:16px 20px;border-radius:18px;background:#F8FAFC;border:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;font-size:.94rem}
+
+/* преподаватели и кафедры */
+.teachers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tcard{display:grid;grid-template-columns:84px minmax(0,1fr);gap:16px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px 18px}
+.tcard img{width:84px;height:84px;border-radius:16px;object-fit:cover;object-position:50% 18%;border:1px solid var(--line);background:var(--blue-soft)}
+.t-init{width:84px;height:84px;border-radius:16px;background:var(--blue-soft);color:var(--blue-deep);display:grid;place-items:center;font-weight:700;font-size:1.4rem}
+.tcard h4{font-size:1rem;margin-bottom:3px}
+.t-pos{font-size:.82rem;font-weight:600;color:var(--blue);margin-bottom:6px;display:block}
+.tcard p{font-size:.87rem;color:var(--muted);line-height:1.45}
+.kafs{margin-top:20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.kaf{background:#F8FAFC;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:.84rem}
+.kaf strong{display:block;color:var(--head);margin-bottom:4px;font-size:.88rem}
+.kaf span{color:var(--muted);display:block}
+
+/* студсовет 2026 и адаптационные мероприятия */
+.events{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:28px}
+.event-card{border-radius:24px;padding:24px 26px;position:relative;overflow:hidden;border:1px solid var(--line)}
+.event-card.snark{background:linear-gradient(135deg,#EFF6FF 0%,#DBEAFE 100%);border-color:#BFDBFE}
+.event-card.lyuty{background:linear-gradient(135deg,#FFF7ED 0%,#FFEDD5 100%);border-color:#FED7AA}
+.event-tag{display:inline-block;padding:4px 11px;border-radius:999px;font-size:.78rem;font-weight:700;background:rgba(255,255,255,.85);color:var(--head);margin-bottom:10px}
+.event-card h3{font-size:1.4rem;margin-bottom:8px}
+.event-card p{font-size:.96rem;color:var(--fg);line-height:1.52}
+.ss-lead{display:flex;align-items:center;gap:22px;background:linear-gradient(135deg,#F8FAFF 0%,#EEF4FF 100%);border:1px solid #C7DCFF;border-radius:24px;padding:22px 26px;margin-bottom:14px}
+.ss-avatar{width:112px;height:112px;border-radius:50%;overflow:hidden;border:3px solid var(--blue);flex:none;background:#fff;box-shadow:0 10px 24px -10px rgba(37,99,235,.4)}
+.ss-avatar img{width:100%;height:100%;object-fit:cover;transform:scale(1.06)}
+.ss-lead h3{font-size:1.4rem;margin:4px 0}
+.ss-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ss-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px 14px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;transition:transform .2s var(--ease),box-shadow .2s}
+.ss-card:hover{transform:translateY(-3px);box-shadow:0 14px 28px -18px rgba(37,99,235,.35)}
+.ss-card .ss-avatar{width:92px;height:92px;border-width:2px;border-color:#BFDBFE}
+.ss-card h4{font-size:.98rem;color:var(--head)}
+.ss-card p{font-size:.82rem;color:var(--muted);line-height:1.35}
+
+/* соцсети */
+.socials{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.soc-card{border-radius:24px;padding:26px;border:1px solid var(--line);background:#fff;display:flex;flex-direction:column;gap:14px;justify-content:space-between}
+.soc-head{display:flex;align-items:center;gap:14px}
+.soc-ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-weight:800;font-size:1.15rem;color:#fff;flex:none}
+.soc-ic.vk{background:#0077FF}
+.soc-ic.max{background:linear-gradient(135deg,#5B5CE6,#8B5CF6)}
+.soc-card h3{font-size:1.25rem}
+.soc-card p{font-size:.95rem;color:var(--muted)}
+.soc-pts{display:flex;flex-direction:column;gap:6px;font-size:.9rem;color:var(--fg)}
+
+/* финал */
+.cta-box{text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px;padding:clamp(28px,5vw,48px)}
+.cta-box img{width:96px;height:96px;object-fit:contain}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.foot{padding:28px 0 40px;text-align:center;color:var(--muted);font-size:.88rem}
+
+/* ночная тема (синхронизирована с найдисебя.site) */
+html[data-theme="dark"]{color-scheme:dark;--bg:#0B1222;--card:#131D33;--fg:#DCE4F5;--head:#F8FAFC;--muted:#94A3B8;--line:rgba(148,163,184,.2);--blue:#60A5FA;--blue-deep:#3B82F6;--blue-soft:rgba(59,130,246,.2);--accent:#FB923C;--accent-soft:rgba(251,146,60,.18);--shadow:0 24px 56px -28px rgba(0,0,0,.65)}
+html[data-theme="dark"] .sky{background:radial-gradient(50% 38% at 80% 12%,rgba(59,130,246,.26) 0,transparent 70%),linear-gradient(180deg,#091024 0%,#0E1730 48%,#121E3D 100%)}
+html[data-theme="dark"] .sky::before{background:
+  radial-gradient(1.5px 1.5px at 14% 16%,#fff 90%,transparent),
+  radial-gradient(2px 2px at 32% 10%,#fff 90%,transparent),
+  radial-gradient(1.5px 1.5px at 56% 18%,rgba(224,231,255,.85) 90%,transparent),
+  radial-gradient(2px 2px at 82% 12%,#fff 90%,transparent),
+  radial-gradient(1.5px 1.5px at 70% 42%,rgba(255,255,255,.75) 90%,transparent),
+  radial-gradient(1.5px 1.5px at 22% 62%,rgba(255,255,255,.7) 90%,transparent);
+  animation:none}
+html[data-theme="dark"] .sky::after{opacity:.15}
+html[data-theme="dark"] .top-in{background:rgba(15,23,42,.96);border-color:var(--line)}
+html[data-theme="dark"] .hero-card,html[data-theme="dark"] .panel,html[data-theme="dark"] .pcard,html[data-theme="dark"] .tcard,html[data-theme="dark"] .ss-card,html[data-theme="dark"] .soc-card,html[data-theme="dark"] .c-card,html[data-theme="dark"] .ch-cell{background:#131D33;border-color:var(--line)}
+html[data-theme="dark"] .stat,html[data-theme="dark"] .t-item,html[data-theme="dark"] .skill-pill,html[data-theme="dark"] .p-box,html[data-theme="dark"] .choose-tbl,html[data-theme="dark"] .dean-hero,html[data-theme="dark"] .dir-card,html[data-theme="dark"] .addr-bar,html[data-theme="dark"] .kaf,html[data-theme="dark"] .jchip{background:#18233D;border-color:var(--line)}
+html[data-theme="dark"] .ss-lead{background:linear-gradient(135deg,#18233D,#1E2B4D);border-color:rgba(96,165,250,.35)}
+html[data-theme="dark"] .event-card.snark{background:linear-gradient(135deg,rgba(37,99,235,.22),rgba(59,130,246,.12));border-color:rgba(96,165,250,.3)}
+html[data-theme="dark"] .event-card.lyuty{background:linear-gradient(135deg,rgba(249,115,22,.2),rgba(251,146,60,.1));border-color:rgba(251,146,60,.3)}
+html[data-theme="dark"] .event-tag,html[data-theme="dark"] .eyebrow,html[data-theme="dark"] .ptag,html[data-theme="dark"] .theme-btn,html[data-theme="dark"] .btn.quiet{background:#1E2B4A;color:var(--head);border-color:var(--line)}
+html[data-theme="dark"] .ptag.b{background:rgba(59,130,246,.28);color:#BFDBFE}
+html[data-theme="dark"] .ptag.o{background:rgba(249,115,22,.28);color:#FED7AA}
+html[data-theme="dark"] .back-home{background:rgba(59,130,246,.24);color:#BFDBFE}
+html[data-theme="dark"] .quote-box{background:rgba(59,130,246,.18);color:var(--head)}
+
+@media (max-width:900px){
+  .hero-top,.story-grid,.leaders,.progs,.teachers,.events,.socials{grid-template-columns:minmax(0,1fr)}
+  .hero-visual{justify-content:flex-start}
+  .stats,.ss-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .skills-row,.choose-grid,.contacts-grid,.kafs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dean-hero{grid-template-columns:minmax(0,1fr)}
+  .dean-hero img{width:124px;height:148px}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .top{padding:8px 10px}
+  .top-in{padding:6px 10px;gap:8px}
+  .nav{gap:12px}
+  .hero-photo{aspect-ratio:4/3}
+  .stats,.skills-row,.choose-grid,.contacts-grid,.kafs{grid-template-columns:minmax(0,1fr)}
+  .tcard{grid-template-columns:68px minmax(0,1fr);gap:12px;padding:14px}
+  .tcard img,.t-init{width:68px;height:68px}
+  .ss-lead{flex-direction:column;text-align:center}
+  .ss-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .sky::before,.sky::after,.hero-corgi{animation:none!important}
+}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"></div>
+<div class="read-bar" id="readBar" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="top-in">
+    <a class="back-home" href="../#f-fsu">&larr; Найди себя</a>
+    <nav class="nav" id="fsuNav" aria-label="Главы лонгрида">
+      <a href="#istoriya">История</a>
+      <a href="#napravleniya">Направления</a>
+      <a href="#dekanat">Деканат</a>
+      <a href="#prepodavateli">Преподаватели</a>
+      <a href="#studsovet">Студсовет 2026</a>
+      <a href="#socseti">Соцсети</a>
+    </nav>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Переключить тему" title="Вечернее небо">
+      <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+  <!-- ОБЛОЖКА -->
+  <section class="hero">
+    <div class="wrap">
+      <article class="hero-card">
+        <div class="hero-top">
+          <div>
+            <div class="hero-badges">
+              <span class="eyebrow">Спецпроект «Найди себя» · ЯГПУ им. К. Д. Ушинского</span>
+              <span class="eyebrow">В структуре Института педагогики и психологии</span>
+            </div>
+            <h1>Факультет социального управления</h1>
+            <p class="hero-lead">«Факультет смелых и успешных» — самое молодое и одно из самых разноплановых подразделений ЯГПУ: от психологии и молодёжной политики до креативных индустрий, дизайна и управления.</p>
+          </div>
+          <div class="hero-visual">
+            <img class="hero-logo" src="img/logo_fsu.webp" alt="Логотип ФСУ" width="92" height="65">
+            <img class="hero-corgi" src="../img/fsu.webp" alt="Корги — талисман ФСУ" width="118" height="118">
+          </div>
+        </div>
+
+        <figure class="hero-photo">
+          <img src="img/building.webp" alt="Здание Факультета социального управления ЯГПУ на Которосльной набережной, 44" width="900" height="675">
+          <figcaption>Главный корпус ФСУ — г. Ярославль, Которосльная наб., 44</figcaption>
+        </figure>
+
+        <div class="stats">
+          <div class="stat"><b>30.01.2009</b><span>День основания — самый молодой факультет ЯГПУ</span></div>
+          <div class="stat"><b>~1 200</b><span>Студентов очной и заочной форм обучения</span></div>
+          <div class="stat"><b>7 кафедр</b><span>11 докторов наук и 46 кандидатов наук</span></div>
+          <div class="stat"><b>6 профилей</b><span>Психология, молодёжка, креатив, дизайн, экономика</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ГЛАВА 1: ИСТОРИЯ -->
+  <section class="chap" id="istoriya">
+    <div class="wrap">
+      <article class="panel">
+        <div class="chap-head">
+          <span class="kicker">Глава 01 · История и масштаб</span>
+          <h2>Молодой факультет с вековыми традициями</h2>
+          <p>Как в старейшем педагогическом вузе Ярославля появилось современное пространство для будущих психологов, управленцев, организаторов и дизайнеров.</p>
+        </div>
+
+        <div class="story-grid">
+          <div class="prose">
+            <p><strong>Факультет социального управления был образован 30 января 2009 года</strong> в структуре Института педагогики и психологии ЯГПУ им. К. Д. Ушинского. Несмотря на статус самого молодого структурного подразделения университета, факультет быстро занял прочное место на рынке образовательных услуг Ярославского региона.</p>
+            <p>Главная особенность ФСУ — сочетание фундаментальных научных школ с современными практиками. Здесь преподают учёные двух признанных научных школ — педагогики и психологии: среди них заслуженный деятель науки РФ, академики, <strong>11 докторов наук, профессоров и 46 кандидатов наук</strong>.</p>
+            <div class="quote-box">
+              Занятия проходят в трёх учебных зданиях с современными ресурсными центрами, электронными досками и медиапроекторами. На базе факультета работают Психологическая служба ЯГПУ и Объединение студентов-экономистов.
+            </div>
+            <p><strong>Международное сотрудничество.</strong> Научными партнёрами ФСУ выступают университеты Австрии, Польши, Китая, Республики Беларусь, Киргизии и Казахстана. Вместе с Брестским государственным университетом им. А. С. Пушкина и Киргизским государственным университетом им. И. Арабаева реализуются программы международного студенческого обмена.</p>
+          </div>
+
+          <div class="timeline">
+            <div class="t-item">
+              <div class="t-year">1925</div>
+              <div><strong>Начало старейшей кафедры</strong><p>Основана кафедра теории и истории педагогики, сегодня входящая в состав ФСУ.</p></div>
+            </div>
+            <div class="t-item">
+              <div class="t-year">2009</div>
+              <div><strong>30 января — рождение ФСУ</strong><p>Создан Факультет социального управления в структуре Института педагогики и психологии.</p></div>
+            </div>
+            <div class="t-item">
+              <div class="t-year">2020</div>
+              <div><strong>Открытие кафедры дизайна</strong><p>В сентябре создана самая молодая кафедра факультета — для подготовки дизайнеров интерьеров, выставок и визуальной среды.</p></div>
+            </div>
+            <div class="t-item">
+              <div class="t-year">2026</div>
+              <div><strong>Живое комьюнити и 6 профилей</strong><p>Около 1200 студентов, активный Студсовет, практика в школах, молодёжных центрах, компаниях и органах власти.</p></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="skills-row">
+          <div class="skill-pill"><span>🤝</span>Эффективное взаимодействие с людьми и командами</div>
+          <div class="skill-pill"><span>🧭</span>Построение собственной карьерной траектории</div>
+          <div class="skill-pill"><span>🧠</span>Психолого-педагогическое сопровождение личности</div>
+          <div class="skill-pill"><span>🎨</span>Творчество, проектное мышление и креативность</div>
+          <div class="skill-pill"><span>🔬</span>Основы научно-исследовательской работы</div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ГЛАВА 2: ВСЕ НАПРАВЛЕНИЯ И БАЛЛЫ -->
+  <section class="chap" id="napravleniya">
+    <div class="wrap">
+      <article class="panel">
+        <div class="chap-head">
+          <span class="kicker">Глава 02 · Все 6 направлений бакалавриата</span>
+          <h2>Куда поступать, сколько баллов нужно и кем стать</h2>
+          <p>На ФСУ важно выбирать конкретный профиль — дипломы и профессии заметно различаются. Ниже разобраны все 6 профилей факультета по данным приёмной комиссии на 2026 год.</p>
+        </div>
+
+        <div class="progs">
+          <div class="pcard">
+            <span class="p-code">44.03.01 Педагогическое образование</span>
+            <h3>Организация воспитательной работы и молодёжная политика</h3>
+            <div class="ptags">
+              <span class="ptag">4 года · очно</span>
+              <span class="ptag b">Бюджет 2026: 211</span>
+              <span class="ptag">Платно: 171 · 160 000 ₽/год</span>
+            </div>
+            <p class="p-desc">Подготовка лидеров для реализации молодёжной политики, воспитательных программ (включая «Движение Первых»), волонтёрства и детских/молодёжных объединений.</p>
+            <div class="p-box"><strong>Экзамены (мин. баллы):</strong> ЕГЭ Русский язык (42), Обществознание (42) + ДВИ Основы педагогической деятельности (36).</div>
+            <div>
+              <strong style="font-size:.84rem;color:var(--muted);display:block;margin-bottom:6px">Кем можно стать:</strong>
+              <div class="p-jobs">
+                <span class="jchip">Специалист по работе с молодёжью</span>
+                <span class="jchip">Сотрудник «Движения Первых»</span>
+                <span class="jchip">Организатор мероприятий</span>
+                <span class="jchip">Специалист молодёжного центра</span>
+                <span class="jchip">Организатор волонтёрских проектов</span>
+                <span class="jchip">Менеджер соцпроектов</span>
+                <span class="jchip">Специалист в администрации</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pcard alt">
+            <span class="p-code">44.03.01 Педагогическое образование</span>
+            <h3>Дополнительное образование в сфере креативных индустрий</h3>
+            <div class="ptags">
+              <span class="ptag">4 года · очно</span>
+              <span class="ptag b">Бюджет 2026: 199</span>
+              <span class="ptag">Платно: 161 · 165 000 ₽/год</span>
+            </div>
+            <p class="p-desc">Четыре практических блока: «Театральная педагогика», «Музейная педагогика», «Тележурналистика и медиакоммуникация», «Дизайн: мода и графический дизайн».</p>
+            <div class="p-box"><strong>Экзамены (мин. баллы):</strong> ЕГЭ Русский язык (42), Обществознание (42) + ДВИ Основы педагогической деятельности (36).</div>
+            <div>
+              <strong style="font-size:.84rem;color:var(--muted);display:block;margin-bottom:6px">Кем можно стать:</strong>
+              <div class="p-jobs">
+                <span class="jchip">Педагог доп. образования</span>
+                <span class="jchip">Руководитель школьного театра</span>
+                <span class="jchip">Музейный педагог</span>
+                <span class="jchip">Педагог-организатор</span>
+                <span class="jchip">Менеджер творческих проектов</span>
+                <span class="jchip">Организатор культурных событий</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pcard">
+            <span class="p-code">44.03.02 Психолого-педагогическое образование</span>
+            <h3>Психология развития и воспитания личности</h3>
+            <div class="ptags">
+              <span class="ptag">4 года · очно</span>
+              <span class="ptag b">Бюджет 2026: 201</span>
+              <span class="ptag">Платно: 130 · 165 000 ₽/год</span>
+            </div>
+            <p class="p-desc">Основной акцент — возрастная психология, психодиагностика, психологическое консультирование и сопровождение в образовании, управлении и общественных организациях.</p>
+            <div class="p-box"><strong>Экзамены (мин. баллы):</strong> ЕГЭ Русский язык (42), Биология (39), по выбору: Обществознание (42) или Математика (40).</div>
+            <div>
+              <strong style="font-size:.84rem;color:var(--muted);display:block;margin-bottom:6px">Кем можно стать:</strong>
+              <div class="p-jobs">
+                <span class="jchip">Психолог</span>
+                <span class="jchip">Педагог-психолог</span>
+                <span class="jchip">Психолог-консультант</span>
+                <span class="jchip">Специалист психологической службы</span>
+                <span class="jchip">HR / специалист по персоналу</span>
+                <span class="jchip">Специалист по развитию сотрудников</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pcard alt">
+            <span class="p-code">44.03.02 Психолого-педагогическое образование</span>
+            <h3>Психология и социальная педагогика</h3>
+            <div class="ptags">
+              <span class="ptag">4 года · очно</span>
+              <span class="ptag o">Набор уточнять на priem.yspu.org</span>
+            </div>
+            <p class="p-desc">Сочетает психологическую подготовку и социальную педагогику: работа с семьями, защита прав детей, профилактика трудных жизненных ситуаций и сопровождение подростков.</p>
+            <div class="p-box"><strong>Экзамены (мин. баллы):</strong> ЕГЭ Русский язык (42), Биология (39), по выбору: Обществознание (42) или Математика (40).</div>
+            <div>
+              <strong style="font-size:.84rem;color:var(--muted);display:block;margin-bottom:6px">Кем можно стать:</strong>
+              <div class="p-jobs">
+                <span class="jchip">Педагог-психолог</span>
+                <span class="jchip">Социальный педагог</span>
+                <span class="jchip">Специалист по работе с семьями</span>
+                <span class="jchip">Сотрудник центра психопомощи</span>
+                <span class="jchip">Специалист НКО и фондов</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pcard">
+            <span class="p-code">44.03.04 Профессиональное обучение (по отраслям)</span>
+            <h3>Дизайн</h3>
+            <div class="ptags">
+              <span class="ptag">4 года · очно</span>
+              <span class="ptag b">Бюджет 2026: 217</span>
+              <span class="ptag">Платно: 142 · 170 000 ₽/год</span>
+            </div>
+            <p class="p-desc">Дизайн интерьеров общественных и жилых пространств, выставок и экспозиций. Рисунок, живопись, история искусств и мастер-классы практикующих дизайнеров и архитекторов Ярославля и Москвы.</p>
+            <div class="p-box"><strong>Экзамены (мин. баллы):</strong> ЕГЭ Русский язык (42), Математика (40) + ДВИ Творческое испытание (24).</div>
+            <div>
+              <strong style="font-size:.84rem;color:var(--muted);display:block;margin-bottom:6px">Кем можно стать:</strong>
+              <div class="p-jobs">
+                <span class="jchip">Дизайнер интерьеров и выставок</span>
+                <span class="jchip">Графический дизайнер</span>
+                <span class="jchip">Иллюстратор</span>
+                <span class="jchip">Специалист по оформлению</span>
+                <span class="jchip">Руководитель дизайн-студии</span>
+                <span class="jchip">Преподаватель дизайна и ИЗО</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pcard alt">
+            <span class="p-code">44.03.04 Профессиональное обучение (по отраслям)</span>
+            <h3>Экономика и управление</h3>
+            <div class="ptags">
+              <span class="ptag">4 года · очно</span>
+              <span class="ptag b">Бюджет 2026: 232</span>
+              <span class="ptag">165 000 ₽/год</span>
+            </div>
+            <p class="p-desc">Подготовка специалистов в сфере управления организациями, бизнес-процессов, экономики образования и преподавания экономических дисциплин.</p>
+            <div class="p-box"><strong>Экзамены (мин. баллы):</strong> ЕГЭ Русский язык (42), Математика (40), по выбору: Обществознание (42) или Информатика (45).</div>
+            <div>
+              <strong style="font-size:.84rem;color:var(--muted);display:block;margin-bottom:6px">Кем можно стать:</strong>
+              <div class="p-jobs">
+                <span class="jchip">Менеджер проектов</span>
+                <span class="jchip">Координатор бизнес-процессов</span>
+                <span class="jchip">Администратор организации</span>
+                <span class="jchip">HR-специалист</span>
+                <span class="jchip">Менеджер по работе с клиентами</span>
+                <span class="jchip">Преподаватель экономики</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="choose-tbl">
+          <h3>Быстрая шпаргалка: какой профиль выбрать?</h3>
+          <div class="choose-grid">
+            <div class="ch-cell"><span>Если нравится психология и консультирование</span><strong>Психология развития и воспитания личности</strong></div>
+            <div class="ch-cell"><span>Если хочешь помогать семьям и подросткам</span><strong>Психология и социальная педагогика</strong></div>
+            <div class="ch-cell"><span>Если тянет в события, волонтёрство и лидерство</span><strong>Организация воспитательной работы и молодёжная политика</strong></div>
+            <div class="ch-cell"><span>Если любишь театр, медиа, музеи и творчество</span><strong>Доп. образование в сфере креативных индустрий</strong></div>
+            <div class="ch-cell"><span>Если хочешь создавать интерьеры и визуал</span><strong>Дизайн</strong></div>
+            <div class="ch-cell"><span>Если интересны бизнес, экономика и менеджмент</span><strong>Экономика и управление</strong></div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ГЛАВА 3: ДЕКАНАТ И КОНТАКТЫ -->
+  <section class="chap" id="dekanat">
+    <div class="wrap">
+      <article class="panel">
+        <div class="chap-head">
+          <span class="kicker">Глава 03 · Руководство и контакты</span>
+          <h2>Декан факультета и деканат ФСУ</h2>
+          <p>Люди, к которым всегда можно обратиться по вопросам поступления, учёбы, практики, науки и студенческой жизни.</p>
+        </div>
+
+        <div class="leaders">
+          <div class="dean-hero">
+            <img src="img/p_belkina.webp" alt="Белкина Вера Валентиновна — декан ФСУ" width="148" height="178">
+            <div>
+              <span class="role">Декан Факультета социального управления</span>
+              <h3>Белкина Вера Валентиновна</h3>
+              <p><strong>Доктор педагогических наук</strong>, профессор кафедры педагогических технологий ЯГПУ им. К. Д. Ушинского.</p>
+              <p>В 1996 году окончила ЯГПУ им. К. Д. Ушинского, с 1997 года работает на кафедре педагогических технологий. В 2000 году защитила кандидатскую диссертацию, а в 2021 году — докторскую диссертацию. Возглавляет факультет и развивает научно-педагогическую школу воспитания и социального управления.</p>
+              <p style="margin:0"><strong>Тел.:</strong> (4852) 72-94-97 · <strong>E-mail:</strong> <a href="mailto:verabelkina@mail.ru">verabelkina@mail.ru</a></p>
+            </div>
+          </div>
+
+          <div class="dir-card">
+            <div class="dir-top">
+              <img src="img/p_tarkhanova.webp" alt="Тарханова Ирина Юрьевна" width="74" height="74">
+              <div>
+                <span class="role" style="font-size:.78rem;font-weight:600;color:var(--blue)">Директор Института педагогики и психологии</span>
+                <h4>Тарханова Ирина Юрьевна</h4>
+              </div>
+            </div>
+            <p>Доктор педагогических наук, профессор, <strong>профессор Российской академии образования (РАО)</strong>. Исследует новую дидактику, развитие личностного потенциала, социализацию и универсальные компетенции в цифровую эпоху.</p>
+            <p style="margin-top:auto"><strong>Каб. 208</strong> · Тел.: (4852) 30-55-62<br><a href="mailto:tarhanova3000@mail.ru">tarhanova3000@mail.ru</a></p>
+          </div>
+        </div>
+
+        <div class="contacts-grid">
+          <div class="c-card">
+            <span>Зам. декана по очной форме</span>
+            <strong>Зеленова Дарья Андреевна</strong>
+            <div>Тел.: (4852) 30-37-88</div>
+            <a href="mailto:danzelenova@yandex.ru">danzelenova@yandex.ru</a>
+          </div>
+          <div class="c-card">
+            <span>Зам. декана по заочной форме</span>
+            <strong>Тишко Анна Борисовна</strong>
+            <div>Тел.: (4852) 30-29-94</div>
+            <a href="mailto:a.tishko@mail.ru">a.tishko@mail.ru</a>
+          </div>
+          <div class="c-card">
+            <span>Зам. декана по воспитательной работе</span>
+            <strong>Артемьева Любовь Николаевна</strong>
+            <div>Тел.: (4852) 32-83-98</div>
+            <a href="mailto:knlnik@mail.ru">knlnik@mail.ru</a>
+          </div>
+          <div class="c-card">
+            <span>Зам. декана по профориентации</span>
+            <strong>Немкова Елизавета Александровна</strong>
+            <div>Тел.: (4852) 73-05-22</div>
+            <a href="mailto:el.popikova@yandex.ru">el.popikova@yandex.ru</a>
+          </div>
+          <div class="c-card">
+            <span>Зам. декана по научной работе</span>
+            <strong>Цирульникова Елена Александровна</strong>
+            <div>Тел.: (4852) 30-48-39</div>
+            <a href="mailto:e_ceryl@mail.ru">e_ceryl@mail.ru</a>
+          </div>
+          <div class="c-card">
+            <span>Специалист по УМР ИПиП</span>
+            <strong>Щелкунова Людмила Александровна</strong>
+            <div>Тел.: (4852) 30-55-62</div>
+            <span>Которосльная наб., 44, каб. 208</span>
+          </div>
+        </div>
+
+        <div class="addr-bar">
+          <div><strong>Деканат ФСУ:</strong> 150000, г. Ярославль, Которосльная наб., 44, каб. 203 · E-mail: <a href="mailto:fsu@yspu.org">fsu@yspu.org</a></div>
+          <a class="btn quiet" href="https://yandex.ru/maps/?text=%D0%AF%D1%80%D0%BE%D1%81%D0%BB%D0%B0%D0%B2%D0%BB%D1%8C%2C%20%D0%9A%D0%BE%D1%82%D0%BE%D1%80%D0%BE%D1%81%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%20%D0%BD%D0%B0%D0%B1%D0%B5%D1%80%D0%B5%D0%B6%D0%BD%D0%B0%D1%8F%2C%2044" target="_blank" rel="noopener">Открыть на Яндекс Картах &rarr;</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ГЛАВА 4: ПРЕПОДАВАТЕЛИ И КАФЕДРЫ -->
+  <section class="chap" id="prepodavateli">
+    <div class="wrap">
+      <article class="panel">
+        <div class="chap-head">
+          <span class="kicker">Глава 04 · Научная школа и 7 кафедр</span>
+          <h2>Преподаватели факультета</h2>
+          <p>За каждой кафедрой ФСУ стоят учёные и практики с именем в педагогике, психологии, дизайне и управлении. Рассказываем о заведующих кафедрами и преподавателях деканата.</p>
+        </div>
+
+        <div class="teachers">
+          <div class="tcard">
+            <img src="img/p_baiborodova.webp" alt="Байбородова Людмила Васильевна" width="84" height="84" loading="lazy">
+            <div>
+              <h4>Байбородова Людмила Васильевна</h4>
+              <span class="t-pos">Зав. кафедрой педагогических технологий · д.п.н., профессор</span>
+              <p>Заслуженный работник Высшей школы РФ, действительный член РАЕН. Один из главных российских специалистов по современным воспитательным технологиям, профориентации и обучению в сельской школе.</p>
+            </div>
+          </div>
+
+          <div class="tcard">
+            <img src="img/p_khodyrev.webp" alt="Ходырев Александр Михайлович" width="84" height="84" loading="lazy">
+            <div>
+              <h4>Ходырев Александр Михайлович</h4>
+              <span class="t-pos">Зав. кафедрой теории и истории педагогики · к.п.н., доцент</span>
+              <p>Проректор по научной работе ЯГПУ. Возглавляет старейшую кафедру факультета (с 1925 года). Сфера интересов: история педагогики, непрерывное педагогическое образование и работа с детскими объединениями.</p>
+            </div>
+          </div>
+
+          <div class="tcard">
+            <img src="img/p_makeeva.webp" alt="Макеева Татьяна Витальевна" width="84" height="84" loading="lazy">
+            <div>
+              <h4>Макеева Татьяна Витальевна</h4>
+              <span class="t-pos">Зав. кафедрой социальной педагогики и организации работы с молодёжью · к.п.н., доцент</span>
+              <p>Специализируется на социально-педагогической деятельности, теории и технологиях социальной работы, ведёт базовые курсы введения в профессию и научные исследования студентов.</p>
+            </div>
+          </div>
+
+          <div class="tcard">
+            <img src="img/p_mazilov.webp" alt="Мазилов Владимир Александрович" width="84" height="84" loading="lazy">
+            <div>
+              <h4>Мазилов Владимир Александрович</h4>
+              <span class="t-pos">Зав. кафедрой общей и социальной психологии · д.пс.н., профессор</span>
+              <p>Известный методолог и историк психологии. Читает курсы по общей психологии, методологии и истории психологии, исследует психологию творчества и общения.</p>
+            </div>
+          </div>
+
+          <div class="tcard">
+            <img src="img/p_nizhegorodtseva.webp" alt="Нижегородцева Надежда Викторовна" width="84" height="84" loading="lazy">
+            <div>
+              <h4>Нижегородцева Надежда Викторовна</h4>
+              <span class="t-pos">Зав. кафедрой педагогической психологии · д.пс.н., профессор</span>
+              <p>Руководит научной школой психологии образования и учебной деятельности, готовит молодых исследователей, чьи выпускные работы регулярно занимают призовые места на конкурсах.</p>
+            </div>
+          </div>
+
+          <div class="tcard">
+            <img src="img/p_sirotina.webp" alt="Сиротина Татьяна Александровна" width="84" height="84" loading="lazy">
+            <div>
+              <h4>Сиротина Татьяна Александровна</h4>
+              <span class="t-pos">Зав. кафедрой дизайна · кандидат культурологии</span>
+              <p>Возглавляет самую молодую кафедру факультета (открыта в 2020 году). Практикующий дизайнер и культуролог, участник профессиональных выставок, развивает проектную студийную подготовку студентов.</p>
+            </div>
+          </div>
+
+          <div class="tcard">
+            <div class="t-init" aria-hidden="true">АМ</div>
+            <div>
+              <h4>Минеев Алексей Николаевич</h4>
+              <span class="t-pos">Зав. кафедрой экономической теории и менеджмента</span>
+              <p>Руководит экономическим и управленческим блоком ФСУ, курирует исследования в области теории управления, экономики и развития организаций.</p>
+            </div>
+          </div>
+
+          <div class="tcard">
+            <img src="img/p_zelenova.webp" alt="Зеленова Дарья Андреевна" width="84" height="84" loading="lazy">
+            <div>
+              <h4>Зеленова Дарья Андреевна</h4>
+              <span class="t-pos">Зам. декана по очной форме обучения · ст. преподаватель</span>
+              <p>Преподаватель кафедры педагогических технологий. Главный человек для студентов очного отделения — помогает с учебным процессом, расписанием и адаптацией на факультете.</p>
+            </div>
+          </div>
+
+          <div class="tcard">
+            <img src="img/p_artemyeva.webp" alt="Артемьева Любовь Николаевна" width="84" height="84" loading="lazy">
+            <div>
+              <h4>Артемьева Любовь Николаевна</h4>
+              <span class="t-pos">Зам. декана по воспитательной работе · к.п.н., доцент</span>
+              <p>Выпускница магистратуры ИПиП, доцент кафедры педагогических технологий. Курирует воспитательную работу, студенческие инициативы и поддерживает проекты Студсовета ФСУ.</p>
+            </div>
+          </div>
+
+          <div class="tcard">
+            <img src="img/p_nemkova.webp" alt="Немкова Елизавета Александровна" width="84" height="84" loading="lazy">
+            <div>
+              <h4>Немкова Елизавета Александровна</h4>
+              <span class="t-pos">Зам. декана по профориентационной работе · ассистент</span>
+              <p>Преподаватель кафедры педагогических технологий. Отвечает за встречи со старшеклассниками, дни открытых дверей и знакомство абитуриентов с факультетом.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="kafs">
+          <div class="kaf"><strong>Кафедра теории и истории педагогики</strong><span>Которосльная наб., 46в, ауд. 206, 212 · kafteorped@mail.ru</span></div>
+          <div class="kaf"><strong>Кафедра педагогических технологий</strong><span>Которосльная наб., 44, ауд. 207 · (4852) 32-83-98</span></div>
+          <div class="kaf"><strong>Кафедра СПиОРМ</strong><span>Которосльная наб., 44, ауд. 307 · (4852) 72-66-92</span></div>
+          <div class="kaf"><strong>Кафедра общей и социальной психологии</strong><span>ул. Республиканская, 108, ауд. 203 · (4852) 32-92-87</span></div>
+          <div class="kaf"><strong>Кафедра педагогической психологии</strong><span>Которосльная наб., 46в, ауд. 202 · (4852) 30-28-42</span></div>
+          <div class="kaf"><strong>Кафедра дизайна и кафедра экономики</strong><span>Которосльная наб., 44, ауд. 205 · ул. Чайковского, 2Б, ауд. 13м</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ГЛАВА 5: СТУДСОВЕТ 2026 И МЕРОПРИЯТИЯ -->
+  <section class="chap" id="studsovet">
+    <div class="wrap">
+      <article class="panel">
+        <div class="chap-head">
+          <span class="kicker">Глава 05 · Студенческая жизнь 2026</span>
+          <h2>Студенческий совет ФСУ и адаптация первокурсников</h2>
+          <p>Студсовет ФСУ в 2026 году — это большая и очень активная команда. Ребята проводят десятки событий в год: творческие фестивали, спорт, медиапроекты, интеллектуальные игры и, конечно, яркую адаптацию для первокурсников, чтобы никто не чувствовал себя чужим.</p>
+        </div>
+
+        <div class="events">
+          <div class="event-card snark">
+            <span class="event-tag">Адаптация первокурсников · Квест</span>
+            <h3>«Охота на Снарка»</h3>
+            <p>Легендарная адаптационная игра для первокурсников ФСУ. Ребята объединяются в команды, проходят станции и выполняют творческие и командные задания — так в первый же месяц они знакомятся друг с другом, узнают традиции факультета и сразу вливаются в студенческую семью.</p>
+          </div>
+          <div class="event-card lyuty">
+            <span class="event-tag">Адаптация первокурсников · Выезд</span>
+            <h3>«Лютый выезд»</h3>
+            <p>Выездное адаптационное мероприятие, после которого у каждого первокурсника появляется своя компания на факультете. Здесь ребята в живой, неформальной обстановке знакомятся с командой Студсовета и студентами с других направлений, пробуют себя в командных активностях и заряжаются атмосферой ФСУ.</p>
+          </div>
+        </div>
+
+        <h3 style="font-size:1.25rem;margin-bottom:14px">Команда Студенческого совета ФСУ · 2026</h3>
+
+        <div class="ss-lead">
+          <div class="ss-avatar"><img src="img/ss_1.webp" alt="Ксения Андриянова — студенческий декан ФСУ" width="112" height="112" loading="lazy"></div>
+          <div>
+            <span class="kicker" style="margin-bottom:2px">Студенческий декан ФСУ</span>
+            <h3>Ксения Андриянова</h3>
+            <p style="color:var(--muted);font-size:.95rem">Возглавляет Студенческий совет Факультета социального управления, объединяет все 8 направлений студенческого самоуправления и представляет интересы студентов факультета.</p>
+          </div>
+        </div>
+
+        <div class="ss-grid">
+          <div class="ss-card">
+            <div class="ss-avatar"><img src="img/ss_2.webp" alt="Анастасия Паленова" width="92" height="92" loading="lazy"></div>
+            <h4>Анастасия Паленова</h4>
+            <p>Заместитель студенческого декана по внешней работе</p>
+          </div>
+          <div class="ss-card">
+            <div class="ss-avatar"><img src="img/ss_3.webp" alt="Алина Родионова" width="92" height="92" loading="lazy"></div>
+            <h4>Алина Родионова</h4>
+            <p>Заместитель студдекана по внутренней работе и документообороту, руководитель медиа-направления, председатель профбюро ФСУ</p>
+          </div>
+          <div class="ss-card">
+            <div class="ss-avatar"><img src="img/ss_4.webp" alt="Полина Иванова" width="92" height="92" loading="lazy"></div>
+            <h4>Полина Иванова</h4>
+            <p>Руководитель спортивного направления</p>
+          </div>
+          <div class="ss-card">
+            <div class="ss-avatar"><img src="img/ss_5.webp" alt="Марина Шевченко" width="92" height="92" loading="lazy"></div>
+            <h4>Марина Шевченко</h4>
+            <p>Руководитель трудового направления</p>
+          </div>
+          <div class="ss-card">
+            <div class="ss-avatar"><img src="img/ss_6.webp" alt="Анна Дрыгина" width="92" height="92" loading="lazy"></div>
+            <h4>Анна Дрыгина</h4>
+            <p>Руководитель кураторского направления</p>
+          </div>
+          <div class="ss-card">
+            <div class="ss-avatar"><img src="img/ss_7.webp" alt="Диана Белова" width="92" height="92" loading="lazy"></div>
+            <h4>Диана Белова</h4>
+            <p>Руководитель культурно-массового направления</p>
+          </div>
+          <div class="ss-card">
+            <div class="ss-avatar"><img src="img/ss_8.webp" alt="Татьяна Мигалина" width="92" height="92" loading="lazy"></div>
+            <h4>Татьяна Мигалина</h4>
+            <p>Руководитель научно-интеллектуального направления</p>
+          </div>
+          <div class="ss-card">
+            <div class="ss-avatar"><img src="img/ss_9.webp" alt="Сергей Афонин" width="92" height="92" loading="lazy"></div>
+            <h4>Сергей Афонин</h4>
+            <p>Председатель студенческого совета общежития №1</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ГЛАВА 6: СОЦСЕТИ ФСУ -->
+  <section class="chap" id="socseti">
+    <div class="wrap">
+      <article class="panel">
+        <div class="chap-head">
+          <span class="kicker">Глава 06 · Будь на связи с факультетом</span>
+          <h2>Официальные странички ФСУ в ВКонтакте и MAX</h2>
+          <p>Чтобы почувствовать атмосферу факультета ещё до поступления и не пропустить дни открытых дверей, подпишись на обе официальные площадки ФСУ.</p>
+        </div>
+
+        <div class="socials">
+          <div class="soc-card">
+            <div>
+              <div class="soc-head" style="margin-bottom:14px">
+                <div class="soc-ic vk" aria-hidden="true">VK</div>
+                <div>
+                  <h3>Сообщество ВКонтакте</h3>
+                  <span style="font-size:.86rem;color:var(--muted)">vk.ru/fsyipp</span>
+                </div>
+              </div>
+              <p style="margin-bottom:12px">Главная открытая площадка факультета, где каждый день кипит жизнь ФСУ. Именно здесь можно увидеть факультет глазами самих студентов.</p>
+              <ul class="soc-pts">
+                <li>Яркие фотоотчёты и видео с «Охоты на Снарка», «Лютого выезда» и всех мероприятий</li>
+                <li>Анонсы дней открытых дверей, олимпиад, квизов и творческих вечеров</li>
+                <li>Рубрики медиа-команды Студсовета, истории выпускников и студентов</li>
+                <li>Полезные памятки для абитуриентов и первокурсников</li>
+              </ul>
+            </div>
+            <a class="btn vk" href="https://vk.ru/fsyipp" target="_blank" rel="noopener">Открыть ФСУ ВКонтакте &rarr;</a>
+          </div>
+
+          <div class="soc-card">
+            <div>
+              <div class="soc-head" style="margin-bottom:14px">
+                <div class="soc-ic max" aria-hidden="true">MAX</div>
+                <div>
+                  <h3>Официальный канал в MAX</h3>
+                  <span style="font-size:.86rem;color:var(--muted)">max.ru/id7604010220_gos7</span>
+                </div>
+              </div>
+              <p style="margin-bottom:12px">Официальный канал Факультета социального управления ЯГПУ им. К. Д. Ушинского в мессенджере MAX — всё самое важное быстро и без лишнего шума.</p>
+              <ul class="soc-pts">
+                <li>Оперативные новости факультета и Института педагогики и психологии</li>
+                <li>Важные объявления о приёмной кампании, сроках и встречах</li>
+                <li>Дайджесты главных студенческих событий и побед факультета</li>
+                <li>Удобный формат канала прямо в мессенджере на телефоне</li>
+              </ul>
+            </div>
+            <a class="btn max" href="https://max.ru/id7604010220_gos7" target="_blank" rel="noopener">Перейти в канал MAX &rarr;</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ФИНАЛ -->
+  <section class="chap">
+    <div class="wrap narrow">
+      <div class="panel cta-box">
+        <img src="../img/fsu.webp" alt="Корги ФСУ" width="96" height="96" loading="lazy">
+        <h2>Хочешь проверить, подходит ли тебе ФСУ?</h2>
+        <p style="color:var(--muted);max-width:50ch">Пройди три коротких опроса на «Найди себя» или проверь свои предметы ЕГЭ в калькуляторе — сайт подскажет, на какие профили ты проходишь.</p>
+        <div class="cta-row">
+          <a class="btn" href="../#izuchi">Пройти 3 опроса</a>
+          <a class="btn quiet" href="../#fakultety">Калькулятор ЕГЭ и все факультеты</a>
+          <a class="btn quiet" href="https://yspu.org/%D0%A4%D0%B0%D0%BA%D1%83%D0%BB%D1%8C%D1%82%D0%B5%D1%82_%D1%81%D0%BE%D1%86%D0%B8%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B3%D0%BE_%D1%83%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F_(%D0%B2_%D1%81%D1%82%D1%80%D1%83%D0%BA%D1%82%D1%83%D1%80%D0%B5_%D0%98%D0%BD%D1%81%D1%82%D0%B8%D1%82%D1%83%D1%82%D0%B0_%D0%BF%D0%B5%D0%B4%D0%B0%D0%B3%D0%BE%D0%B3%D0%B8%D0%BA%D0%B8_%D0%B8_%D0%BF%D1%81%D0%B8%D1%85%D0%BE%D0%BB%D0%BE%D0%B3%D0%B8%D0%B8)" target="_blank" rel="noopener">Официальная страница на yspu.org</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Спецпроект сайта <a href="../">«Найди себя»</a> · Факультет социального управления ЯГПУ им. К. Д. Ушинского. Проходные баллы и стоимость приведены по данным приёмной комиссии на 2026 год (<a href="https://priem.yspu.org/bakalavriat/obr-prog-och/" target="_blank" rel="noopener">priem.yspu.org</a>).</p>
+  </div>
+</footer>
+
+<script>
+'use strict';
+function store(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
+function applyTheme(t) {
+  const dark = t === 'dark';
+  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  const m = document.querySelector('meta[name="theme-color"]');
+  if (m) m.setAttribute('content', dark ? '#0B1222' : '#A6C7FF');
+}
+applyTheme(store('ns-theme') === 'dark' ? 'dark' : 'light');
+document.getElementById('themeBtn').addEventListener('click', () => {
+  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  store('ns-theme', next);
+  applyTheme(next);
+});
+
+const bar = document.getElementById('readBar');
+const navLinks = Array.from(document.querySelectorAll('#fsuNav a'));
+const sections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+function onScroll() {
+  const h = document.documentElement.scrollHeight - window.innerHeight;
+  bar.style.width = (h > 0 ? Math.min(100, Math.max(0, window.scrollY / h * 100)) : 0) + '%';
+  let cur = '';
+  sections.forEach(s => { if (s.getBoundingClientRect().top <= 140) cur = '#' + s.id; });
+  navLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === cur));
+}
+window.addEventListener('scroll', onScroll, {passive: true});
+onScroll();
+</script>
+</body>
+</html>

@@ -753,8 +753,12 @@ function showFaculty(id) {
       (f.dean.email ? '<span>' + f.dean.email + '</span>' : '') +
       '</div></div></div>'
     : '';
+  const fsuBanner = f.id === 'fsu'
+    ? '<div class="fsu-banner"><div><h4>Большой лонгрид о ФСУ</h4><p>История с 2009 года, все 6 направлений и баллы, биография декана и преподаватели, Студсовет 2026, «Охота на Снарка», «Лютый выезд», ВК и MAX.</p></div><a class="btn" href="fsu/">Читать лонгрид &rarr;</a></div>'
+    : '';
   $('detail').innerHTML =
     '<div class="detail-head">' + mascot(f.ear) + '<div>' + chip(k) + '<h2>' + f.name + '</h2><p class="say">«' + f.say + '»</p><p class="note">' + f.animal + '</p></div></div>' +
+    fsuBanner +
     (k && k.why.length ? '<div class="why"><h4>Почему тебе может подойти</h4><ul>' + k.why.slice(0, 4).map(x => '<li>' + x + '</li>').join('') + '</ul></div>' : '') +
     '<div class="detail-grid">' +
     '<div><h4>Чему здесь учат</h4><p>' + f.learn + '</p></div>' +
