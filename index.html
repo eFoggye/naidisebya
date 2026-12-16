@@ -835,15 +835,41 @@ html[data-theme="dark"] .hero h1{background:linear-gradient(100deg,#F8FAFC 0 42%
   .detail-careers{padding:16px 18px}
 }
 
-/* баннер-ссылка на лонгрид ФСУ */
+/* баннер-ссылка на лонгрид ФСУ + яркая карточка Методичка в О проекте + Психологическая служба */
 .door.fsu-door{grid-column:1/-1;background:linear-gradient(135deg,#EEF4FF 0%,#FFFFFF 65%);border-color:#BFDBFE}
 .door.fsu-door:hover{border-color:#2563EB}
 .fsu-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 20px;padding:20px 24px;border-radius:20px;background:linear-gradient(135deg,#EFF6FF 0%,#DBEAFE 100%);border:1px solid #BFDBFE}
 .fsu-banner h4{color:#1D4ED8;font-size:1.08rem;margin:0 0 4px}
 .fsu-banner p{color:var(--fg);font-size:.93rem;max-width:52ch}
+.about-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.method-card{grid-column:1/-1;position:relative;overflow:hidden;background:linear-gradient(135deg,#DCEBFF 0%,#EFF6FF 55%,#FFFFFF 100%)!important;border:1.5px solid #93C5FD!important;box-shadow:0 18px 42px -24px rgba(37,99,235,.45);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 24px;align-items:center;padding:clamp(22px,3.5vw,32px)!important}
+.method-body{display:flex;flex-direction:column;gap:10px;align-items:flex-start;z-index:1}
+.method-tag{display:inline-flex;align-items:center;padding:3px 11px;border-radius:999px;background:#2563EB;color:#fff;font-size:.78rem;font-weight:700;letter-spacing:.02em}
+.method-card h3{font-size:clamp(1.25rem,2.4vw,1.6rem);color:#0F172A}
+.method-card p{color:#334155!important;max-width:48ch;font-size:.98rem}
+.method-pet{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;align-self:end;margin-bottom:-28px;margin-right:-6px;z-index:1}
+.method-bubble{position:relative;background:#fff;color:#1D4ED8;border:1px solid #BFDBFE;border-radius:14px;padding:6px 12px;font-size:.82rem;font-weight:700;white-space:nowrap;box-shadow:0 8px 20px -10px rgba(37,99,235,.4);margin-bottom:4px;animation:bob 2.6s ease-in-out infinite alternate}
+.method-bubble::after{content:"";position:absolute;left:50%;bottom:-5px;width:9px;height:9px;background:#fff;border-right:1px solid #BFDBFE;border-bottom:1px solid #BFDBFE;transform:translateX(-50%) rotate(45deg)}
+.method-pet img{width:clamp(112px,14vw,148px);height:clamp(112px,14vw,148px);object-fit:contain;filter:drop-shadow(0 10px 18px rgba(37,99,235,.22));transition:transform .35s var(--ease-spring)}
+.method-card:hover .method-pet img{transform:translateY(-8px) rotate(-3deg) scale(1.04)}
+.psih-box{margin-top:clamp(28px,4vw,44px);padding:clamp(22px,3.5vw,32px);border-radius:24px;background:linear-gradient(135deg,#EFF6FF 0%,#FFFFFF 70%);border:1px solid #BFDBFE;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:14px}
+.psih-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.psih-box h3{font-size:1.25rem;color:var(--head)}
+.psih-box p{color:var(--fg);font-size:.96rem}
+.psih-meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.88rem;color:var(--muted)}
+.psih-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 html[data-theme="dark"] .door.fsu-door{background:linear-gradient(135deg,rgba(37,99,235,.22) 0%,#131D33 70%);border-color:rgba(96,165,250,.35)}
 html[data-theme="dark"] .fsu-banner{background:linear-gradient(135deg,rgba(37,99,235,.26) 0%,rgba(59,130,246,.14) 100%);border-color:rgba(96,165,250,.35)}
 html[data-theme="dark"] .fsu-banner h4{color:#BFDBFE}
+html[data-theme="dark"] .method-card{background:linear-gradient(135deg,rgba(37,99,235,.32) 0%,rgba(30,58,138,.28) 55%,#131D33 100%)!important;border-color:rgba(96,165,250,.45)!important}
+html[data-theme="dark"] .method-card h3{color:#F8FAFC}
+html[data-theme="dark"] .method-card p{color:#CBD5E1!important}
+html[data-theme="dark"] .method-bubble,html[data-theme="dark"] .method-bubble::after{background:#18233D;color:#93C5FD;border-color:rgba(96,165,250,.4)}
+html[data-theme="dark"] .psih-box{background:linear-gradient(135deg,rgba(37,99,235,.22) 0%,#131D33 75%);border-color:rgba(96,165,250,.35)}
+@media (max-width:760px){
+  .method-card{grid-template-columns:minmax(0,1fr);padding-bottom:14px!important}
+  .method-pet{margin:4px auto -22px}
+}
 
 /* «уменьшить движение» в системе: всё статично */
 @media (prefers-reduced-motion:reduce){
@@ -863,7 +889,6 @@ html[data-theme="dark"] .fsu-banner h4{color:#BFDBFE}
       <a href="#izuchi">Изучи себя</a>
       <a href="#rezultat" id="navRes" hidden>Мои результаты</a>
       <a href="#fakultety">Факультеты</a>
-      <a href="fsu/">О ФСУ</a>
       <a href="#trevozhno">Если тревожно</a>
       <a href="#o-proekte">О проекте</a>
     </nav>
@@ -1057,6 +1082,22 @@ html[data-theme="dark"] .fsu-banner h4{color:#BFDBFE}
         </div>
       </div>
 
+      <div class="psih-box">
+        <div class="psih-top">
+          <h3>Психологическая служба ЯГПУ им. К. Д. Ушинского</h3>
+          <span class="chip soft">На базе ФСУ · для всего вуза</span>
+        </div>
+        <p>Служба действует во всём университете и работает на базе Факультета социального управления: проводит психологические консультации, тренинги и онлайн-марафоны для студентов, методическое сопровождение, а также <strong>профориентационную работу с абитуриентами</strong>.</p>
+        <div class="psih-meta">
+          <span>Которосльная наб., 44, 3 этаж, каб. 308</span>
+          <span>Пн–Чт: 9:00–17:00 · Пт: 9:00–16:00</span>
+        </div>
+        <div class="psih-actions">
+          <a class="btn" href="https://vk.ru/cfpi76" target="_blank" rel="noopener">Написать в группу ВК &rarr;</a>
+          <a class="btn quiet" href="fsu/#psihsluzhba">Подробнее о службе</a>
+        </div>
+      </div>
+
       <div class="help">
         <p>Если тревога не отпускает, поговори со школьным психологом или взрослым, которому доверяешь. Можно позвонить на детский телефон доверия, это бесплатно и анонимно.</p>
         <p class="phone">8-800-2000-122</p>
@@ -1080,9 +1121,17 @@ html[data-theme="dark"] .fsu-banner h4{color:#BFDBFE}
           <h3>Чего мы ждём</h3>
           <p>Старшеклассники лучше понимают свои интересы, знают факультеты ЯГПУ и меньше тревожатся перед выбором.</p>
         </div>
-        <div>
-          <h3>Методичка</h3>
-          <p>Методичка для школьников и педагогов появится здесь, когда будет готова.</p>
+        <div class="method-card">
+          <div class="method-body">
+            <span class="method-tag">Интерактивный гид-лонгрид</span>
+            <h3>Методичка и всё о ФСУ в одном месте</h3>
+            <p>Собрали подробный лонгрид о Факультете социального управления: история, все 6 направлений с баллами и профессиями, преподаватели, Студсовет 2026, живые фото мероприятий и Психологическая служба ЯГПУ.</p>
+            <a class="btn" href="fsu/">Заглянуть в лонгрид о ФСУ &rarr;</a>
+          </div>
+          <div class="method-pet" aria-hidden="true">
+            <span class="method-bubble">Заходи сюда!</span>
+            <img src="img/fsu.webp" alt="" width="148" height="148" decoding="async">
+          </div>
         </div>
       </div>
 

@@ -181,14 +181,56 @@ html[data-theme="dark"] .theme-btn .ic-sun{display:block}
 .kaf strong{display:block;color:var(--head);margin-bottom:4px;font-size:.88rem}
 .kaf span{color:var(--muted);display:block}
 
-/* студсовет 2026 и адаптационные мероприятия */
-.events{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:28px}
-.event-card{border-radius:24px;padding:24px 26px;position:relative;overflow:hidden;border:1px solid var(--line)}
-.event-card.snark{background:linear-gradient(135deg,#EFF6FF 0%,#DBEAFE 100%);border-color:#BFDBFE}
-.event-card.lyuty{background:linear-gradient(135deg,#FFF7ED 0%,#FFEDD5 100%);border-color:#FED7AA}
-.event-tag{display:inline-block;padding:4px 11px;border-radius:999px;font-size:.78rem;font-weight:700;background:rgba(255,255,255,.85);color:var(--head);margin-bottom:10px}
-.event-card h3{font-size:1.4rem;margin-bottom:8px}
-.event-card p{font-size:.96rem;color:var(--fg);line-height:1.52}
+/* студсовет 2026, мероприятия с фото и галерея */
+.events{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:26px}
+.event-card{border-radius:24px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .22s var(--ease),box-shadow .22s}
+.event-card:hover{transform:translateY(-3px);box-shadow:0 18px 36px -22px rgba(30,42,120,.32)}
+.event-card.snark{background:linear-gradient(180deg,#EFF6FF 0%,#DBEAFE 100%);border-color:#BFDBFE}
+.event-card.lyuty{background:linear-gradient(180deg,#FFF7ED 0%,#FFEDD5 100%);border-color:#FED7AA}
+.event-card.debut{background:linear-gradient(180deg,#F5F3FF 0%,#EDE9FE 100%);border-color:#DDD6FE}
+.event-card.chill{background:linear-gradient(180deg,#ECFEFF 0%,#CFFAFE 100%);border-color:#A5F3FC}
+.event-pic{position:relative;aspect-ratio:16/10;overflow:hidden;background:#DBEAFE;cursor:zoom-in}
+.event-pic img{width:100%;height:100%;object-fit:cover;transition:transform .45s var(--ease)}
+.event-card:hover .event-pic img{transform:scale(1.04)}
+.event-body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.event-tag{display:inline-block;align-self:flex-start;padding:4px 11px;border-radius:999px;font-size:.77rem;font-weight:700;background:rgba(255,255,255,.88);color:var(--head)}
+.event-card h3{font-size:1.32rem}
+.event-card p{font-size:.94rem;color:var(--fg);line-height:1.5}
+.gallery-wrap{margin-bottom:30px}
+.gallery-wrap h3{font-size:1.22rem;margin-bottom:12px}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.gitem{position:relative;margin:0;border-radius:18px;overflow:hidden;border:1px solid var(--line);aspect-ratio:3/2;background:#E2E8F0;cursor:zoom-in}
+.gitem img{width:100%;height:100%;object-fit:cover;transition:transform .4s var(--ease)}
+.gitem:hover img{transform:scale(1.05)}
+.gitem figcaption{position:absolute;inset:auto 0 0;padding:24px 12px 10px;background:linear-gradient(180deg,transparent,rgba(11,16,32,.76));color:#fff;font-size:.8rem;font-weight:500;line-height:1.28}
+.quote-photo{margin-top:22px;position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);aspect-ratio:21/9;cursor:zoom-in}
+.quote-photo img{width:100%;height:100%;object-fit:cover;object-position:center 38%}
+.quote-photo figcaption{position:absolute;left:16px;bottom:14px;padding:7px 14px;border-radius:999px;background:rgba(11,16,32,.74);backdrop-filter:blur(8px);color:#fff;font-size:.84rem;font-weight:500}
+
+/* психологическая служба */
+.psih-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.psih-card{background:#F8FAFF;border:1px solid #DBEAFE;border-top:4px solid var(--blue);border-radius:20px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.psih-num{width:30px;height:30px;border-radius:10px;background:var(--blue-soft);color:var(--blue-deep);display:grid;place-items:center;font-weight:700;font-size:.9rem}
+.psih-card h3{font-size:1.05rem}
+.psih-card p{font-size:.9rem;color:var(--muted);line-height:1.48}
+.psih-info{display:grid;grid-template-columns:1.2fr .8fr;gap:14px;padding:20px 22px;border-radius:22px;background:linear-gradient(135deg,#EFF6FF 0%,#FFFFFF 75%);border:1px solid #BFDBFE;align-items:center}
+.psih-sched{display:flex;flex-direction:column;gap:6px;font-size:.93rem}
+.psih-sched strong{color:var(--head)}
+.psih-cta{display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+
+/* постер в соцсетях */
+.soc-layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:16px;align-items:stretch}
+.soc-poster{border-radius:24px;overflow:hidden;border:1px solid var(--line);background:#2563EB;position:relative;min-height:260px;cursor:zoom-in}
+.soc-poster img{width:100%;height:100%;object-fit:cover}
+.soc-poster span{position:absolute;left:12px;right:12px;bottom:12px;padding:7px 12px;border-radius:12px;background:rgba(11,16,32,.66);backdrop-filter:blur(8px);color:#fff;font-size:.82rem;font-weight:600;text-align:center}
+
+/* лайтбокс для крупного просмотра фото */
+.lb{position:fixed;inset:0;z-index:50;background:rgba(9,16,36,.88);backdrop-filter:blur(8px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;opacity:0;pointer-events:none;transition:opacity .22s var(--ease)}
+.lb.open{opacity:1;pointer-events:auto}
+.lb img{max-width:min(1080px,94vw);max-height:78vh;border-radius:18px;box-shadow:0 24px 64px rgba(0,0,0,.55);object-fit:contain}
+.lb p{color:#E2E8F0;font-size:.95rem;text-align:center;max-width:64ch}
+.lb-close{position:fixed;top:18px;right:20px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(15,23,42,.75);color:#fff;font-size:24px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.lb-close:hover{background:#2563EB}
 .ss-lead{display:flex;align-items:center;gap:22px;background:linear-gradient(135deg,#F8FAFF 0%,#EEF4FF 100%);border:1px solid #C7DCFF;border-radius:24px;padding:22px 26px;margin-bottom:14px}
 .ss-avatar{width:112px;height:112px;border-radius:50%;overflow:hidden;border:3px solid var(--blue);flex:none;background:#fff;box-shadow:0 10px 24px -10px rgba(37,99,235,.4)}
 .ss-avatar img{width:100%;height:100%;object-fit:cover;transform:scale(1.06)}
@@ -233,8 +275,12 @@ html[data-theme="dark"] .top-in{background:rgba(15,23,42,.96);border-color:var(-
 html[data-theme="dark"] .hero-card,html[data-theme="dark"] .panel,html[data-theme="dark"] .pcard,html[data-theme="dark"] .tcard,html[data-theme="dark"] .ss-card,html[data-theme="dark"] .soc-card,html[data-theme="dark"] .c-card,html[data-theme="dark"] .ch-cell{background:#131D33;border-color:var(--line)}
 html[data-theme="dark"] .stat,html[data-theme="dark"] .t-item,html[data-theme="dark"] .skill-pill,html[data-theme="dark"] .p-box,html[data-theme="dark"] .choose-tbl,html[data-theme="dark"] .dean-hero,html[data-theme="dark"] .dir-card,html[data-theme="dark"] .addr-bar,html[data-theme="dark"] .kaf,html[data-theme="dark"] .jchip{background:#18233D;border-color:var(--line)}
 html[data-theme="dark"] .ss-lead{background:linear-gradient(135deg,#18233D,#1E2B4D);border-color:rgba(96,165,250,.35)}
-html[data-theme="dark"] .event-card.snark{background:linear-gradient(135deg,rgba(37,99,235,.22),rgba(59,130,246,.12));border-color:rgba(96,165,250,.3)}
-html[data-theme="dark"] .event-card.lyuty{background:linear-gradient(135deg,rgba(249,115,22,.2),rgba(251,146,60,.1));border-color:rgba(251,146,60,.3)}
+html[data-theme="dark"] .event-card.snark{background:linear-gradient(180deg,rgba(37,99,235,.22),rgba(59,130,246,.12));border-color:rgba(96,165,250,.3)}
+html[data-theme="dark"] .event-card.lyuty{background:linear-gradient(180deg,rgba(249,115,22,.2),rgba(251,146,60,.1));border-color:rgba(251,146,60,.3)}
+html[data-theme="dark"] .event-card.debut{background:linear-gradient(180deg,rgba(139,92,246,.22),rgba(139,92,246,.1));border-color:rgba(167,139,250,.3)}
+html[data-theme="dark"] .event-card.chill{background:linear-gradient(180deg,rgba(6,182,212,.2),rgba(6,182,212,.1));border-color:rgba(103,232,249,.3)}
+html[data-theme="dark"] .psih-card{background:#18233D;border-color:var(--line);border-top-color:var(--blue)}
+html[data-theme="dark"] .psih-info{background:linear-gradient(135deg,rgba(37,99,235,.22),#131D33);border-color:rgba(96,165,250,.35)}
 html[data-theme="dark"] .event-tag,html[data-theme="dark"] .eyebrow,html[data-theme="dark"] .ptag,html[data-theme="dark"] .theme-btn,html[data-theme="dark"] .btn.quiet{background:#1E2B4A;color:var(--head);border-color:var(--line)}
 html[data-theme="dark"] .ptag.b{background:rgba(59,130,246,.28);color:#BFDBFE}
 html[data-theme="dark"] .ptag.o{background:rgba(249,115,22,.28);color:#FED7AA}
@@ -242,12 +288,14 @@ html[data-theme="dark"] .back-home{background:rgba(59,130,246,.24);color:#BFDBFE
 html[data-theme="dark"] .quote-box{background:rgba(59,130,246,.18);color:var(--head)}
 
 @media (max-width:900px){
-  .hero-top,.story-grid,.leaders,.progs,.teachers,.events,.socials{grid-template-columns:minmax(0,1fr)}
+  .hero-top,.story-grid,.leaders,.progs,.teachers,.events,.socials,.psih-grid,.psih-info,.soc-layout{grid-template-columns:minmax(0,1fr)}
   .hero-visual{justify-content:flex-start}
-  .stats,.ss-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stats,.ss-grid,.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
   .skills-row,.choose-grid,.contacts-grid,.kafs{grid-template-columns:repeat(2,minmax(0,1fr))}
   .dean-hero{grid-template-columns:minmax(0,1fr)}
   .dean-hero img{width:124px;height:148px}
+  .psih-cta{align-items:flex-start}
+  .quote-photo{aspect-ratio:16/9}
 }
 @media (max-width:600px){
   body{font-size:16px}
@@ -279,7 +327,8 @@ html[data-theme="dark"] .quote-box{background:rgba(59,130,246,.18);color:var(--h
       <a href="#napravleniya">Направления</a>
       <a href="#dekanat">Деканат</a>
       <a href="#prepodavateli">Преподаватели</a>
-      <a href="#studsovet">Студсовет 2026</a>
+      <a href="#studsovet">Студсовет и события</a>
+      <a href="#psihsluzhba">Психслужба</a>
       <a href="#socseti">Соцсети</a>
     </nav>
     <button class="theme-btn" id="themeBtn" type="button" aria-label="Переключить тему" title="Вечернее небо">
@@ -371,6 +420,11 @@ html[data-theme="dark"] .quote-box{background:rgba(59,130,246,.18);color:var(--h
           <div class="skill-pill"><span>🎨</span>Творчество, проектное мышление и креативность</div>
           <div class="skill-pill"><span>🔬</span>Основы научно-исследовательской работы</div>
         </div>
+
+        <figure class="quote-photo" data-lb="img/ev_quote.webp" data-cap="В аудитории ФСУ: «Найди себе дело по душе, и тебе не придется работать ни дня»">
+          <img src="img/ev_quote.webp" alt="Студенты ФСУ в аудитории на фоне цитаты Найди себе дело по душе" width="1024" height="682" loading="lazy">
+          <figcaption>«Найди себе дело по душе, и тебе не придется работать ни дня» — в аудитории ФСУ</figcaption>
+        </figure>
       </article>
     </div>
   </section>
@@ -746,15 +800,78 @@ html[data-theme="dark"] .quote-box{background:rgba(59,130,246,.18);color:var(--h
         </div>
 
         <div class="events">
-          <div class="event-card snark">
-            <span class="event-tag">Адаптация первокурсников · Квест</span>
-            <h3>«Охота на Снарка»</h3>
-            <p>Легендарная адаптационная игра для первокурсников ФСУ. Ребята объединяются в команды, проходят станции и выполняют творческие и командные задания — так в первый же месяц они знакомятся друг с другом, узнают традиции факультета и сразу вливаются в студенческую семью.</p>
-          </div>
-          <div class="event-card lyuty">
-            <span class="event-tag">Адаптация первокурсников · Выезд</span>
-            <h3>«Лютый выезд»</h3>
-            <p>Выездное адаптационное мероприятие, после которого у каждого первокурсника появляется своя компания на факультете. Здесь ребята в живой, неформальной обстановке знакомятся с командой Студсовета и студентами с других направлений, пробуют себя в командных активностях и заряжаются атмосферой ФСУ.</p>
+          <article class="event-card snark">
+            <div class="event-pic" data-lb="img/ev_snark_1.webp" data-cap="«Охота на Снарка 2026» — весь зал первокурсников ФСУ с талисманом Корги">
+              <img src="img/ev_snark_1.webp" alt="Охота на Снарка 2026 на ФСУ" width="1024" height="682" loading="lazy">
+            </div>
+            <div class="event-body">
+              <span class="event-tag">Адаптация первокурсников · Квест</span>
+              <h3>«Охота на Снарка»</h3>
+              <p>Легендарная сентябрьская игра-квест для первокурсников ФСУ. Учебные группы на несколько дней превращаются в сплочённые «экипажи», проходят станции, выполняют креативные задания и выступают на сцене — так ребята знакомятся друг с другом, с традициями факультета и с первого месяца чувствуют себя своими.</p>
+            </div>
+          </article>
+
+          <article class="event-card lyuty">
+            <div class="event-pic" data-lb="img/ev_vyiezd_1.webp" data-cap="«Лютый выезд» — команда первокурсников с флагом ФСУ и грамотами">
+              <img src="img/ev_vyiezd_1.webp" alt="Лютый выезд ФСУ с флагом факультета" width="1024" height="682" loading="lazy">
+            </div>
+            <div class="event-body">
+              <span class="event-tag">Адаптация первокурсников · Выезд</span>
+              <h3>«Лютый выезд»</h3>
+              <p>Ежегодный осенний загородный слёт ФСУ (проходит на базе в Лютово). В живой неформальной обстановке на природе первокурсники знакомятся со Студсоветом и ребятами с других направлений, проходят тренинги на сплочение и увозят с собой друзей на все годы учёбы.</p>
+            </div>
+          </article>
+
+          <article class="event-card debut">
+            <div class="event-pic" data-lb="img/ev_debut_2.webp" data-cap="«Осенние дебюты» — команда ФСУ на сцене ЯГПУ с грамотой за II место">
+              <img src="img/ev_debut_2.webp" alt="Команда ФСУ на фестивале Осенние дебюты" width="1024" height="682" loading="lazy">
+            </div>
+            <div class="event-body">
+              <span class="event-tag">Творческий фестиваль ЯГПУ · II место</span>
+              <h3>«Осенние дебюты»</h3>
+              <p>Масштабный общеуниверситетский творческий конкурс первокурсников. Под руководством наставников Студсовета ребята ставят яркие театральные, танцевальные и концертные номера, выходят на большую сцену ЯГПУ и стабильно забирают призовые места.</p>
+            </div>
+          </article>
+
+          <article class="event-card chill">
+            <div class="event-pic" data-lb="img/ev_bowling.webp" data-cap="Факультетские турниры и неформальные встречи — боулинг ФСУ">
+              <img src="img/ev_bowling.webp" alt="Студенты ФСУ на турнире по боулингу" width="1024" height="682" loading="lazy">
+            </div>
+            <div class="event-body">
+              <span class="event-tag">Спорт, квизы и комьюнити</span>
+              <h3>Турниры и живые встречи</h3>
+              <p>Внеучебная жизнь ФСУ не заканчивается после осени: спортивное, культурно-массовое и научное направления Студсовета круглый год организуют турниры по боулингу, интеллектуальные квизы, мастер-классы и тёплые факультетские вечера.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="gallery-wrap">
+          <h3>Атмосфера ФСУ в живых кадрах <span style="font-size:.86rem;font-weight:400;color:var(--muted)">(нажми на фото, чтобы приблизить)</span></h3>
+          <div class="gallery">
+            <figure class="gitem" data-lb="img/ev_vyiezd_2.webp" data-cap="«Лютый выезд» — осенний парк, отличное настроение и флаг ФСУ">
+              <img src="img/ev_vyiezd_2.webp" alt="Студенты ФСУ с флагом в осеннем парке" width="1024" height="682" loading="lazy">
+              <figcaption>«Лютый выезд» в осеннем парке</figcaption>
+            </figure>
+            <figure class="gitem" data-lb="img/ev_vyiezd_3.webp" data-cap="Командный тренинг: рисуем общий плакат «Команда»">
+              <img src="img/ev_vyiezd_3.webp" alt="Первокурсники ФСУ рисуют командный плакат" width="1024" height="682" loading="lazy">
+              <figcaption>Командная работа и тренинги</figcaption>
+            </figure>
+            <figure class="gitem" data-lb="img/ev_snark_2.webp" data-cap="Выступление первокурсников на «Охоте на Снарка»">
+              <img src="img/ev_snark_2.webp" alt="Выступление первокурсников ФСУ" width="1024" height="682" loading="lazy">
+              <figcaption>Выступления первокурсников</figcaption>
+            </figure>
+            <figure class="gitem" data-lb="img/ev_hall_1.webp" data-cap="Большой сбор ФСУ в актовом зале ЯГПУ">
+              <img src="img/ev_hall_1.webp" alt="Актовый зал с первокурсниками и активом ФСУ" width="1024" height="682" loading="lazy">
+              <figcaption>Полный актовый зал факультета</figcaption>
+            </figure>
+            <figure class="gitem" data-lb="img/ev_hall_2.webp" data-cap="Победители с дипломами и кураторы Студсовета на сцене">
+              <img src="img/ev_hall_2.webp" alt="Победители с дипломами и кураторы ФСУ" width="1024" height="682" loading="lazy">
+              <figcaption>Победители и наставники</figcaption>
+            </figure>
+            <figure class="gitem" data-lb="img/ev_debut_1.webp" data-cap="Яркий сценический номер команды ФСУ на «Осенних дебютах»">
+              <img src="img/ev_debut_1.webp" alt="Театральный номер ФСУ на Осенних дебютах" width="1024" height="682" loading="lazy">
+              <figcaption>Сцена «Осенних дебютов»</figcaption>
+            </figure>
           </div>
         </div>
 
@@ -815,55 +932,102 @@ html[data-theme="dark"] .quote-box{background:rgba(59,130,246,.18);color:var(--h
     </div>
   </section>
 
-  <!-- ГЛАВА 6: СОЦСЕТИ ФСУ -->
+  <!-- ГЛАВА 6: ПСИХОЛОГИЧЕСКАЯ СЛУЖБА ЯГПУ -->
+  <section class="chap" id="psihsluzhba">
+    <div class="wrap">
+      <article class="panel">
+        <div class="chap-head">
+          <span class="kicker">Глава 06 · Поддержка студентов и абитуриентов</span>
+          <h2>Психологическая служба ЯГПУ им. К. Д. Ушинского</h2>
+          <p>Служба действует для <strong>всего университета</strong> и работает прямо <strong>на базе Факультета социального управления</strong> — сюда можно обратиться за поддержкой, тренингами, помощью с исследованиями и профориентацией.</p>
+        </div>
+
+        <div class="psih-grid">
+          <div class="psih-card">
+            <span class="psih-num">1</span>
+            <h3>Научно-исследовательское</h3>
+            <p>Организация и проведение исследований для улучшения качества учебного процесса в университете.</p>
+          </div>
+          <div class="psih-card">
+            <span class="psih-num">2</span>
+            <h3>Научно-методическое</h3>
+            <p>Методическое сопровождение учебного процесса студентов и преподавателей ЯГПУ, помощь в подборе методик для научно-исследовательских работ и консультации по работе с психодиагностическими методиками.</p>
+          </div>
+          <div class="psih-card">
+            <span class="psih-num">3</span>
+            <h3>Прикладное</h3>
+            <p>Проведение тренинговых занятий, онлайн-марафонов и психологических консультаций для студентов, а также осуществление профориентационной работы с абитуриентами.</p>
+          </div>
+        </div>
+
+        <div class="psih-info">
+          <div class="psih-sched">
+            <div><strong>Адрес:</strong> г. Ярославль, Которосльная наб., 44, 3 этаж, кабинет 308</div>
+            <div><strong>График работы:</strong> Пн–Чт: 9:00–17:00 · Пт: 9:00–16:00 · Сб–Вс: выходные</div>
+            <div style="color:var(--muted)">Для связи и записи на консультацию можно написать прямо в личные сообщения официальной группы ВКонтакте.</div>
+          </div>
+          <div class="psih-cta">
+            <a class="btn vk" href="https://vk.ru/cfpi76" target="_blank" rel="noopener">Психологическая служба в ВК &rarr;</a>
+            <span style="font-size:.84rem;color:var(--muted)">vk.ru/cfpi76</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ГЛАВА 7: СОЦСЕТИ ФСУ -->
   <section class="chap" id="socseti">
     <div class="wrap">
       <article class="panel">
         <div class="chap-head">
-          <span class="kicker">Глава 06 · Будь на связи с факультетом</span>
+          <span class="kicker">Глава 07 · Будь на связи с факультетом</span>
           <h2>Официальные странички ФСУ в ВКонтакте и MAX</h2>
           <p>Чтобы почувствовать атмосферу факультета ещё до поступления и не пропустить дни открытых дверей, подпишись на обе официальные площадки ФСУ.</p>
         </div>
 
-        <div class="socials">
-          <div class="soc-card">
-            <div>
-              <div class="soc-head" style="margin-bottom:14px">
-                <div class="soc-ic vk" aria-hidden="true">VK</div>
-                <div>
-                  <h3>Сообщество ВКонтакте</h3>
-                  <span style="font-size:.86rem;color:var(--muted)">vk.ru/fsyipp</span>
-                </div>
-              </div>
-              <p style="margin-bottom:12px">Главная открытая площадка факультета, где каждый день кипит жизнь ФСУ. Именно здесь можно увидеть факультет глазами самих студентов.</p>
-              <ul class="soc-pts">
-                <li>Яркие фотоотчёты и видео с «Охоты на Снарка», «Лютого выезда» и всех мероприятий</li>
-                <li>Анонсы дней открытых дверей, олимпиад, квизов и творческих вечеров</li>
-                <li>Рубрики медиа-команды Студсовета, истории выпускников и студентов</li>
-                <li>Полезные памятки для абитуриентов и первокурсников</li>
-              </ul>
-            </div>
-            <a class="btn vk" href="https://vk.ru/fsyipp" target="_blank" rel="noopener">Открыть ФСУ ВКонтакте &rarr;</a>
+        <div class="soc-layout">
+          <div class="soc-poster" data-lb="img/ev_poster.webp" data-cap="Фирменный стиль ФСУ ЯГПУ — Факультет смелых и успешных">
+            <img src="img/ev_poster.webp" alt="Фирменный постер ФСУ" width="1024" height="1024" loading="lazy">
+            <span>ФСУ — Факультет смелых и успешных</span>
           </div>
-
-          <div class="soc-card">
-            <div>
-              <div class="soc-head" style="margin-bottom:14px">
-                <div class="soc-ic max" aria-hidden="true">MAX</div>
-                <div>
-                  <h3>Официальный канал в MAX</h3>
-                  <span style="font-size:.86rem;color:var(--muted)">max.ru/id7604010220_gos7</span>
+          <div class="socials">
+            <div class="soc-card">
+              <div>
+                <div class="soc-head" style="margin-bottom:14px">
+                  <div class="soc-ic vk" aria-hidden="true">VK</div>
+                  <div>
+                    <h3>Сообщество ВКонтакте</h3>
+                    <span style="font-size:.86rem;color:var(--muted)">vk.ru/fsyipp</span>
+                  </div>
                 </div>
+                <p style="margin-bottom:12px">Главная открытая площадка факультета, где каждый день кипит жизнь ФСУ. Именно здесь можно увидеть факультет глазами самих студентов.</p>
+                <ul class="soc-pts">
+                  <li>Яркие фотоотчёты с «Охоты на Снарка», «Лютого выезда» и «Осенних дебютов»</li>
+                  <li>Анонсы дней открытых дверей, олимпиад, квизов и творческих вечеров</li>
+                  <li>Рубрики медиа-команды Студсовета, истории выпускников и студентов</li>
+                </ul>
               </div>
-              <p style="margin-bottom:12px">Официальный канал Факультета социального управления ЯГПУ им. К. Д. Ушинского в мессенджере MAX — всё самое важное быстро и без лишнего шума.</p>
-              <ul class="soc-pts">
-                <li>Оперативные новости факультета и Института педагогики и психологии</li>
-                <li>Важные объявления о приёмной кампании, сроках и встречах</li>
-                <li>Дайджесты главных студенческих событий и побед факультета</li>
-                <li>Удобный формат канала прямо в мессенджере на телефоне</li>
-              </ul>
+              <a class="btn vk" href="https://vk.ru/fsyipp" target="_blank" rel="noopener">Открыть ФСУ ВКонтакте &rarr;</a>
             </div>
-            <a class="btn max" href="https://max.ru/id7604010220_gos7" target="_blank" rel="noopener">Перейти в канал MAX &rarr;</a>
+
+            <div class="soc-card">
+              <div>
+                <div class="soc-head" style="margin-bottom:14px">
+                  <div class="soc-ic max" aria-hidden="true">MAX</div>
+                  <div>
+                    <h3>Официальный канал в MAX</h3>
+                    <span style="font-size:.86rem;color:var(--muted)">max.ru/id7604010220_gos7</span>
+                  </div>
+                </div>
+                <p style="margin-bottom:12px">Официальный канал Факультета социального управления ЯГПУ им. К. Д. Ушинского в мессенджере MAX — всё самое важное быстро и без лишнего шума.</p>
+                <ul class="soc-pts">
+                  <li>Оперативные новости факультета и Института педагогики и психологии</li>
+                  <li>Важные объявления о приёмной кампании, сроках и встречах</li>
+                  <li>Дайджесты главных студенческих событий и побед факультета</li>
+                </ul>
+              </div>
+              <a class="btn max" href="https://max.ru/id7604010220_gos7" target="_blank" rel="noopener">Перейти в канал MAX &rarr;</a>
+            </div>
           </div>
         </div>
       </article>
@@ -893,6 +1057,12 @@ html[data-theme="dark"] .quote-box{background:rgba(59,130,246,.18);color:var(--h
   </div>
 </footer>
 
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Просмотр фотографии">
+  <button class="lb-close" id="lbClose" type="button" aria-label="Закрыть">&times;</button>
+  <img id="lbImg" src="" alt="">
+  <p id="lbCap"></p>
+</div>
+
 <script>
 'use strict';
 function store(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
@@ -908,6 +1078,22 @@ document.getElementById('themeBtn').addEventListener('click', () => {
   store('ns-theme', next);
   applyTheme(next);
 });
+
+/* лайтбокс для фотографий */
+const lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'), lbCap = document.getElementById('lbCap');
+function closeLb() { lb.classList.remove('open'); }
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-lb]');
+  if (el) {
+    lbImg.src = el.dataset.lb;
+    lbImg.alt = el.dataset.cap || '';
+    lbCap.textContent = el.dataset.cap || '';
+    lb.classList.add('open');
+  } else if (e.target === lb || e.target.id === 'lbClose') {
+    closeLb();
+  }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && lb.classList.contains('open')) closeLb(); });
 
 const bar = document.getElementById('readBar');
 const navLinks = Array.from(document.querySelectorAll('#fsuNav a'));
