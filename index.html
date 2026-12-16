@@ -593,19 +593,21 @@ body[data-page="o-proekte"] .sky{--sky-bg:radial-gradient(44% 34% at 20% 14%,rgb
 .hero::before,.hero::after{content:none!important}
 .steps-sec{padding-top:clamp(20px,3vw,40px)}
 
-/* зверята на главной: стоят целиком на мягком облачном подиуме, кликабельны */
-.peek-wrap{position:relative;width:100%;max-width:1040px;margin-top:clamp(40px,6vw,72px);padding:18px 14px 20px;border-radius:32px;background:linear-gradient(180deg,rgba(255,255,255,.52) 0%,rgba(255,255,255,.86) 100%);border:1px solid rgba(255,255,255,.88);box-shadow:0 20px 50px -28px rgba(58,71,214,.28),inset 0 1px 0 rgba(255,255,255,.95)}
-.peek{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));align-items:end;gap:clamp(4px,.8vw,10px);height:auto;overflow:visible;margin:0;width:100%}
-.peek-item{position:relative;display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--head);padding:4px 2px 6px;border-radius:16px;transition:transform .28s var(--ease-spring)}
-.peek-item::after{content:"";width:64%;height:8px;border-radius:50%;background:radial-gradient(closest-side,rgba(30,42,120,.16),transparent);margin-top:-4px;transition:transform .28s var(--ease-out),opacity .28s}
-.peek .m{width:clamp(54px,8.2vw,96px);height:clamp(54px,8.2vw,96px);flex:none;transform:none;animation:float-soft 4.4s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.48s);filter:drop-shadow(0 6px 10px rgba(30,42,120,.1))}
-@keyframes float-soft{from{transform:translateY(0)}to{transform:translateY(-5px)}}
-.peek-tip{position:absolute;bottom:calc(100% + 4px);left:50%;transform:translate(-50%,6px);white-space:nowrap;padding:4px 10px;border-radius:999px;background:#fff;color:var(--head);font-size:.78rem;font-weight:600;border:1px solid var(--line);box-shadow:0 8px 20px -8px rgba(16,24,40,.25);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s var(--ease-out);z-index:4}
-.peek-item:hover,.peek-item:focus-visible{transform:translateY(-8px) scale(1.06);z-index:3;outline:none}
-.peek-item:hover::after,.peek-item:focus-visible::after{transform:scale(.82);opacity:.55}
-.peek-item:hover .peek-tip,.peek-item:focus-visible .peek-tip{opacity:1;transform:translate(-50%,0)}
-.peek .m.hop{animation:hop-full .65s var(--ease-spring)}
-@keyframes hop-full{0%{transform:translateY(0)}35%{transform:translateY(-14px) rotate(-6deg)}65%{transform:translateY(-3px) rotate(4deg)}100%{transform:translateY(0)}}
+/* зверята на главной: выглядывают снизу как раньше, с мягкой облачной кромкой */
+.peek{--ms:clamp(40px,9.6vw,112px);display:flex;justify-content:center;gap:clamp(0px,.6vw,8px);height:calc(var(--ms)*.62);overflow:hidden;margin-top:clamp(56px,8vw,104px);width:100%;position:relative;border-bottom:1px solid rgba(255,255,255,.85)}
+.peek a{display:flex;flex:none;text-decoration:none;outline:none}
+.peek .m{width:var(--ms);height:var(--ms);flex:none;transform:translateY(40%);animation:peek 3.6s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.45s)}
+.peek .m.hop{animation:hop .7s var(--ease-spring)}
+html[data-theme="dark"] .peek{border-bottom-color:var(--line)}
+
+/* опрос 3 (выбор из 3 вариантов а/б/в) */
+.opts.choice{grid-template-columns:minmax(0,1fr);gap:10px}
+.opts.choice .opt{display:flex;align-items:center;gap:14px;text-align:left;padding:16px 20px;min-height:60px;line-height:1.35;font-weight:500}
+.opt-let{width:30px;height:30px;border-radius:10px;background:var(--blue-soft);color:var(--blue-deep);display:grid;place-items:center;font-weight:700;font-size:.88rem;flex:none;transition:background .15s,color .15s}
+.opt:hover .opt-let,.opt.picked .opt-let{background:rgba(255,255,255,.22);color:#fff}
+.yov-lead{background:var(--blue-soft);border-radius:16px;padding:14px 18px;font-size:.94rem;color:var(--fg)}
+.yov-lead strong{color:var(--head)}
+html[data-theme="dark"] .yov-lead{background:rgba(112,128,255,.16);color:var(--fg)}
 
 /* воздушные подложки на небесном фоне */
 .steps,.doors,.fgrid,.slist,.rtop,.profiles,.anx-wrap,.progs{background:rgba(255,255,255,.58);border:1px solid rgba(255,255,255,.82);box-shadow:0 12px 34px -24px rgba(30,42,120,.2)}
@@ -828,10 +830,8 @@ html[data-theme="dark"] .hero h1{background:linear-gradient(100deg,#F8FAFC 0 42%
 @media (max-width:760px){
   .progs,.anx-grid,.careers-list,.ege-list,.cmp-bar,.cmp-grid{grid-template-columns:minmax(0,1fr)}
   .prog-card,.anx-card{padding:18px}
-  .peek-wrap{padding:14px 10px 16px;border-radius:24px}
-  .peek{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 6px}
-  .peek .m{width:68px;height:68px;margin-inline:0}
-  .peek-tip{display:none}
+  .peek{--ms:14vw;gap:0}
+  .peek a{margin-inline:-2.3vw}
   .detail-careers{padding:16px 18px}
 }
 
@@ -891,15 +891,13 @@ html[data-theme="dark"] .fsu-banner h4{color:#BFDBFE}
           <a class="btn quiet" href="#fakultety">Посмотреть факультеты</a>
         </div>
       </div>
-      <div class="peek-wrap">
-        <nav class="peek" id="peek" aria-label="Зверята факультетов"></nav>
-      </div>
+      <div class="peek" id="peek" aria-label="Зверята факультетов"></div>
     </div>
   </section>
 <section class="sec steps-sec">
     <div class="wrap">
       <ol class="steps">
-        <li><span class="num">1</span><h3>Пройди три опроса</h3><p>Тип профессий, карта интересов и шкала тревожности. Всего около пятнадцати минут.</p></li>
+        <li><span class="num">1</span><h3>Пройди три опроса</h3><p>Тип профессий, карта интересов и профессиональные склонности. Всего около двенадцати минут.</p></li>
         <li><span class="num">2</span><h3>Посмотри результат</h3><p>Сайт покажет факультеты, которые ближе всего к твоим ответам.</p></li>
         <li><span class="num">3</span><h3>Познакомься</h3><p>Подходящие факультеты будут отмечены в списке. Зверята расскажут о каждом.</p></li>
       </ol>
@@ -1117,6 +1115,6 @@ html[data-theme="dark"] .fsu-banner h4{color:#BFDBFE}
 </footer>
 
 <script src="config.js"></script>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
