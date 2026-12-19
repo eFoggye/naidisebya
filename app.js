@@ -1125,6 +1125,61 @@ $('poll').addEventListener('click', e => {
   $('pollMsg').hidden = false;
 });
 
+/* обратная связь в «О проекте» -> прямая отправка в Google Форму проекта */
+(() => {
+  const form = $('fbForm'), doneBox = $('fbDone'), errEl = $('fbErr'), btn = $('fbSubmit'), txt = $('fbText'), again = $('fbAgain');
+  if (!form) return;
+  const GF_ACTION = 'https://docs.google.com/forms/d/e/1FAIpQLScx7IlY8iLDH3KKyNaqaEdoGaLXFEJIQXrMkCwYEGvp7Zu-Lg/formResponse';
+  const showErr = msg => { errEl.textContent = msg; errEl.hidden = !msg; };
+  form.addEventListener('change', e => {
+    const inp = e.target;
+    if (inp.type !== 'radio') return;
+    form.querySelectorAll('input[name="' + inp.name + '"]').forEach(r => r.closest('.fb-pill').classList.toggle('on', r.checked));
+    showErr('');
+  });
+  txt.addEventListener('input', () => { if (!errEl.hidden) showErr(''); });
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const g = form.querySelector('input[name="fb_grade"]:checked');
+    const s = form.querySelector('input[name="fb_gender"]:checked');
+    const v = txt.value.trim();
+    if (!g) return showErr('Выбери, пожалуйста, в каком ты классе (10 или 11).');
+    if (!s) return showErr('Укажи, пожалуйста, свой пол.');
+    if (!v) { txt.focus(); return showErr('Напиши, пожалуйста, пару слов о сайте.'); }
+    showErr('');
+    btn.disabled = true;
+    btn.textContent = 'Отправляем…';
+    const body = new URLSearchParams();
+    body.append('entry.1609737798', g.value);
+    body.append('entry.956782263', s.value);
+    body.append('entry.490860381', v);
+    body.append('fvv', '1');
+    body.append('pageHistory', '0');
+    fetch(GF_ACTION, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: {'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8'},
+      body: body.toString()
+    }).then(() => {
+      form.hidden = true;
+      doneBox.hidden = false;
+      btn.disabled = false;
+      btn.textContent = 'Отправить отзыв';
+    }).catch(() => {
+      btn.disabled = false;
+      btn.textContent = 'Отправить отзыв';
+      showErr('Не удалось отправить прямо сейчас — проверь интернет или открой анкету по ссылке справа.');
+    });
+  });
+  again.addEventListener('click', () => {
+    form.reset();
+    form.querySelectorAll('.fb-pill.on').forEach(p => p.classList.remove('on'));
+    showErr('');
+    doneBox.hidden = true;
+    form.hidden = false;
+  });
+})();
+
 
 /* ===== анимации ===== */
 

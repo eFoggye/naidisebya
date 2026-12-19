@@ -873,6 +873,40 @@ html[data-theme="dark"] .hero h1{background:linear-gradient(100deg,#F8FAFC 0 42%
 .psih-box p{color:var(--fg);font-size:.96rem}
 .psih-meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:.88rem;color:var(--muted)}
 .psih-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+/* форма обратной связи в О проекте (отправка напрямую в Google Форму) */
+.fb-box{margin-top:clamp(32px,5vw,56px);padding:clamp(22px,3.5vw,32px);border-radius:24px;background:rgba(255,255,255,.92);border:1px solid var(--line);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:18px;text-align:left}
+.fb-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px}
+.fb-head h3{font-size:1.3rem;color:var(--head)}
+.fb-lead{color:var(--muted);font-size:.96rem;line-height:1.5;max-width:60ch}
+.fb-form{display:flex;flex-direction:column;gap:16px}
+.fb-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px}
+.fb-field{display:flex;flex-direction:column;gap:8px}
+.fb-label{font-size:.92rem;font-weight:600;color:var(--head);line-height:1.4}
+.fb-label span{color:#DC2626}
+.fb-pills{display:flex;flex-wrap:wrap;gap:8px}
+.fb-pill{position:relative;display:inline-flex;align-items:center;justify-content:center;padding:9px 18px;border-radius:999px;border:1px solid var(--line);background:#F8FAFC;color:var(--fg);font-size:.94rem;font-weight:500;cursor:pointer;transition:background .15s,border-color .15s,color .15s,transform .12s;user-select:none}
+.fb-pill input{position:absolute;opacity:0;pointer-events:none}
+.fb-pill:hover{border-color:#93C5FD;background:#EFF6FF}
+.fb-pill.on{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+.fb-textarea{width:100%;min-height:112px;padding:13px 15px;border-radius:16px;border:1px solid var(--line);background:#F8FAFC;color:var(--fg);font:inherit;font-size:.96rem;line-height:1.5;resize:vertical;transition:border-color .15s,background .15s,box-shadow .15s}
+.fb-textarea:focus{outline:none;border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(59,130,246,.16)}
+.fb-err{font-size:.88rem;color:#DC2626;font-weight:500}
+.fb-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px;padding-top:4px}
+.fb-done{padding:18px 20px;border-radius:18px;background:#ECFDF5;border:1px solid #A7F3D0;color:#065F46;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.fb-done strong{font-size:1.05rem}
+.fb-done p{font-size:.94rem;color:#047857}
+html[data-theme="dark"] .fb-box{background:#131D33;border-color:var(--line)}
+html[data-theme="dark"] .fb-pill{background:#18233D;border-color:var(--line);color:var(--fg)}
+html[data-theme="dark"] .fb-pill:hover{border-color:rgba(96,165,250,.55);background:#1E2C4D}
+html[data-theme="dark"] .fb-pill.on{background:var(--blue);border-color:var(--blue);color:#fff}
+html[data-theme="dark"] .fb-textarea{background:#0F172A;border-color:var(--line);color:var(--fg)}
+html[data-theme="dark"] .fb-textarea:focus{background:#111C33;border-color:var(--blue)}
+html[data-theme="dark"] .fb-err{color:#FCA5A5}
+html[data-theme="dark"] .fb-done{background:rgba(16,185,129,.16);border-color:rgba(52,211,153,.35);color:#A7F3D0}
+html[data-theme="dark"] .fb-done p{color:#6EE7B7}
+@media (max-width:760px){
+  .fb-row{grid-template-columns:minmax(0,1fr)}
+}
 html[data-theme="dark"] .door.fsu-door{background:linear-gradient(135deg,rgba(37,99,235,.22) 0%,#131D33 70%);border-color:rgba(96,165,250,.35)}
 html[data-theme="dark"] .fsu-banner{background:linear-gradient(135deg,rgba(37,99,235,.26) 0%,rgba(59,130,246,.14) 100%);border-color:rgba(96,165,250,.35)}
 html[data-theme="dark"] .fsu-banner h4{color:#BFDBFE}
@@ -1160,6 +1194,46 @@ html[data-theme="dark"] .psih-box{background:linear-gradient(135deg,rgba(37,99,2
         </div>
         <p class="note" id="pollMsg" hidden>Спасибо за ответ!</p>
       </div>
+
+      <div class="fb-box" id="feedback">
+        <div class="fb-head">
+          <h3>Обратная связь о проекте</h3>
+          <span class="chip soft">Анонимно · до 5 минут</span>
+        </div>
+        <p class="fb-lead">Поделись впечатлениями после знакомства с сайтом: насколько он оказался полезным и понятным, что понравилось больше всего и что можно улучшить. Ответы сразу отправляются в нашу анкету проекта.</p>
+        <form class="fb-form" id="fbForm" novalidate>
+          <div class="fb-row">
+            <div class="fb-field">
+              <span class="fb-label">В каком вы классе? <span>*</span></span>
+              <div class="fb-pills" data-fb-group="grade">
+                <label class="fb-pill"><input type="radio" name="fb_grade" value="10">10 класс</label>
+                <label class="fb-pill"><input type="radio" name="fb_grade" value="11">11 класс</label>
+              </div>
+            </div>
+            <div class="fb-field">
+              <span class="fb-label">Укажите ваш пол <span>*</span></span>
+              <div class="fb-pills" data-fb-group="gender">
+                <label class="fb-pill"><input type="radio" name="fb_gender" value="Женский">Женский</label>
+                <label class="fb-pill"><input type="radio" name="fb_gender" value="Мужской">Мужской</label>
+              </div>
+            </div>
+          </div>
+          <div class="fb-field">
+            <label class="fb-label" for="fbText">Насколько полезным и интересным для вас оказался наш сайт? Что вам понравилось больше всего и что, на ваш взгляд, можно было бы улучшить или добавить? <span>*</span></label>
+            <textarea class="fb-textarea" id="fbText" name="fb_text" rows="4" placeholder="Напиши свои впечатления, идеи или замечания..." required></textarea>
+          </div>
+          <p class="fb-err" id="fbErr" hidden></p>
+          <div class="fb-foot">
+            <button class="btn" id="fbSubmit" type="submit">Отправить отзыв</button>
+            <a class="link" href="https://docs.google.com/forms/d/e/1FAIpQLScx7IlY8iLDH3KKyNaqaEdoGaLXFEJIQXrMkCwYEGvp7Zu-Lg/viewform" target="_blank" rel="noopener">Открыть анкету в Google Формах &rarr;</a>
+          </div>
+        </form>
+        <div class="fb-done" id="fbDone" hidden>
+          <strong>Спасибо за обратную связь!</strong>
+          <p>Твой ответ успешно отправлен в форму проекта. Это поможет нам сделать сайт ещё полезнее.</p>
+          <button class="btn quiet" id="fbAgain" type="button">Отправить ещё один отзыв</button>
+        </div>
+      </div>
     </div>
   </section>
 </div>
@@ -1180,6 +1254,6 @@ html[data-theme="dark"] .psih-box{background:linear-gradient(135deg,rgba(37,99,2
 </footer>
 
 <script src="config.js"></script>
-<script src="app.js?v=5"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>
